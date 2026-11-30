@@ -767,7 +767,7 @@ def article_page(a):
 <div class="wrap cs-in">
 <article class="art-body"><p class="art-lead">{esc(a["intro"])}</p>{body_html}</article>
 <aside class="cs-side" data-reveal=""><h3>Quick checklist</h3><ul class="kw-list">{items}</ul>
-<h3>Need help with this?</h3><p>I'm {esc(PROFILE["name"])} (Sakthi), founder of <a href="{PROFILE["agency"][1]}" rel="noopener" target="_blank">Astra Nexora</a>, based in Tamil Nadu.</p>{btn("Chat on WhatsApp", WA, "btn-dark btn-sm", target=True)}</aside>
+<h3>Need help with this?</h3><p>I'm {esc(PROFILE["name"])} (Sakthi), founder of <a href="{PROFILE["agency"][1]}" rel="noopener" target="_blank">Astra Nexora</a>, based in Ramanathapuram and working across Tamil Nadu.</p>{btn("Chat on WhatsApp", WA, "btn-dark btn-sm", target=True)}</aside>
 </div>
 </section>
 
@@ -802,7 +802,7 @@ def keyword_page(k):
          "about": {"@id": SITE + "#person"}},
         {"@type": "Service", "name": plain_h1, "description": k["desc"], "url": SITE + path,
          "provider": {"@type": "Person", "@id": SITE + "#person", "name": PROFILE["name"], "url": SITE},
-         "areaServed": [{"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}]},
+         "areaServed": [{"@type": "City", "name": c} for c in k.get("area", [])] + [{"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": plain_h1, "item": SITE + path}]},
@@ -815,11 +815,14 @@ def keyword_page(k):
     cards = "".join(work_card(x, p, i, len(projs)) for i, x in enumerate(projs))
     others = "".join(f'<a href="{o["slug"]}.html">{esc(o["seo_title"].split(" | ")[0])} {ARROW_UR}</a>' for o in KEYWORD_PAGES if o is not k)
     others += "".join(f'<a href="insights/{a["slug"]}.html">{esc(a["seo_title"])} {ARROW_UR}</a>' for a in ARTICLES)
-    ext = {"seo-expert-tamil-nadu": [("SEO services cost in India", "seo-services-cost-india"), ("Local SEO guide", "local-seo-guide")],
+    ext = {"digital-marketing-expert-ramanathapuram": [("Digital marketing company in Ramanathapuram", "../digital-marketing-company-ramanathapuram"), ("Google Business Profile guide", "google-business-profile-guide")],
+           "seo-expert-tamil-nadu": [("SEO services cost in India", "seo-services-cost-india"), ("Local SEO guide", "local-seo-guide")],
            "digital-marketing-expert-tamil-nadu": [("How to choose a digital marketing agency", "digital-marketing-agency-tamil-nadu"), ("Digital marketing for dentists", "digital-marketing-for-dentists")],
            "marketing-automation-expert": [("WhatsApp marketing & automation guide", "whatsapp-marketing-automation-small-business")],
            "freelance-digital-marketer-tamil-nadu": [("Website design cost in Tamil Nadu", "website-design-cost-tamil-nadu"), ("Google Ads for small business", "google-ads-small-business-india")]}
-    others += "".join(f'<a href="{PROFILE["agency"][1]}blog/{u}.html" rel="noopener" target="_blank">{esc(t)} · Astra Nexora blog {ARROW_UR}</a>' for t, u in ext.get(k["slug"], []))
+    others += "".join(
+        f'<a href="{PROFILE["agency"][1]}{u[3:] if u.startswith("../") else "blog/" + u}.html" rel="noopener" target="_blank">{esc(t)} · Astra Nexora{"" if u.startswith("../") else " blog"} {ARROW_UR}</a>'
+        for t, u in ext.get(k["slug"], []))
     body = f'''{header(p, h)}
 
 <main id="main">
@@ -837,7 +840,7 @@ def keyword_page(k):
 <div class="wrap cs-in">
 <div class="cs-text">{secs}</div>
 <aside class="cs-side" data-reveal=""><h3>{esc(k["list_title"])}</h3><ul class="kw-list">{items}</ul>
-<h3>About me</h3><p>I'm {esc(PROFILE["name"])} (Sakthi), founder &amp; CEO of <a href="{PROFILE["agency"][1]}" rel="noopener" target="_blank">Astra Nexora</a>, based in Tamil Nadu.</p>{btn("Chat on WhatsApp", WA, "btn-dark btn-sm", target=True)}</aside>
+<h3>About me</h3><p>I'm {esc(PROFILE["name"])} (Sakthi), founder &amp; CEO of <a href="{PROFILE["agency"][1]}" rel="noopener" target="_blank">Astra Nexora</a>, based in Ramanathapuram and working across Tamil Nadu.</p>{btn("Chat on WhatsApp", WA, "btn-dark btn-sm", target=True)}</aside>
 </div>
 </section>
 

@@ -1588,3 +1588,59 @@ STORIES["leadreach"] = {
     "services": ["Product design", "Laravel development", "WhatsApp Cloud API", "Google Maps Places API", "Billing & dashboards", "Server & security"],
     "insight": None,
 }
+
+# Local page for Ramanathapuram (home town). Listed first so it leads the footer links.
+KEYWORD_PAGES.insert(0, {
+    "slug": "digital-marketing-expert-ramanathapuram",
+    "nav": "Ramanathapuram",
+    "seo_title": "Digital Marketing Expert in Ramanathapuram | S Saktheeswaran",
+    "desc": ("Digital marketing in Ramanathapuram by S. Saktheeswaran (Sakthi), founder of Astra Nexora: Google Maps and "
+             "local SEO, websites, Google and Meta ads and WhatsApp automation for local businesses."),
+    "kicker": "Digital marketing · Ramanathapuram",
+    "h1": "Digital marketing expert in <em>Ramanathapuram</em>",
+    "lead": ("I'm Sakthi, from Ramanathapuram, and the founder of Astra Nexora, a digital marketing company. I help businesses "
+             "in Ramanathapuram, Rameswaram, Paramakudi, Keelakarai and across Tamil Nadu get found on Google and Maps, and "
+             "turn that attention into calls and WhatsApp enquiries."),
+    "area": ["Ramanathapuram", "Rameswaram", "Paramakudi", "Keelakarai", "Kamuthi", "Mudukulathur", "Tiruvadanai", "Chennai"],
+    "sections": [
+        ("Why Ramanathapuram businesses need to be on Google",
+         "Pilgrims and tourists heading to Rameswaram look up hotels, lodges, restaurants and travel on Google Maps before "
+         "they arrive. Local families search for clinics, schools, shops and services near them the same way. If your "
+         "business doesn't show up, or shows old photos and no reviews, that customer calls someone else."),
+        ("A local who works to big-city standards",
+         "I grew up in Ramanathapuram, so I understand how people here search and buy, in Tamil and in English. The work "
+         "itself is the same I deliver for clinics and brands in Chennai: proper Google Business Profiles, fast websites, "
+         "tracked ads and automation that saves you time."),
+        ("Start with your Google Maps listing",
+         "For most local businesses the fastest win is the Google Business Profile: the right categories, services, photos, "
+         "posts and a steady flow of reviews. Then a simple website and local SEO so you also rank in normal search results."),
+        ("How we start",
+         "Send me your business name or website on WhatsApp. I'll check how you show up on Google today and reply with the "
+         "first three things I'd fix. No obligation."),
+    ],
+    "list_title": "Services in Ramanathapuram",
+    "list": ["Google Business Profile (Google Maps) setup and optimisation", "Local SEO for Ramanathapuram, Rameswaram, Paramakudi and Keelakarai",
+             "Business websites in English and Tamil", "Google Ads and Meta Ads targeted to your area",
+             "Instagram and Facebook content and posters", "WhatsApp automation for bookings and enquiries"],
+    "process": [("Free check", "How your business looks on Google, Maps and social media today, and what competitors nearby do better."),
+                ("Plan", "The few changes that will bring calls fastest, in order, with a clear quote."),
+                ("Build and fix", "Google profile, website, pages and tracking, done by me."),
+                ("Grow and report", "Reviews, posts, ads and a simple monthly report on calls, enquiries and rankings.")],
+    "tools": ["Google Business Profile", "Search Console", "GA4", "WordPress", "Google Ads", "Meta Ads", "Canva", "n8n"],
+    "projects": ["google-business-profile", "akeela-dental-care", "akeela-whatsapp-automation"],
+    "faqs": [
+        ("Is there a digital marketing company in Ramanathapuram?",
+         "Yes. Astra Nexora is a digital marketing company founded in 2025 by S. Saktheeswaran (Sakthi), who is from "
+         "Ramanathapuram. It offers SEO, Google Maps optimisation, websites, ads, social media and automation."),
+        ("Do you work with businesses in Rameswaram, Paramakudi and Keelakarai?",
+         "Yes. I work with businesses across Ramanathapuram district and the rest of Tamil Nadu, including Chennai."),
+        ("Can we talk in Tamil?",
+         "Yes. We can discuss everything in Tamil or English, whichever you prefer."),
+        ("How can my shop or hotel show up on Google Maps?",
+         "Create or claim your Google Business Profile, choose the right categories, add services, real photos and opening "
+         "hours, post regularly and ask happy customers for reviews. I can set it up and manage it for you."),
+        ("How much does digital marketing cost?",
+         "It depends on what you need. A Google Business Profile setup costs far less than a full website and ads plan. Send "
+         "me your details on WhatsApp and I'll reply with a quote."),
+    ],
+})
