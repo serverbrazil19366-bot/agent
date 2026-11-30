@@ -815,7 +815,8 @@ def keyword_page(k):
     cards = "".join(work_card(x, p, i, len(projs)) for i, x in enumerate(projs))
     others = "".join(f'<a href="{o["slug"]}.html">{esc(o["seo_title"].split(" | ")[0])} {ARROW_UR}</a>' for o in KEYWORD_PAGES if o is not k)
     others += "".join(f'<a href="insights/{a["slug"]}.html">{esc(a["seo_title"])} {ARROW_UR}</a>' for a in ARTICLES)
-    ext = {"digital-marketing-expert-ramanathapuram": [("Digital marketing company in Ramanathapuram", "../digital-marketing-company-ramanathapuram"), ("Google Business Profile guide", "google-business-profile-guide")],
+    ext = {"digital-marketing-expert-chennai": [("Digital marketing agency in Chennai", "../digital-marketing-agency-chennai"), ("Digital marketing for dentists", "digital-marketing-for-dentists")],
+           "digital-marketing-expert-ramanathapuram": [("Digital marketing company in Ramanathapuram", "../digital-marketing-company-ramanathapuram"), ("Google Business Profile guide", "google-business-profile-guide")],
            "seo-expert-tamil-nadu": [("SEO services cost in India", "seo-services-cost-india"), ("Local SEO guide", "local-seo-guide")],
            "digital-marketing-expert-tamil-nadu": [("How to choose a digital marketing agency", "digital-marketing-agency-tamil-nadu"), ("Digital marketing for dentists", "digital-marketing-for-dentists")],
            "marketing-automation-expert": [("WhatsApp marketing & automation guide", "whatsapp-marketing-automation-small-business")],

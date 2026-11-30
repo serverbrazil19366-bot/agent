@@ -1644,3 +1644,50 @@ KEYWORD_PAGES.insert(0, {
          "me your details on WhatsApp and I'll reply with a quote."),
     ],
 })
+
+KEYWORD_PAGES.insert(1, {
+    "slug": "digital-marketing-expert-chennai",
+    "nav": "Chennai",
+    "seo_title": "Digital Marketing Expert in Chennai | S Saktheeswaran",
+    "desc": ("Digital marketing for Chennai businesses by S. Saktheeswaran (Sakthi), founder of Astra Nexora: SEO, Google Maps, "
+             "websites, Google and Meta ads and WhatsApp automation, with real work for a T. Nagar dental clinic."),
+    "kicker": "Digital marketing · Chennai",
+    "h1": "Digital marketing expert for <em>Chennai</em> businesses",
+    "lead": ("I'm Sakthi, founder of Astra Nexora. I work with businesses across Chennai on SEO, Google Maps, websites, ads and "
+             "WhatsApp automation, and I do the work myself, so you always know who is responsible for your results."),
+    "area": ["Chennai", "T. Nagar", "Anna Nagar", "Adyar", "Velachery", "OMR", "Porur", "Tambaram"],
+    "sections": [
+        ("Chennai is competitive",
+         "Search for a dentist, a builder, a school or a consultant in Chennai and you'll see dozens of options. People choose from "
+         "the first few results, the Maps pack and the businesses with the best reviews. Good work isn't enough; you have to be easy "
+         "to find and easy to trust."),
+        ("Real Chennai work",
+         "For Akeela Dental Care in T. Nagar I built the website with a page for every treatment, did the SEO, and set up WhatsApp "
+         "appointment booking so enquiries arrive with the patient's details ready. The case studies below show what I did and why."),
+        ("One person, the whole system",
+         "Instead of one vendor for the website, another for ads and a third for social media, I plan it together: Google profile, "
+         "website, SEO, ads and the WhatsApp follow-up all work towards more enquiries."),
+        ("How we start",
+         "Send me your website or Google listing on WhatsApp. I'll reply with the first three things I'd fix. No obligation."),
+    ],
+    "list_title": "Services in Chennai",
+    "list": ["SEO and local SEO for your area of Chennai", "Google Business Profile (Google Maps) optimisation",
+             "Website design and development", "Google Ads and Meta Ads with conversion tracking",
+             "Instagram and Facebook content", "WhatsApp booking and lead automation"],
+    "process": [("Free audit", "Your website, Google profile and the competitors ranking above you."),
+                ("Plan", "What to fix first, the pages and keywords that matter, and a clear quote."),
+                ("Build and fix", "Website, SEO, Google profile, tracking and automation, done by me."),
+                ("Grow and report", "Monthly improvements and a plain-language report on enquiries and rankings.")],
+    "tools": ["Google Business Profile", "Search Console", "GA4", "WordPress", "Rank Math", "Google Ads", "Meta Ads", "n8n"],
+    "projects": ["akeela-dental-care", "akeela-whatsapp-automation", "google-business-profile"],
+    "faqs": [
+        ("Do you work with businesses in Chennai?",
+         "Yes. I work with businesses across Chennai, including a dental clinic in T. Nagar, as well as in Ramanathapuram and the rest of Tamil Nadu."),
+        ("Which areas of Chennai do you cover?",
+         "All of Chennai: T. Nagar, Anna Nagar, Adyar, Velachery, OMR, Porur, Tambaram, Guindy and more. Most work runs over WhatsApp, calls and video meetings."),
+        ("How long does SEO take in Chennai?",
+         "Usually three to six months, because Chennai is competitive. Google Business Profile updates and ads can bring enquiries sooner."),
+        ("How much does digital marketing cost?",
+         "It depends on what you need. Send me your website on WhatsApp and I'll reply with a free audit and a quote."),
+    ],
+})

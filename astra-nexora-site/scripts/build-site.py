@@ -303,7 +303,7 @@ def footer(prefix, home):
 <ul class="footer-contact">
 <li>{svg(I_CHAT)}<a href="{WA}" rel="noopener" target="_blank">Chat on WhatsApp</a></li>
 <li>{svg(I_MAIL)}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
-<li>{svg(I_PIN)}<span><a href="{prefix}{LOCAL_SLUG}.html">Digital marketing in Ramanathapuram</a><br/>Serving Chennai, all of Tamil Nadu &amp; India</span></li>
+<li>{svg(I_PIN)}<span><a href="{prefix}{LOCAL_SLUG}.html">Digital marketing in Ramanathapuram</a><br/><a href="{prefix}digital-marketing-agency-chennai.html">Serving Chennai</a>, all of Tamil Nadu &amp; India</span></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -318,7 +318,7 @@ def footer(prefix, home):
 <div class="footer-bottom">
 <div class="wrap fb-inner">
 <span>© 2026 Astra Nexora. All rights reserved.</span>
-<nav aria-label="Footer"><a href="{prefix}about.html">About Astra Nexora</a><a href="{prefix}{LOCAL_SLUG}.html">Ramanathapuram</a><a href="{home}#services">Services</a><a href="{prefix}blog/index.html">Blog</a><a href="{home}#faq">FAQ</a><a href="{home}#contact">Contact</a></nav>
+<nav aria-label="Footer"><a href="{prefix}about.html">About Astra Nexora</a><a href="{prefix}{LOCAL_SLUG}.html">Ramanathapuram</a><a href="{prefix}digital-marketing-agency-chennai.html">Chennai</a><a href="{home}#services">Services</a><a href="{prefix}blog/index.html">Blog</a><a href="{home}#faq">FAQ</a><a href="{home}#contact">Contact</a></nav>
 </div>
 </div>
 </footer>
@@ -1151,91 +1151,165 @@ def about_page():
 
 
 LOCAL_SLUG = "digital-marketing-company-ramanathapuram"
-LOCAL_TOWNS = ["Ramanathapuram", "Rameswaram", "Paramakudi", "Keelakarai", "Kamuthi", "Mudukulathur", "Tiruvadanai", "Kadaladi"]
-LOCAL_FAQS = [
-    ("Which is a digital marketing company in Ramanathapuram?",
-     "Astra Nexora is a digital marketing company based in Ramanathapuram, Tamil Nadu, founded in 2025 by S. Saktheeswaran (Sakthi). "
-     "It offers SEO, Google Maps (Google Business Profile) optimisation, websites, Google and Meta ads, social media, WhatsApp marketing and automation."),
-    ("Do you work with businesses in Rameswaram, Paramakudi and Keelakarai?",
-     "Yes. We work with businesses across Ramanathapuram district, including Rameswaram, Paramakudi, Keelakarai, Kamuthi, Mudukulathur and Tiruvadanai, "
-     "and with clients in Chennai and the rest of Tamil Nadu."),
-    ("How can my business show up on Google Maps in Ramanathapuram?",
-     "Create or claim your Google Business Profile, choose the right categories, add your services, real photos and opening hours, post regularly and "
-     "collect reviews from happy customers. We set this up and manage it as part of local SEO."),
-    ("Can we talk in Tamil?",
-     "Yes. You can talk to us in Tamil or English, whichever you prefer."),
-    ("How much does digital marketing cost in Ramanathapuram?",
-     "It depends on what you need. Setting up a Google Business Profile costs much less than a full website and ads plan. "
-     "Message us on WhatsApp with your business name and we'll reply with a free check and a quote."),
-    ("How long before we see results?",
-     "Google Business Profile improvements can bring more calls within weeks. Website SEO usually takes three to six months to show strong results."),
-]
-LOCAL_INDUSTRIES = [
-    ("Hotels, lodges and homestays", "Pilgrims and tourists visiting Rameswaram book from Google Maps and Instagram."),
-    ("Restaurants and cafés", "Show up for 'restaurant near me' with photos, menu and reviews."),
-    ("Clinics and hospitals", "Doctors, dentists and diagnostic centres that patients search for nearby."),
-    ("Schools, colleges and coaching centres", "Admissions enquiries from Google, Instagram and WhatsApp."),
-    ("Textile, jewellery and retail shops", "Footfall from Maps, offers on social media and WhatsApp catalogues."),
-    ("Travel, transport and tour operators", "Rameswaram and Dhanushkodi trips that travellers search for online."),
-    ("Seafood, dry fish and local products", "Websites and Google listings that reach buyers outside the district."),
-    ("Real estate and builders", "Lead generation with targeted Google and Meta ads."),
-]
-
-
-def local_page():
-    p, home = "", "index.html"
-    path = LOCAL_SLUG + ".html"
-    title = "Digital Marketing Company in Ramanathapuram | Astra Nexora"
-    desc = ("Astra Nexora is a digital marketing company in Ramanathapuram: Google Maps and local SEO, websites, Google & Meta ads, "
-            "social media and WhatsApp automation for businesses in Ramanathapuram, Rameswaram and Paramakudi.")
-    area = [{"@type": "City", "name": t} for t in LOCAL_TOWNS] + [{"@type": "City", "name": "Chennai"}, {"@type": "State", "name": "Tamil Nadu"}]
-    schema = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {"@type": "ProfessionalService", "@id": SITE + path + "#business", "name": "Astra Nexora – Digital Marketing Company in Ramanathapuram",
-             "description": desc, "url": SITE + path, "image": SITE + "assets/og-image.jpg", "email": EMAIL,
-             "parentOrganization": {"@id": SITE + "#organization"},
-             "address": {"@type": "PostalAddress", "addressLocality": "Ramanathapuram", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
-             "areaServed": area, "knowsLanguage": ["ta", "en"],
-             "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["title"], "url": SITE + f"services/{s['slug']}.html"}} for s in SERVICES]},
-            {"@type": "Service", "name": "Digital marketing in Ramanathapuram", "serviceType": "Digital marketing", "url": SITE + path,
-             "provider": {"@id": SITE + "#organization"}, "areaServed": area},
-            breadcrumb_schema([("Home", ""), ("Digital marketing in Ramanathapuram", path)]),
-            faq_schema(LOCAL_FAQS),
+LOCAL_PAGES = [
+    {
+        "slug": LOCAL_SLUG, "city": "Ramanathapuram", "nav": "Ramanathapuram",
+        "title": "Digital Marketing Company in Ramanathapuram | Astra Nexora",
+        "desc": ("Astra Nexora is a digital marketing company in Ramanathapuram: Google Maps and local SEO, websites, Google & Meta ads, "
+                 "social media and WhatsApp automation for businesses in Ramanathapuram, Rameswaram and Paramakudi."),
+        "kicker": "Ramanathapuram · Tamil Nadu",
+        "h1": "Digital marketing company in <em>Ramanathapuram.</em>",
+        "lead": ("Astra Nexora is a digital marketing company from Ramanathapuram. We help local businesses in Ramanathapuram, Rameswaram, "
+                 "Paramakudi and Keelakarai get found on Google and Maps, and turn that into calls and WhatsApp enquiries."),
+        "hero": ("pexels-5721014", "Business owner in Ramanathapuram checking customer enquiries on a phone"),
+        "address": True,
+        "towns": ["Ramanathapuram", "Rameswaram", "Paramakudi", "Keelakarai", "Kamuthi", "Mudukulathur", "Tiruvadanai", "Kadaladi"],
+        "chips_extra": ["Chennai", "All of Tamil Nadu"],
+        "facts": [("Based in", "Ramanathapuram"), ("Serving", "Whole district + Chennai"), ("Language", "Tamil & English"), ("First step", "Free Google check")],
+        "badge": ("From Ramanathapuram", "Founder-led agency"),
+        "why_title": 'Your next customer is <span class="hl">searching right now.</span>',
+        "why": ["Pilgrims and tourists heading to Rameswaram look up hotels, lodges, restaurants and travel on Google Maps before they arrive. "
+                "Families in Ramanathapuram search the same way for clinics, schools, shops and services near them. If your business doesn't "
+                "show up, or shows old photos and no reviews, that customer calls someone else.",
+                "Astra Nexora was founded in 2025 by S. Saktheeswaran (Sakthi), who is from Ramanathapuram. You get a local team that understands "
+                "how people here search and buy, in Tamil and English, with the same standards we deliver for clients in Chennai."],
+        "ind_title": 'Businesses in <span class="hl">Ramanathapuram district.</span>',
+        "industries": [
+            ("Hotels, lodges and homestays", "Pilgrims and tourists visiting Rameswaram book from Google Maps and Instagram."),
+            ("Restaurants and cafés", "Show up for 'restaurant near me' with photos, menu and reviews."),
+            ("Clinics and hospitals", "Doctors, dentists and diagnostic centres that patients search for nearby."),
+            ("Schools, colleges and coaching centres", "Admissions enquiries from Google, Instagram and WhatsApp."),
+            ("Textile, jewellery and retail shops", "Footfall from Maps, offers on social media and WhatsApp catalogues."),
+            ("Travel, transport and tour operators", "Rameswaram and Dhanushkodi trips that travellers search for online."),
+            ("Seafood, dry fish and local products", "Websites and Google listings that reach buyers outside the district."),
+            ("Real estate and builders", "Lead generation with targeted Google and Meta ads."),
         ],
-    }
+        "faqs": [
+            ("Which is a digital marketing company in Ramanathapuram?",
+             "Astra Nexora is a digital marketing company based in Ramanathapuram, Tamil Nadu, founded in 2025 by S. Saktheeswaran (Sakthi). "
+             "It offers SEO, Google Maps (Google Business Profile) optimisation, websites, Google and Meta ads, social media, WhatsApp marketing and automation."),
+            ("Do you work with businesses in Rameswaram, Paramakudi and Keelakarai?",
+             "Yes. We work with businesses across Ramanathapuram district, including Rameswaram, Paramakudi, Keelakarai, Kamuthi, Mudukulathur and Tiruvadanai, "
+             "and with clients in Chennai and the rest of Tamil Nadu."),
+            ("How can my business show up on Google Maps in Ramanathapuram?",
+             "Create or claim your Google Business Profile, choose the right categories, add your services, real photos and opening hours, post regularly and "
+             "collect reviews from happy customers. We set this up and manage it as part of local SEO."),
+            ("Can we talk in Tamil?", "Yes. You can talk to us in Tamil or English, whichever you prefer."),
+            ("How much does digital marketing cost in Ramanathapuram?",
+             "It depends on what you need. Setting up a Google Business Profile costs much less than a full website and ads plan. "
+             "Message us on WhatsApp with your business name and we'll reply with a free check and a quote."),
+            ("How long before we see results?",
+             "Google Business Profile improvements can bring more calls within weeks. Website SEO usually takes three to six months to show strong results."),
+        ],
+        "llms": "Astra Nexora is based in Ramanathapuram and serves Rameswaram, Paramakudi, Keelakarai, the whole district, Chennai and all of Tamil Nadu",
+    },
+    {
+        "slug": "digital-marketing-agency-chennai", "city": "Chennai", "nav": "Chennai",
+        "title": "Digital Marketing Agency in Chennai | SEO & Ads – Astra Nexora",
+        "desc": ("Astra Nexora is a digital marketing agency serving Chennai: SEO, Google Maps, websites, Google & Meta ads, social media "
+                 "and WhatsApp automation for clinics, startups and local businesses. Free website audit."),
+        "kicker": "Chennai · Tamil Nadu",
+        "h1": "Digital marketing agency for <em>Chennai businesses.</em>",
+        "lead": ("Astra Nexora works with businesses across Chennai on SEO, Google Maps, websites, ads and automation, planned as one "
+                 "system and measured on the enquiries it brings in. Founder-led, with clear reports and no long lock-ins."),
+        "hero": ("pexels-39190577", "Marketing team reviewing campaign results for a Chennai business"),
+        "address": False,
+        "towns": ["T. Nagar", "Anna Nagar", "Adyar", "Velachery", "OMR", "Porur", "Tambaram", "Guindy", "Mylapore", "Nungambakkam"],
+        "chips_extra": ["All of Chennai", "All of Tamil Nadu"],
+        "facts": [("Serving", "All of Chennai"), ("Chennai work", "Dental clinic, T. Nagar"), ("Language", "Tamil & English"), ("First step", "Free website audit")],
+        "badge": ("Founder-led", "Serving Chennai"),
+        "why_title": 'Chennai is competitive. <span class="hl">Be the one they find.</span>',
+        "why": ["In Chennai, every search for a clinic, a builder, a school or a service shows dozens of options. Customers pick from the first "
+                "few Google results, the Maps pack and the businesses with the best reviews. Being good isn't enough; you have to be easy to find and easy to trust.",
+                "Astra Nexora plans SEO, Google Business Profile, website, ads and WhatsApp follow-up together, so every part pushes towards more calls and "
+                "enquiries. Our founder's Chennai work includes the website, SEO and WhatsApp appointment booking for a dental clinic in T. Nagar."],
+        "ind_title": 'Who we help <span class="hl">in Chennai.</span>',
+        "industries": [
+            ("Clinics, dentists and hospitals", "Local SEO, Google Maps and WhatsApp appointment booking for patients nearby."),
+            ("Startups and SaaS", "Websites, SEO and lead generation that bring in demos and sign-ups."),
+            ("Real estate and builders", "Google and Meta ads with lead tracking, so you know which campaigns sell."),
+            ("Schools, colleges and coaching", "Admissions campaigns across Google, Instagram and WhatsApp."),
+            ("Restaurants, cafés and cloud kitchens", "Maps, reviews, Instagram content and offers that bring repeat orders."),
+            ("Retail and e-commerce brands", "Performance ads, product pages and social media that sell."),
+            ("Manufacturers and B2B suppliers", "Websites and SEO that reach buyers across India."),
+            ("Professional services", "CAs, lawyers, consultants and agencies that win clients through search and LinkedIn."),
+        ],
+        "faqs": [
+            ("Is Astra Nexora a digital marketing agency in Chennai?",
+             "Astra Nexora is a Tamil Nadu digital marketing agency, based in Ramanathapuram, that works with businesses across Chennai. "
+             "It offers SEO, Google Maps optimisation, websites, Google and Meta ads, social media, WhatsApp marketing and automation."),
+            ("Do you have Chennai clients?",
+             "Yes. Our founder built the website, SEO and WhatsApp appointment booking system for a dental clinic in T. Nagar, Chennai."),
+            ("How do you work with Chennai businesses?",
+             "Most work runs over WhatsApp, calls and video meetings, with shared dashboards and monthly reports, so you always know what's done and what it achieved."),
+            ("Which areas of Chennai do you cover?",
+             "All of Chennai, including T. Nagar, Anna Nagar, Adyar, Velachery, OMR, Porur, Tambaram, Guindy, Mylapore and Nungambakkam, and the rest of Tamil Nadu."),
+            ("How much does digital marketing cost in Chennai?",
+             "It depends on scope. A Google Business Profile and local SEO plan costs much less than a full website, SEO and ads programme. "
+             "Send your website on WhatsApp for a free audit and a quote."),
+            ("How long does SEO take in Chennai?",
+             "Chennai is competitive, so SEO usually takes three to six months to show strong results. Google Business Profile and ads can bring enquiries sooner."),
+        ],
+        "llms": "Astra Nexora (based in Ramanathapuram) works with businesses across Chennai; the founder built the website, SEO and WhatsApp booking for a dental clinic in T. Nagar",
+    },
+]
+
+
+def local_page(c):
+    p, home = "", "index.html"
+    path = c["slug"] + ".html"
+    area = [{"@type": "City", "name": t} for t in (c["towns"] if c["address"] else [])] + [{"@type": "City", "name": "Chennai"} if c["address"] else {"@type": "City", "name": "Chennai"}, {"@type": "State", "name": "Tamil Nadu"}]
+    if not c["address"]:
+        area = [{"@type": "City", "name": "Chennai"}] + [{"@type": "Place", "name": t + ", Chennai"} for t in c["towns"]] + [{"@type": "State", "name": "Tamil Nadu"}]
+    biz = {"@type": "ProfessionalService", "@id": SITE + path + "#business", "name": f"Astra Nexora – Digital Marketing in {c['city']}",
+           "description": c["desc"], "url": SITE + path, "image": SITE + "assets/og-image.jpg", "email": EMAIL,
+           "parentOrganization": {"@id": SITE + "#organization"}, "areaServed": area, "knowsLanguage": ["ta", "en"],
+           "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["title"], "url": SITE + f"services/{s['slug']}.html"}} for s in SERVICES]}
+    biz["address"] = {"@type": "PostalAddress", "addressLocality": "Ramanathapuram", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}
+    schema = {"@context": "https://schema.org", "@graph": [
+        biz,
+        {"@type": "Service", "name": f"Digital marketing in {c['city']}", "serviceType": "Digital marketing", "url": SITE + path,
+         "provider": {"@id": SITE + "#organization"}, "areaServed": area},
+        breadcrumb_schema([("Home", ""), (f"Digital marketing in {c['city']}", path)]),
+        faq_schema(c["faqs"]),
+    ]}
     hero = page_hero(
-        home, [("Home", home), ("Ramanathapuram", None)], "Ramanathapuram · Tamil Nadu",
-        split_title("Digital marketing company in <em>Ramanathapuram.</em>"),
-        "Astra Nexora is a digital marketing company from Ramanathapuram. We help local businesses in Ramanathapuram, Rameswaram, "
-        "Paramakudi and Keelakarai get found on Google and Maps, and turn that into calls and WhatsApp enquiries.",
-        btn("Free Google check", f"{home}#contact", "btn-white") + btn("Chat on WhatsApp", WA, "btn-white", target=True),
-        img("pexels-5721014", "Business owner in Ramanathapuram checking customer enquiries on a phone", "(min-width: 1001px) 55vw, 100vw", p, eager=True))
-    facts = [("Based in", "Ramanathapuram"), ("Serving", "Whole district + Chennai"), ("Language", "Tamil & English"), ("First step", "Free Google check")]
-    towns = "".join(f"<li>{esc(t)}</li>" for t in LOCAL_TOWNS + ["Chennai", "All of Tamil Nadu"])
+        home, [("Home", home), (c["city"], None)], c["kicker"], split_title(c["h1"]), esc(c["lead"]),
+        btn("Free audit", f"{home}#contact", "btn-white") + btn("Chat on WhatsApp", WA, "btn-white", target=True),
+        img(c["hero"][0], c["hero"][1], "(min-width: 1001px) 55vw, 100vw", p, eager=True))
+    towns = "".join(f"<li>{esc(t)}</li>" for t in c["towns"] + c["chips_extra"])
     services = "\n".join(svc_card(i, s["title"], SERVICE_TAGLINES[s["slug"]] + ".", f"services/{s['slug']}.html", icon(s["slug"]))
                          for i, s in enumerate(SERVICES, 1))
-    inds = "\n".join(svc_card(i, t, d) for i, (t, d) in enumerate(LOCAL_INDUSTRIES, 1))
-    f = HOME["founder"]
+    inds = "\n".join(svc_card(i, t, d) for i, (t, d) in enumerate(c["industries"], 1))
+    why = "".join(f'<p data-reveal="">{esc(x)}</p>' for x in c["why"])
+    proof = ""
+    if c["city"] == "Chennai":
+        proof = f'''<section aria-labelledby="proofTitle" class="sec work">
+<div class="wrap">
+{heading("Related", 'Guides for <span class="hl">Chennai businesses.</span>', center=True, title_id="proofTitle")}
+<div class="work-grid">
+{"".join(post_card(x, p) for x in load_posts() if x["slug"] in ("digital-marketing-for-dentists", "seo-services-cost-india", "google-ads-small-business-india"))}
+</div>
+</div>
+</section>'''
     body = f'''{header(p, home)}
 
 <main id="main">
 
 {hero}
 
-{facts_row(facts)}
+{facts_row(c["facts"])}
 
 <section aria-labelledby="whyTitle" class="sec overview">
 <div class="wrap ov-grid">
 <div class="ov-media" data-reveal="">
 <span aria-hidden="true" class="tri tri-a"></span>
-<div class="ov-photo img-wrap img-reveal"><img alt="S. Saktheeswaran, founder of Astra Nexora, digital marketing company in Ramanathapuram" class="lqip" decoding="async" height="900" loading="lazy" sizes="(min-width: 1001px) 45vw, 92vw" src="assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp" srcset="assets/founder/s-saktheeswaran-founder-astra-nexora-w480.webp 480w, assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp 720w" width="720"/></div>
-<div class="ov-badge"><span class="svc-icon">{icon("seo")}</span><div><b>From Ramanathapuram</b><span>Founder-led agency</span></div></div>
+<div class="ov-photo img-wrap img-reveal"><img alt="S. Saktheeswaran, founder of Astra Nexora, digital marketing in {attr(c["city"])}" class="lqip" decoding="async" height="900" loading="lazy" sizes="(min-width: 1001px) 45vw, 92vw" src="assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp" srcset="assets/founder/s-saktheeswaran-founder-astra-nexora-w480.webp 480w, assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp 720w" width="720"/></div>
+<div class="ov-badge"><span class="svc-icon">{icon("seo")}</span><div><b>{esc(c["badge"][0])}</b><span>{esc(c["badge"][1])}</span></div></div>
 </div>
 <div class="about-copy">
-{heading("Why it matters", 'Your next customer is <span class="hl">searching right now.</span>', title_id="whyTitle")}
-<p data-reveal="">Pilgrims and tourists heading to Rameswaram look up hotels, lodges, restaurants and travel on Google Maps before they arrive. Families in Ramanathapuram search the same way for clinics, schools, shops and services near them. If your business doesn't show up, or shows old photos and no reviews, that customer calls someone else.</p>
-<p data-reveal="">Astra Nexora was founded in 2025 by {esc(f["name"])} (Sakthi), who is from Ramanathapuram. You get a local team that understands how people here search and buy, in Tamil and English, with the same standards we deliver for clients in Chennai.</p>
+{heading("Why it matters", c["why_title"], title_id="whyTitle")}
+{why}
 <div class="ideal" data-reveal=""><h3>Areas we serve<i>.</i></h3><ul class="chips">{towns}</ul></div>
 </div>
 </div>
@@ -1243,7 +1317,7 @@ def local_page():
 
 <section aria-labelledby="indTitle" class="sec services">
 <div class="wrap">
-{heading("Who we help", 'Businesses in <span class="hl">Ramanathapuram district.</span>', "Every business here is different. These are the ones that gain most from being easy to find online.", center=True, title_id="indTitle")}
+{heading("Who we help", c["ind_title"], "The businesses that gain most from being easy to find online.", center=True, title_id="indTitle")}
 <ul class="svc-grid">
 {inds}
 </ul>
@@ -1252,7 +1326,7 @@ def local_page():
 
 <section aria-labelledby="servicesTitle" class="sec services" id="services">
 <div class="wrap">
-{heading("What we do", 'Digital marketing services in <span class="hl">Ramanathapuram.</span>', "Start with one, or let us run the whole system.", center=True, title_id="servicesTitle")}
+{heading("What we do", f'Digital marketing services in <span class="hl">{esc(c["city"])}.</span>', "Start with one, or let us run the whole system.", center=True, title_id="servicesTitle")}
 <div class="svc-grid">
 {services}
 </div>
@@ -1261,12 +1335,14 @@ def local_page():
 
 <section aria-labelledby="processTitle" class="sec steps-sec">
 <div class="wrap">
-{heading("How we start", 'From a free check to <span class="hl">more calls.</span>', "Clear steps, clear costs, and reports you can read.", center=True, title_id="processTitle")}
+{heading("How we start", 'From a free check to <span class="hl">more enquiries.</span>', "Clear steps, clear costs, and reports you can read.", center=True, title_id="processTitle")}
 {timeline(HOME["process"])}
 </div>
 </section>
 
-{faq_section(LOCAL_FAQS, 'Digital marketing in Ramanathapuram, <span class="hl">answered.</span>')}
+{proof}
+
+{faq_section(c["faqs"], f'Digital marketing in {esc(c["city"])}, <span class="hl">answered.</span>')}
 
 {cta_band(home)}
 
@@ -1274,7 +1350,7 @@ def local_page():
 
 {footer(p, home)}
 '''
-    return head(title, desc, path, p, [schema], preload="pexels-5721014") + body + scripts(p)
+    return head(c["title"], c["desc"], path, p, [schema], preload=c["hero"][0]) + body + scripts(p)
 
 
 def not_found_page():
@@ -1316,7 +1392,7 @@ def llms_txt(posts=()):
         "",
         "## About",
         f"- [About Astra Nexora]({SITE}about.html): Who we are, founder, services, official channels and brand facts",
-        f"- [Digital marketing company in Ramanathapuram]({SITE}{LOCAL_SLUG}.html): Astra Nexora is based in Ramanathapuram and serves Rameswaram, Paramakudi, Keelakarai, the whole district, Chennai and all of Tamil Nadu",
+    ] + [f"- [{c['title'].split(' | ')[0]}]({SITE}{c['slug']}.html): {c['llms']}" for c in LOCAL_PAGES] + [
         "",
         "## Services",
     ]
@@ -1644,15 +1720,16 @@ def main():
         f.write(not_found_page())
     with open(os.path.join(ROOT, "about.html"), "w") as f:
         f.write(about_page())
-    with open(os.path.join(ROOT, LOCAL_SLUG + ".html"), "w") as f:
-        f.write(local_page())
+    for c in LOCAL_PAGES:
+        with open(os.path.join(ROOT, c["slug"] + ".html"), "w") as f:
+            f.write(local_page(c))
     with open(os.path.join(ROOT, "_headers"), "w") as f:
         f.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
                 "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n"
                 "/css/*\n  Cache-Control: public, max-age=86400\n/js/*\n  Cache-Control: public, max-age=86400\n")
     with open(os.path.join(ROOT, "llms.txt"), "w") as f:
         f.write(llms_txt(posts))
-    urls = ["", "about.html", LOCAL_SLUG + ".html"] + ["blog/"] + [f"blog/{x['slug']}.html" for x in posts] + [f"services/{s['slug']}.html" for s in SERVICES] + [f"projects/{pr['slug']}.html" for pr in PROJECTS] + ["projects/seo-report.html"]
+    urls = ["", "about.html"] + [c["slug"] + ".html" for c in LOCAL_PAGES] + ["blog/"] + [f"blog/{x['slug']}.html" for x in posts] + [f"services/{s['slug']}.html" for s in SERVICES] + [f"projects/{pr['slug']}.html" for pr in PROJECTS] + ["projects/seo-report.html"]
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         today = __import__("datetime").date.today().isoformat()
