@@ -653,6 +653,8 @@ def work_page(pr, i, items=PROJECTS, folder="work"):
 
 {gallery}
 
+{founder_band(p, "img/sakthi-pockets" if product else "img/sakthi-lean", "Built by" if product else "The person behind this project")}
+
 {"" if product and len(items) < 2 else f'''<section class="sec next-sec">
 <div class="wrap">
 <a class="next-card" href="{nxt["slug"]}.html">
@@ -782,15 +784,64 @@ def article_page(a):
 <div class="wrap faq-in">
 {sec_head("", "FAQ", 'Common <em>questions</em>', tid="artFaq")}
 {faq_list(a["faqs"])}
-<nav aria-label="Related pages" class="kw-more">{others}</nav>
 </div>
 </section>
+
+{founder_band(p, "img/sakthi-lean", "Written by")}
+
+{explore(p, a["slug"])}
 </main>
 
 {footer(p, h)}'''
     return (head(a["seo_title"], a["desc"], path, p, schema)
             .replace('content="profile" property="og:type"', 'content="article" property="og:type"')
             .replace(f'content="{SITE}assets/og.jpg" property="og:image"', f'content="{SITE}assets/{a["cover"][0]}-w1600.webp" property="og:image"')) + body
+
+
+def founder_band(prefix, photo="img/sakthi-lean", title=None):
+    """Meet-the-founder band shown on inner pages: photo, short bio, facts and links."""
+    facts = [("Based in", "Ramanathapuram, Tamil Nadu"), ("Role", "Founder & CEO, Astra Nexora"),
+             ("Works with", "Chennai & all of Tamil Nadu"), ("Education", "BBA, Einstein College")]
+    facts_html = "".join(f"<li><small>{esc(a)}</small><b>{esc(b)}</b></li>" for a, b in facts)
+    stats = "".join(f"<li><b>{esc(n)}</b><span>{esc(t)}</span></li>" for n, t in STATS)
+    agency = PROFILE["agency"]
+    return f'''<section aria-labelledby="fbTitle" class="sec founder-band">
+<div class="wrap fb-grid">
+<div class="fb-photo" data-reveal="">
+<div class="fb-frame">{img(photo, "S. Saktheeswaran (Sakthi), founder and CEO of Astra Nexora, digital marketing expert from Ramanathapuram", "(min-width: 1001px) 420px, 80vw", prefix)}</div>
+<div class="fb-badge"><i></i><div><b>Founder &amp; CEO</b><span>Astra Nexora</span></div></div>
+</div>
+<div class="fb-copy" data-reveal="">
+<span class="kicker">{esc(title or "The person behind the work")}</span>
+<h2 id="fbTitle">S. Saktheeswaran <em>(Sakthi)</em></h2>
+<p>I'm a digital marketer from Ramanathapuram and the founder of <a href="{agency[1]}" rel="noopener" target="_blank">{esc(agency[0])}</a>. I plan and do the work myself: SEO, Google Maps, websites, ads, social media and the automation that ties it together, for clinics, labs, brands and local businesses across Tamil Nadu.</p>
+<ul class="fb-facts">{facts_html}</ul>
+<ul class="fb-stats">{stats}</ul>
+<div class="actions">{btn("Chat on WhatsApp", WA, "btn-accent", target=True)}{btn("LinkedIn", PROFILE["social"][0][1], "btn-dark", ARROW_UR, target=True)}{btn("About me", prefix + "index.html#about", "btn-line")}</div>
+</div>
+</div>
+</section>'''
+
+
+def explore(prefix, skip="", extra=()):
+    """Grouped 'explore more' links that replace the long pill list."""
+    def li(href, label, blank=False):
+        t = ' rel="noopener" target="_blank"' if blank else ""
+        return f'<li><a href="{href}"{t}><span>{esc(label)}</span>{ARROW_UR}</a></li>'
+    kw = "".join(li(f"{prefix}{o['slug']}.html", o["seo_title"].split(" | ")[0]) for o in KEYWORD_PAGES if o["slug"] != skip)
+    arts = "".join(li(f"{prefix}insights/{a['slug']}.html", a["seo_title"]) for a in ARTICLES if a["slug"] != skip)
+    ext = "".join(li(u, t, True) for t, u in extra)
+    ext_col = f'<div class="ex-col"><h3>On the Astra Nexora site</h3><ul>{ext}</ul></div>' if ext else ""
+    return f'''<section aria-labelledby="exTitle" class="sec explore">
+<div class="wrap">
+{sec_head("", "Keep exploring", 'More from <em>Sakthi</em>', tid="exTitle")}
+<div class="ex-grid{" three" if ext else ""}" data-reveal="">
+<div class="ex-col"><h3>Services &amp; locations</h3><ul>{kw}</ul></div>
+<div class="ex-col"><h3>Case studies &amp; guides</h3><ul>{arts}</ul></div>
+{ext_col}
+</div>
+</div>
+</section>'''
 
 
 def keyword_page(k):
@@ -821,19 +872,26 @@ def keyword_page(k):
            "digital-marketing-expert-tamil-nadu": [("How to choose a digital marketing agency", "digital-marketing-agency-tamil-nadu"), ("Digital marketing for dentists", "digital-marketing-for-dentists")],
            "marketing-automation-expert": [("WhatsApp marketing & automation guide", "whatsapp-marketing-automation-small-business")],
            "freelance-digital-marketer-tamil-nadu": [("Website design cost in Tamil Nadu", "website-design-cost-tamil-nadu"), ("Google Ads for small business", "google-ads-small-business-india")]}
-    others += "".join(
-        f'<a href="{PROFILE["agency"][1]}{u[3:] if u.startswith("../") else "blog/" + u}.html" rel="noopener" target="_blank">{esc(t)} · Astra Nexora{"" if u.startswith("../") else " blog"} {ARROW_UR}</a>'
-        for t, u in ext.get(k["slug"], []))
+    extra = [(t, f'{PROFILE["agency"][1]}{u[3:] if u.startswith("../") else "blog/" + u}.html') for t, u in ext.get(k["slug"], [])]
     body = f'''{header(p, h)}
 
 <main id="main">
-<section class="cs-hero kw-hero" id="top">
-<div class="wrap">
+<section class="cs-hero kw-hero kw-split" id="top">
+<div class="wrap kw-grid">
+<div class="kw-copy">
 <a class="back" href="{h}#top">← {esc(PROFILE["name"])}</a>
 <span class="kicker">{esc(k["kicker"])}</span>
 <h1>{k["h1"]}</h1>
 <p class="sec-lead">{esc(k["lead"])}</p>
 <div class="actions">{btn("Chat on WhatsApp", WA, "btn-accent", target=True)}{btn("See my work", h + "#work", "btn-dark")}</div>
+<ul class="kw-proof">{"".join(f"<li><b>{esc(n)}</b><span>{esc(t)}</span></li>" for n, t in STATS)}</ul>
+</div>
+<div class="kw-visual" aria-hidden="true">
+<span class="kw-disc"></span>
+{img("img/sakthi-cut", "", "(min-width: 1001px) 440px, 70vw", p, eager=True, cls="kw-cut")}
+<span class="kw-chip c1"><i></i>{esc(k.get("area", ["Tamil Nadu"])[0])}</span>
+<span class="kw-chip c2">Founder · Astra Nexora</span>
+</div>
 </div>
 </section>
 
@@ -864,9 +922,12 @@ def keyword_page(k):
 <div class="wrap faq-in">
 {sec_head("", "FAQ", 'Common <em>questions</em>', tid="kwFaq")}
 {faq_list(k["faqs"])}
-<nav aria-label="Related pages" class="kw-more">{others}</nav>
 </div>
 </section>
+
+{founder_band(p, "img/s-saktheeswaran-seo-expert-tamil-nadu", "Who you'll work with")}
+
+{explore(p, k["slug"], extra)}
 </main>
 
 {footer(p, h)}'''

@@ -553,6 +553,38 @@ def org_node():
     }
 
 
+def founder_section(p, home):
+    """Meet-the-founder band, shared by the home page and every inner page."""
+    f = HOME["founder"]
+    timeline_html = "".join(f'<li><b>{y}</b><span>{esc(t)}</span></li>' for y, t in f["timeline"])
+    return f'''<section aria-labelledby="founderTitle" class="sec founder" id="founder">
+<div aria-hidden="true" class="orbs"><i></i><i></i></div>
+<div class="wrap founder-grid">
+<div class="founder-visual" data-reveal="">
+<span aria-hidden="true" class="fv-frame"></span>
+<div class="fv-photo img-wrap clip-reveal"><img alt="S. Saktheeswaran (Sakthi), Founder and Managing Director of Astra Nexora, digital marketing agency in Tamil Nadu" class="lqip" decoding="async" height="900" loading="lazy" sizes="(min-width: 1001px) 460px, 90vw" src="{p}assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp" srcset="{p}assets/founder/s-saktheeswaran-founder-astra-nexora-w480.webp 480w, {p}assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp 720w" width="720"/></div>
+<div class="fv-desk img-wrap"><img alt="Saktheeswaran, founder and CEO of Astra Nexora" class="lqip" decoding="async" height="900" loading="lazy" sizes="220px" src="{p}assets/founder/saktheeswaran-astra-nexora-ceo-w480.webp" width="720"/></div>
+<svg aria-hidden="true" class="fv-ring" viewbox="0 0 200 200"><defs><path d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" id="ringPath"/></defs><text><textPath href="#ringPath">ASTRA NEXORA · NEXT ERA IN DIGITAL MARKETING ·</textPath></text></svg>
+<div class="fv-badge"><b>Since 2025</b><span>Founder &amp; MD · Ramanathapuram</span></div>
+</div>
+<div class="founder-copy">
+{heading("Meet the founder", f'{esc(f["name"])}<span class="hl">.</span>', title_id="founderTitle", light=True)}
+<p class="founder-role" data-reveal="">{esc(f["role"])}</p>
+<p class="founder-lead" data-reveal="">{esc(f["bio"][0])}</p>
+<p class="founder-p" data-reveal="">{esc(f["bio"][1])} When you work with Astra Nexora, you work with him directly.</p>
+<ul class="founder-facts" data-reveal="">{"".join(f"<li><small>{a}</small><b>{b}</b></li>" for a, b in [("Based in", "Ramanathapuram, Tamil Nadu"), ("Works with", "Chennai &amp; all of Tamil Nadu"), ("Education", "BBA, Einstein College"), ("Also builds", "LeadReach, a lead generation SaaS")])}</ul>
+<ul class="founder-skills" data-reveal="">{"".join(f"<li>{x}</li>" for x in ["SEO &amp; local SEO", "Google Maps", "Websites", "Google &amp; Meta Ads", "WhatsApp API &amp; n8n", "Branding &amp; content"])}</ul>
+<ol class="founder-time" data-reveal="">{timeline_html}</ol>
+<div class="actions" data-reveal="">
+{btn("Talk to Sakthi", WA, "btn-white", target=True)}
+{btn("View portfolio", f["portfolio"], "btn-line", target=True)}
+{btn("LinkedIn", f["linkedin"], "btn-line", target=True)}
+</div>
+</div>
+</div>
+</section>'''
+
+
 def home_page(posts=()):
     p, home = "", ""
 
@@ -697,31 +729,7 @@ def home_page(posts=()):
 </ul>
 </section>
 
-<section aria-labelledby="founderTitle" class="sec founder" id="founder">
-<div aria-hidden="true" class="orbs"><i></i><i></i></div>
-<div class="wrap founder-grid">
-<div class="founder-visual" data-reveal="">
-<span aria-hidden="true" class="fv-frame"></span>
-<div class="fv-photo img-wrap clip-reveal"><img alt="S. Saktheeswaran (Sakthi), Founder and Managing Director of Astra Nexora, digital marketing agency in Tamil Nadu" class="lqip" decoding="async" height="900" loading="lazy" sizes="(min-width: 1001px) 460px, 90vw" src="assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp" srcset="assets/founder/s-saktheeswaran-founder-astra-nexora-w480.webp 480w, assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp 720w" width="720"/></div>
-<div class="fv-desk img-wrap"><img alt="Saktheeswaran, founder and CEO of Astra Nexora" class="lqip" decoding="async" height="900" loading="lazy" sizes="220px" src="assets/founder/saktheeswaran-astra-nexora-ceo-w480.webp" width="720"/></div>
-<svg aria-hidden="true" class="fv-ring" viewbox="0 0 200 200"><defs><path d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" id="ringPath"/></defs><text><textPath href="#ringPath">ASTRA NEXORA · NEXT ERA IN DIGITAL MARKETING ·</textPath></text></svg>
-<div class="fv-badge"><b>Since 2025</b><span>Founder &amp; MD</span></div>
-</div>
-<div class="founder-copy">
-{heading("Meet the founder", f'{esc(f["name"])}<span class="hl">.</span>', title_id="founderTitle", light=True)}
-<p class="founder-role" data-reveal="">{esc(f["role"])}</p>
-<p class="founder-lead" data-reveal="">{esc(f["bio"][0])}</p>
-<p class="founder-p" data-reveal="">{esc(f["bio"][1])} When you work with Astra Nexora, you work with him directly.</p>
-<ul class="founder-skills" data-reveal="">{"".join(f"<li>{x}</li>" for x in ["Digital marketing", "SEO", "Website development", "WordPress & Wix", "Branding", "Content creation"])}</ul>
-<ol class="founder-time" data-reveal="">{timeline_html}</ol>
-<div class="actions" data-reveal="">
-{btn("Talk to Sakthi", WA, "btn-white", target=True)}
-{btn("View portfolio", f["portfolio"], "btn-line", target=True)}
-{btn("LinkedIn", f["linkedin"], "btn-line", target=True)}
-</div>
-</div>
-</div>
-</section>
+{founder_section(p, home)}
 
 <section aria-labelledby="principlesTitle" class="sec principles" id="principles">
 <div aria-hidden="true" class="floaters"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i></div>
@@ -911,6 +919,8 @@ def service_page(s, index):
 </div>
 </section>
 
+{founder_section(p, home)}
+
 {cta_band(home)}
 
 </main>
@@ -1013,6 +1023,8 @@ def project_page(pr, index):
 </div>
 </div>
 </section>
+
+{founder_section(p, home)}
 
 {cta_band(home)}
 
@@ -1140,6 +1152,8 @@ def about_page():
 </section>
 
 {faq_section(ABOUT_FAQS, 'About Astra Nexora, <span class="hl">answered.</span>')}
+
+{founder_section(p, home)}
 
 {cta_band(home)}
 
@@ -1343,6 +1357,8 @@ def local_page(c):
 {proof}
 
 {faq_section(c["faqs"], f'Digital marketing in {esc(c["city"])}, <span class="hl">answered.</span>')}
+
+{founder_section(p, home)}
 
 {cta_band(home)}
 
@@ -1585,6 +1601,8 @@ def blog_index_page(posts):
 </div>
 </section>
 
+{founder_section(p, home)}
+
 {cta_band(home)}
 
 </main>
@@ -1688,6 +1706,8 @@ def post_page(post, posts):
 </section>
 
 {more}
+
+{founder_section(p, home)}
 
 {cta_band(home)}
 

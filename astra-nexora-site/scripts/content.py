@@ -593,7 +593,7 @@ HOME = {
         "role": "Founder & Managing Director",
         "bio": [
             "S. Saktheeswaran (Sakthi) is the Founder and Managing Director of Astra Nexora, specialising in digital marketing, SEO, website development, WordPress and Wix development, branding and content creation.",
-            "He focuses on helping businesses create digital experiences that combine creativity, strategy and measurable business growth.",
+            "From Ramanathapuram, he works with clinics, labs, brands and local businesses in Chennai and across Tamil Nadu, and builds his own marketing tools, including the LeadReach lead generation platform. His focus is simple: digital work that brings real enquiries.",
         ],
         "timeline": [
             ("2022", "Started in digital marketing, building expertise in SEO and web development"),
