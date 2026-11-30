@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from content import (ABOUT, ARTICLES, STORIES, BRING, DESIGNS, FAQS, KEYWORD_PAGES, PRINT, PRODUCTS, PROJECT_SEO, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, RESULTS, SERVICES,  # noqa: E402
+from content import (ABOUT, ARTICLES, STORIES, BRING, DESIGNS, FAQS, KEYWORD_PAGES, CARD_HIGHLIGHTS, PRINT, PRODUCTS, PROJECT_SEO, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, RESULTS, SERVICES,  # noqa: E402
                      SKILL_TABS, SOFT_SKILLS, STATS, TESTIMONIALS, TICKER, TOOLS, VIDEOS)
 
 SITE = os.environ.get("PORTFOLIO_URL", "https://saktheeswaran.netlify.app/")
@@ -206,13 +206,19 @@ def work_card(p, prefix, i, n=None):
         cls = " full" if i == 0 else (" wide" if i < 3 else "")
     else:
         cls = " wide" if i < 2 or ((n - 2) % 3 == 2 and i >= n - 2) else ""
+    meta = dict(p["meta"])
+    client = meta.get("Client", "").split(" (")[0]
+    metric, wins = CARD_HIGHLIGHTS.get(p["slug"], ("", []))
+    badge = f'<span class="wc-metric"><i></i>{esc(metric)}</span>' if metric else ""
+    wins_html = f'<ul class="wc-wins">{"".join(f"<li>{CHECK}<span>{esc(w)}</span></li>" for w in wins)}</ul>' if wins else ""
     return f'''<a class="work-card{cls}" data-reveal="" data-tag="{p["tag"]}" href="{prefix}work/{p["slug"]}.html">
-<div class="wc-media">{img(p["cover"], p["title"] + " project screenshot", "(min-width: 1001px) 640px, 92vw", prefix)}<span class="wc-go">{ARROW_UR}</span></div>
+<div class="wc-media">{img(p["cover"], p["title"] + " project screenshot", "(min-width: 1001px) 640px, 92vw", prefix)}<span class="wc-client">{esc(client)}</span>{badge}<span class="wc-go">{ARROW_UR}</span></div>
 <div class="wc-body">
-<span class="wc-cat">{esc(p["category"])}</span>
+<span class="wc-cat">{esc(p["category"])} <em>· {esc(meta.get("Year", ""))}</em></span>
 <h3>{esc(p["title"])}</h3>
 <p>{esc(p["summary"])}</p>
-<ul class="chips">{"".join(f"<li>{esc(t)}</li>" for t in p["tools"][:3])}</ul>
+{wins_html}
+<div class="wc-foot"><ul class="chips">{"".join(f"<li>{esc(t)}</li>" for t in p["tools"][:3])}</ul><span class="wc-more">View case study {ARROW}</span></div>
 </div>
 </a>'''
 
@@ -427,9 +433,10 @@ def home():
 <section aria-labelledby="workTitle" class="sec work" id="work">
 <div class="wrap">
 <div class="work-head">
-{sec_head("04", "Selected work", 'Recent <em>projects</em>', "Real websites, SEO and social media work for businesses.", tid="workTitle")}
+{sec_head("04", "Selected work", 'Recent <em>projects</em>', "Real client work: websites, SEO, automation and campaigns. Every project shows the problem, what I built and the result.", tid="workTitle")}
 <div aria-label="Filter projects" class="filters" data-reveal="">{filters}</div>
 </div>
+<div class="brand-strip" data-reveal=""><span class="bs-label">Brands I've worked with</span><ul>{"".join(f"<li><b>{esc(n)}</b><small>{esc(d)}</small></li>" for n, d in [("ProPedoZR", "Pediatric dental products"), ("Ankhor Dental Lab", "Dental laboratory"), ("Akeela Dental Care", "Dental clinic, Chennai"), ("GUGGULR", "Premium gift boxes"), ("Astra Nexora", "My agency")])}</ul><span class="bs-count"><b>{len(PROJECTS)}</b> case studies</span></div>
 <div class="work-grid">
 {works}
 </div>

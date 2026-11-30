@@ -1691,3 +1691,17 @@ KEYWORD_PAGES.insert(1, {
          "It depends on what you need. Send me your website on WhatsApp and I'll reply with a free audit and a quote."),
     ],
 })
+
+# Card highlights on the home page: a short real result for the image badge and two proof points.
+CARD_HIGHLIGHTS = {
+    "propedozr-whatsapp-doctor-outreach": ("150 doctors · 0 failed", ["About ₹1 a message, no subscription", "Meta-verified sender and approved template"]),
+    "astra-nexora-lead-outreach-system": ("205 leads in 2 days", ["Under a minute per lead, research to email", "₹0 a month to run"]),
+    "astra-nexora-website": ("Live & indexed", ["Service pages, projects and a blog", "Enquiries land on WhatsApp, details filled in"]),
+    "ankhor-case-booking-automation": ("Instant case alerts", ["Cases and scan files in one dashboard and app", "Online scan booking with no double bookings"]),
+    "ankhor-referral-program": ("Diwali campaign", ["Personal referral links shared on WhatsApp", "Referrals and rewards tracked in one dashboard"]),
+    "ankhor-dental-lab": ("Page for every product", ["Every page optimised, with a full sitemap", "Send a Case from any page"]),
+    "akeela-dental-care": ("Page for every treatment", ["SEO and Search Console from day one", "Booking, call and WhatsApp one tap away"]),
+    "akeela-whatsapp-automation": ("Bookings on WhatsApp", ["Name, number and treatment in every request", "Confirmed in one reply, no call-backs"]),
+    "guggulr-instagram": ("13 product creatives", ["One consistent premium style", "A named post for every collection"]),
+    "google-business-profile": ("Local SEO", ["Correct categories, services and details", "Real photos, updates and insights tracking"]),
+}
