@@ -9,7 +9,7 @@ PROFILE = {
     "headline": "SEO, AI automation & high-performance websites",
     "lead": ("I help businesses grow their online visibility, traffic and leads through structured, data-driven "
              "digital marketing, from SEO strategy to websites to marketing automation."),
-    "location": "Tamil Nadu, India",
+    "location": "Ramanathapuram, Tamil Nadu",
     "email": "saktheesw2005@gmail.com",
     "whatsapp": "918838417707",
     "resume": "https://docs.google.com/document/d/1brBd7zu546so_-IKQJtDZykJBsVI6wHi/preview",
@@ -25,8 +25,8 @@ STATS = [("2+", "Years experience"), ("18+", "Projects completed"), ("12+", "Hap
 RESULTS = [("98%", "Client satisfaction"), ("200%", "Revenue growth delivered for clients")]
 
 ABOUT = [
-    "I'm S. Saktheeswaran (Sakthi), founder & CEO of Astra Nexora and a digital marketing and SEO expert based in "
-    "Tamil Nadu, India. I help businesses grow their online visibility, traffic and lead generation through structured, data-driven "
+    "I'm S. Saktheeswaran (Sakthi), founder & CEO of Astra Nexora and a digital marketing and SEO expert from "
+    "Ramanathapuram, Tamil Nadu, working with businesses in Chennai and across Tamil Nadu. I help businesses grow their online visibility, traffic and lead generation through structured, data-driven "
     "digital marketing. As founder of Astra Nexora, I run end-to-end digital marketing across multiple brands, "
     "handling everything from SEO strategy to website development to marketing automation, personally.",
     "I don't outsource strategy, I execute it myself. That means faster iteration, tighter feedback loops and "
@@ -440,7 +440,7 @@ PROJECT_SEO = {
 # Questions people search about Sakthi; shown on the home page with FAQPage schema
 FAQS = [
     ("Who is S Saktheeswaran?",
-     "S. Saktheeswaran (Sakthi) is a digital marketing and SEO expert from Tamil Nadu, India, and the founder & CEO of "
+     "S. Saktheeswaran (Sakthi) is a digital marketing and SEO expert from Ramanathapuram, Tamil Nadu, and the founder & CEO of "
      "Astra Nexora, a digital marketing agency. He works on SEO, websites, Google and Meta ads and marketing automation."),
     ("Who is the founder of Astra Nexora?",
      "Astra Nexora was founded in 2025 by S. Saktheeswaran (Sakthi). He leads strategy and delivery for every client himself."),

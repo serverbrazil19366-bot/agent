@@ -241,7 +241,7 @@ def home():
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Person", "@id": SITE + "#person", "name": PROFILE["name"],
          "alternateName": ["Sakthi", "S Saktheeswaran", "Saktheeswaran S", "Saktheeswaran"],
-         "description": "Founder & CEO of Astra Nexora and a digital marketing and SEO expert in Tamil Nadu, India.",
+         "description": "Founder & CEO of Astra Nexora and a digital marketing and SEO expert from Ramanathapuram, Tamil Nadu, working with businesses in Chennai and across Tamil Nadu.",
          "jobTitle": "Founder & CEO, Astra Nexora", "url": SITE, "email": EMAIL, "image": [
              {"@type": "ImageObject", "contentUrl": SITE + "assets/img/s-saktheeswaran-seo-expert-tamil-nadu-w900.webp", "width": 900, "height": 1125,
               "name": "S. Saktheeswaran, Founder of Astra Nexora", "caption": "S. Saktheeswaran (Sakthi), Founder & CEO of Astra Nexora"},
@@ -250,7 +250,9 @@ def home():
              {"@type": "ImageObject", "contentUrl": SITE + "assets/img/sakthi-saktheeswaran-astra-nexora-ceo-w800.webp",
               "name": "Sakthi, CEO of Astra Nexora", "caption": "Sakthi (S. Saktheeswaran), CEO of Astra Nexora"}],
          "alumniOf": {"@type": "CollegeOrUniversity", "name": "Einstein College of Arts & Science, Tirunelveli"},
-         "address": {"@type": "PostalAddress", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
+         "address": {"@type": "PostalAddress", "addressLocality": "Ramanathapuram", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
+         "homeLocation": {"@type": "Place", "name": "Ramanathapuram, Tamil Nadu, India"},
+         "areaServed": [{"@type": "City", "name": "Ramanathapuram"}, {"@type": "City", "name": "Chennai"}, {"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
          "sameAs": [u for _, u in PROFILE["social"]] + [PROFILE["agency"][1]],
          "worksFor": {"@id": PROFILE["agency"][1] + "#org"},
          "knowsAbout": ["Digital marketing", "SEO", "Local SEO", "Website development", "n8n automation", "WhatsApp automation", "Google Ads", "Meta Ads", "Google Analytics 4"]},
@@ -869,12 +871,12 @@ def keyword_page(k):
 
 LLMS = f"""# {PROFILE["name"]} (Sakthi)
 
-> {PROFILE["name"]} (Sakthi) is a digital marketing and SEO expert from Tamil Nadu, India, and the founder & CEO of Astra Nexora ({PROFILE["agency"][1]}), a digital marketing agency founded in 2025. He works on SEO and local SEO, websites, Google and Meta ads, n8n and WhatsApp automation and social media creatives.
+> {PROFILE["name"]} (Sakthi) is a digital marketing and SEO expert from Ramanathapuram, Tamil Nadu, India, and the founder & CEO of Astra Nexora ({PROFILE["agency"][1]}), a digital marketing agency founded in 2025. He works on SEO and local SEO, websites, Google and Meta ads, n8n and WhatsApp automation and social media creatives.
 
 - Portfolio: {SITE}
 - LinkedIn: {PROFILE["social"][0][1]}
 - Email: {EMAIL}
-- Location: Tamil Nadu, India (works with clients across India)
+- Location: Ramanathapuram, Tamil Nadu, India (works with clients in Ramanathapuram, Chennai, across Tamil Nadu and India)
 
 ## Pages
 """ + "".join(f"- [{k['seo_title'].split(' | ')[0]}]({SITE}{k['slug']}.html): {k['desc']}\n" for k in KEYWORD_PAGES) + """

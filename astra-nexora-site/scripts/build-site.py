@@ -235,7 +235,7 @@ def header(prefix, home):
 <a href="mailto:{EMAIL}">{svg(I_MAIL)}{EMAIL}</a>
 <a href="{WA}" rel="noopener" target="_blank">{svg(I_CHAT)}Chat on WhatsApp</a>
 </div>
-<p class="tb-right">{svg(I_PIN)}Tamil Nadu · Serving all of India</p>
+<p class="tb-right">{svg(I_PIN)}Ramanathapuram · Chennai · Serving all of Tamil Nadu</p>
 </div>
 </div>
 <header class="site-header" id="header">
@@ -291,7 +291,7 @@ def footer(prefix, home):
 <div class="wrap footer-grid">
 <div class="footer-brand">
 <a aria-label="Astra Nexora — home" class="brand" href="{home}#home">{logo(prefix)}</a>
-<p>A digital marketing agency in Tamil Nadu for SEO, websites, branding and performance marketing, planned as one system.</p>
+<p>A digital marketing agency from Ramanathapuram, serving Chennai and all of Tamil Nadu: SEO, websites, branding and performance marketing, planned as one system.</p>
 <div class="social">{social}</div>
 </div>
 <div class="footer-col">
@@ -303,7 +303,7 @@ def footer(prefix, home):
 <ul class="footer-contact">
 <li>{svg(I_CHAT)}<a href="{WA}" rel="noopener" target="_blank">Chat on WhatsApp</a></li>
 <li>{svg(I_MAIL)}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
-<li>{svg(I_PIN)}<span>Tamil Nadu, India<br/>Serving clients across India</span></li>
+<li>{svg(I_PIN)}<span>Ramanathapuram, Tamil Nadu<br/>Serving Chennai, all of Tamil Nadu &amp; India</span></li>
 </ul>
 </div>
 <div class="footer-col">
@@ -391,7 +391,7 @@ def contact_section():
 <ul class="contact-list">
 <li>{svg(I_CHAT)}<div><small>WhatsApp</small><a href="{WA}" rel="noopener" target="_blank">Chat with us now</a></div></li>
 <li>{svg(I_MAIL)}<div><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-<li>{svg(I_PIN)}<div><small>Based in</small><span>Tamil Nadu, India</span></div></li>
+<li>{svg(I_PIN)}<div><small>Based in</small><span>Ramanathapuram, Tamil Nadu · serving Chennai &amp; all of Tamil Nadu</span></div></li>
 </ul>
 <p class="contact-status"><i aria-hidden="true" class="live-dot"></i>Replies usually within 24 hours</p>
 </div>
@@ -533,7 +533,7 @@ def org_node():
         "legalName": "Astra Nexora",
         "alternateName": ["AstraNexora", "Astra Nexora Digital Marketing", "Astra Nexora Digital Marketing Agency"],
         "slogan": "Next Era in Digital Marketing",
-        "description": "Astra Nexora (AstraNexora) is a digital marketing agency in Tamil Nadu, India for SEO, websites, branding, social media, performance marketing, WhatsApp Business API marketing and AI automation. Official website: " + SITE,
+        "description": "Astra Nexora (AstraNexora) is a digital marketing agency based in Ramanathapuram, Tamil Nadu, serving Chennai and businesses across Tamil Nadu and India, for SEO, websites, branding, social media, performance marketing, WhatsApp Business API marketing and AI automation. Official website: " + SITE,
         "url": SITE,
         "mainEntityOfPage": SITE + "about.html",
         "logo": {"@type": "ImageObject", "url": SITE + "assets/brand/logo-square.png", "width": 512, "height": 512},
@@ -541,9 +541,9 @@ def org_node():
         "email": EMAIL,
         "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL, "areaServed": "IN", "availableLanguage": ["English", "Tamil"]},
         "foundingDate": "2025",
-        "foundingLocation": {"@type": "Place", "name": "Tamil Nadu, India"},
-        "address": {"@type": "PostalAddress", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
-        "areaServed": {"@type": "Country", "name": "India"},
+        "foundingLocation": {"@type": "Place", "name": "Ramanathapuram, Tamil Nadu, India"},
+        "address": {"@type": "PostalAddress", "addressLocality": "Ramanathapuram", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
+        "areaServed": [{"@type": "City", "name": "Ramanathapuram"}, {"@type": "City", "name": "Chennai"}, {"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
         "knowsAbout": KNOWS,
         "founder": {"@type": "Person", "@id": f["portfolio"] + "#person", "name": f["name"],
                     "image": SITE + "assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp",
@@ -573,13 +573,13 @@ def home_page(posts=()):
                 "@type": "ProfessionalService",
                 "@id": SITE + "#service",
                 "name": "Astra Nexora",
-                "description": "Digital marketing agency in Tamil Nadu, India: " + ", ".join(s["title"] for s in SERVICES) + ".",
+                "description": "Digital marketing agency in Ramanathapuram, serving Chennai and all of Tamil Nadu, India: " + ", ".join(s["title"] for s in SERVICES) + ".",
                 "url": SITE,
                 "image": SITE + "assets/og-image.jpg",
                 "email": EMAIL,
                 "parentOrganization": {"@id": SITE + "#organization"},
-                "address": {"@type": "PostalAddress", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
-                "areaServed": {"@type": "Country", "name": "India"},
+                "address": {"@type": "PostalAddress", "addressLocality": "Ramanathapuram", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
+                "areaServed": [{"@type": "City", "name": "Ramanathapuram"}, {"@type": "City", "name": "Chennai"}, {"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
                 "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["title"], "url": SITE + f"services/{s['slug']}.html"}} for s in SERVICES],
                 "sameAs": [u for _, u in SOCIAL],
             },
@@ -588,7 +588,7 @@ def home_page(posts=()):
     faq = {"@context": "https://schema.org", **faq_schema(HOME["faqs"])}
 
     title = "Astra Nexora | Digital Marketing & SEO Agency in Tamil Nadu"
-    desc = ("Astra Nexora (AstraNexora) is a digital marketing agency in Tamil Nadu, India: SEO, websites, branding, "
+    desc = ("Astra Nexora (AstraNexora) is a digital marketing agency in Ramanathapuram & Chennai, serving all of Tamil Nadu: SEO, websites, branding, "
             "social media, Google & Meta ads and AI automation.")
 
     cards = "\n".join(svc_card(i, s["title"], SERVICE_TAGLINES[s["slug"]] + ". " + strip_tags(s["lead"]).split(". ")[0] + ".",
@@ -611,7 +611,7 @@ def home_page(posts=()):
         (I_CHAT, "Want a quick answer? Tap to", "chat with us on WhatsApp", WA, True),
         (I_MAIL, "Prefer email? Send your brief or questions to", EMAIL, f"mailto:{EMAIL}", False),
         (I_SHARE, "Follow our work and tips on", "Instagram, LinkedIn, Facebook", "#founder", False),
-        (I_PIN, "Based in Tamil Nadu, working with businesses across", "all of India", "#contact", False),
+        (I_PIN, "Based in Ramanathapuram, working with businesses in Chennai, across Tamil Nadu and", "all of India", "#contact", False),
     ]
     info_html = "\n".join(
         f'<li class="info-card" data-reveal=""><span class="info-ic">{svg(ic)}</span>{svg(ic, "info-ghost")}'
@@ -649,7 +649,7 @@ def home_page(posts=()):
 <span aria-hidden="true" class="tri tri-b"></span>
 <div class="col-big img-wrap clip-reveal">{img("pexels-39205089", "Team planning a marketing strategy around a table", "(min-width: 1001px) 40vw, 90vw", p)}</div>
 <div class="col-small img-wrap">{img("pexels-6476246", "Reviewing campaign results on a tablet", "(min-width: 1001px) 20vw, 50vw", p)}</div>
-<div class="col-badge"><b>2025</b><span>Founded in Tamil Nadu</span></div>
+<div class="col-badge"><b>2025</b><span>Founded in Ramanathapuram</span></div>
 </div>
 <div class="about-copy">
 {heading("About us", 'Few reasons why you should <span class="hl">choose us.</span>', title_id="aboutTitle")}
@@ -820,7 +820,7 @@ def service_page(s, index):
                 "description": desc,
                 "url": SITE + path,
                 "provider": {"@type": "ProfessionalService", "name": "Astra Nexora", "url": SITE},
-                "areaServed": [{"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
+                "areaServed": [{"@type": "City", "name": "Ramanathapuram"}, {"@type": "City", "name": "Chennai"}, {"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
                 "hasOfferCatalog": {"@type": "OfferCatalog", "name": s["title"], "itemListElement": [
                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "description": d}} for n, d in s["includes"]]},
             },
@@ -1025,11 +1025,11 @@ def project_page(pr, index):
 
 ABOUT_FAQS = [
     ("What is Astra Nexora?",
-     "Astra Nexora (also written AstraNexora) is a digital marketing agency in Tamil Nadu, India. It offers SEO, website design, branding, social media marketing, Google and Meta ads, WhatsApp Business API marketing and AI automation for businesses across India."),
+     "Astra Nexora (also written AstraNexora) is a digital marketing agency based in Ramanathapuram, Tamil Nadu, serving Chennai and all of Tamil Nadu. It offers SEO, website design, branding, social media marketing, Google and Meta ads, WhatsApp Business API marketing and AI automation for businesses across India."),
     ("Who founded Astra Nexora?",
      "Astra Nexora was founded in 2025 by S. Saktheeswaran (Sakthi), who is its Founder and Managing Director."),
     ("Where is Astra Nexora based?",
-     "Astra Nexora is based in Tamil Nadu, India, and works with clients across India."),
+     "Astra Nexora is based in Ramanathapuram, Tamil Nadu. It works with businesses in Chennai, across Tamil Nadu and all over India."),
     ("What is the official website of Astra Nexora?",
      "The official website is astranexora.netlify.app. The agency's official social profiles are linked on this page."),
     ("What does Astra Nexora's tagline mean?",
@@ -1043,8 +1043,8 @@ def about_page():
     p, home = "", "index.html"
     path = "about.html"
     f = HOME["founder"]
-    title = "About Astra Nexora | Digital Marketing Agency, Tamil Nadu"
-    desc = ("About Astra Nexora (AstraNexora): a digital marketing agency in Tamil Nadu, India, founded in 2025 by S. Saktheeswaran. "
+    title = "About Astra Nexora | Digital Marketing Agency, Ramanathapuram & Chennai"
+    desc = ("About Astra Nexora (AstraNexora): a digital marketing agency in Ramanathapuram, serving Chennai and all of Tamil Nadu, founded in 2025 by S. Saktheeswaran. "
             "Services, founder, official website and social profiles.")
     schema = {
         "@context": "https://schema.org",
@@ -1062,16 +1062,17 @@ def about_page():
     hero = page_hero(
         home, [("Home", home), ("About", None)], "About us",
         split_title("About <em>Astra Nexora.</em>"),
-        "Astra Nexora (AstraNexora) is a digital marketing agency in Tamil Nadu, India. "
+        "Astra Nexora (AstraNexora) is a digital marketing agency from Ramanathapuram, serving Chennai and all of Tamil Nadu. "
         "Founded in 2025 by S. Saktheeswaran, we plan SEO, websites, branding, ads and automation as one system for businesses across India.",
         btn("Our services", f"{home}#services", "btn-white") + btn("Chat on WhatsApp", WA, "btn-white", target=True),
         img("pexels-39205089", "The Astra Nexora team planning a client marketing strategy", "(min-width: 1001px) 55vw, 100vw", p, eager=True))
-    facts = [("Founded", "2025"), ("Based in", "Tamil Nadu, India"), ("Serving", "All of India"), ("Services", "10 service areas")]
+    facts = [("Founded", "2025"), ("Based in", "Ramanathapuram, TN"), ("Serving", "Chennai & all of Tamil Nadu"), ("Services", "10 service areas")]
     glance = [
         ("Name", "Astra Nexora (also written AstraNexora)"),
         ("What we are", "Digital marketing agency"),
         ("Tagline", "Next Era in Digital Marketing"),
-        ("Founded", "2025, in Tamil Nadu, India"),
+        ("Founded", "2025, in Ramanathapuram, Tamil Nadu"),
+        ("Based in", "Ramanathapuram, serving Chennai, all of Tamil Nadu and India"),
         ("Founder", f"{f['name']} (Sakthi), {f['role']}"),
         ("Serving", "Businesses, brands and creators across India"),
         ("Official website", "astranexora.netlify.app"),
@@ -1099,7 +1100,7 @@ def about_page():
 <div class="ov-media" data-reveal="">
 <span aria-hidden="true" class="tri tri-a"></span>
 <div class="ov-photo img-wrap img-reveal"><img alt="S. Saktheeswaran, founder of Astra Nexora" class="lqip" decoding="async" height="900" loading="lazy" sizes="(min-width: 1001px) 45vw, 92vw" src="assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp" srcset="assets/founder/s-saktheeswaran-founder-astra-nexora-w480.webp 480w, assets/founder/s-saktheeswaran-founder-astra-nexora-w720.webp 720w" width="720"/></div>
-<div class="ov-badge"><span class="svc-icon">{icon("branding")}</span><div><b>Since 2025</b><span>Tamil Nadu, India</span></div></div>
+<div class="ov-badge"><span class="svc-icon">{icon("branding")}</span><div><b>Since 2025</b><span>Ramanathapuram, TN</span></div></div>
 </div>
 <div class="about-copy">
 {heading("Who we are", 'Astra Nexora, <span class="hl">in short.</span>', title_id="whoTitle")}
@@ -1179,7 +1180,7 @@ def llms_txt(posts=()):
     lines = [
         "# Astra Nexora",
         "",
-        "> Astra Nexora (AstraNexora) is a digital marketing agency in Tamil Nadu, India. Tagline: Next Era in Digital Marketing. "
+        "> Astra Nexora (AstraNexora) is a digital marketing agency based in Ramanathapuram, Tamil Nadu, serving Chennai and all of Tamil Nadu, India. Tagline: Next Era in Digital Marketing. "
         "Founded in 2025 by S. Saktheeswaran (Sakthi), Founder & Managing Director (portfolio: https://saktheeswaran.netlify.app/). Serves businesses across India.",
         "",
         f"The official website of Astra Nexora is {SITE} . The About page with brand facts is {SITE}about.html . "

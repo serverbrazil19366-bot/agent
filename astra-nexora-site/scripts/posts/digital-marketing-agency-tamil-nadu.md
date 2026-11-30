@@ -80,4 +80,4 @@ A: A freelancer can work well for one specific task. An agency is better when yo
 Q: How long should I give an agency before judging results?
 A: Give ads at least a month of data, and give SEO three to six months. You should still see progress reports and early signs well before that.
 Q: Do you work with businesses outside Tamil Nadu?
-A: Yes. Astra Nexora is based in Tamil Nadu and works with businesses across India.
+A: Yes. Astra Nexora is based in Ramanathapuram, works with businesses in Chennai and all over Tamil Nadu, and with businesses across India.
