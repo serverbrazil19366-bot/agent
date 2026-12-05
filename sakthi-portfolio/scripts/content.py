@@ -413,8 +413,8 @@ TESTIMONIALS = [
 
 # Search titles and descriptions for the case studies (the on-page title stays as above)
 PROJECT_SEO = {
-    "leadreach": ("LeadReach – Lead Generation SaaS Built by S. Saktheeswaran",
-                                       "LeadReach is a multi-tenant lead generation SaaS built solo by S. Saktheeswaran: Google Maps lead finding, WhatsApp and email outreach, a unified reply inbox and pay-first billing."),
+    "leadreach": ("LeadReach – Lead Generation SaaS for Local Businesses",
+                  "LeadReach finds local businesses on Google Maps, reaches them on WhatsApp and email from your own number and puts every reply in one inbox."),
     "propedozr-whatsapp-doctor-outreach": ("WhatsApp Business API Campaign Platform – ProPedoZR Case Study",
                                            "How S. Saktheeswaran built an in-house WhatsApp Cloud API platform that sends personalised campaigns to 280+ dentists with no monthly subscription."),
     "astra-nexora-lead-outreach-system": ("Automated Lead Outreach System – Astra Nexora Case Study",
@@ -1594,8 +1594,7 @@ KEYWORD_PAGES.insert(0, {
     "slug": "digital-marketing-expert-ramanathapuram",
     "nav": "Ramanathapuram",
     "seo_title": "Digital Marketing Expert in Ramanathapuram | S Saktheeswaran",
-    "desc": ("Digital marketing in Ramanathapuram by S. Saktheeswaran (Sakthi), founder of Astra Nexora: Google Maps and "
-             "local SEO, websites, Google and Meta ads and WhatsApp automation for local businesses."),
+    "desc": "Digital marketing expert in Ramanathapuram: Google Maps, local SEO, websites, ads and WhatsApp automation by S. Saktheeswaran, founder of Astra Nexora.",
     "kicker": "Digital marketing · Ramanathapuram",
     "h1": "Digital marketing expert in <em>Ramanathapuram</em>",
     "lead": ("I'm Sakthi, from Ramanathapuram, and the founder of Astra Nexora, a digital marketing company. I help businesses "
@@ -1649,8 +1648,7 @@ KEYWORD_PAGES.insert(1, {
     "slug": "digital-marketing-expert-chennai",
     "nav": "Chennai",
     "seo_title": "Digital Marketing Expert in Chennai | S Saktheeswaran",
-    "desc": ("Digital marketing for Chennai businesses by S. Saktheeswaran (Sakthi), founder of Astra Nexora: SEO, Google Maps, "
-             "websites, Google and Meta ads and WhatsApp automation, with real work for a T. Nagar dental clinic."),
+    "desc": "Digital marketing expert for Chennai businesses: SEO, Google Maps, websites, ads and WhatsApp automation by S. Saktheeswaran of Astra Nexora.",
     "kicker": "Digital marketing · Chennai",
     "h1": "Digital marketing expert for <em>Chennai</em> businesses",
     "lead": ("I'm Sakthi, founder of Astra Nexora. I work with businesses across Chennai on SEO, Google Maps, websites, ads and "
@@ -1742,8 +1740,7 @@ KEYWORD_PAGES.insert(2, {
     "slug": "custom-saas-tool-development",
     "nav": "Custom SaaS",
     "seo_title": "Custom SaaS & Business Tool Development | S Saktheeswaran",
-    "desc": ("Custom software for your business by S. Saktheeswaran, builder of the LeadReach SaaS: lead generation tools, WhatsApp "
-             "campaign platforms, booking portals and dashboards, built around how you work."),
+    "desc": "Custom software and SaaS tools by S. Saktheeswaran, builder of LeadReach: lead finders, WhatsApp campaign platforms, booking portals and dashboards.",
     "kicker": "Custom tools · SaaS",
     "h1": "Custom SaaS &amp; business tools <em>built for you</em>",
     "lead": ("Stop paying monthly for software built for someone else. I design and build tools around how your business actually "

@@ -60,6 +60,10 @@ Track how many WhatsApp enquiries come from your website, ads and Google Busines
 
 Astra Nexora builds WhatsApp booking flows, automation and integrations with n8n for clinics and small businesses. See our [AI and marketing automation services](../services/ai-automation.html).
 
+## Want WhatsApp outreach that finds new customers too?
+
+Campaigns reach people already on your list. To reach new businesses, we built [LeadReach](leadreach-lead-generation-saas.html), a lead generation SaaS that finds local businesses on Google Maps and messages them on WhatsApp from your own number. We can also build a [custom tool](../services/custom-saas-development.html) around your own workflow.
+
 ## Frequently asked questions
 
 Q: Is WhatsApp marketing free?

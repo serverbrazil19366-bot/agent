@@ -446,7 +446,7 @@ def home():
 <div class="wrap">
 <div class="work-head">
 {sec_head("05", "What I offer", 'Services I <em>provide</em>', tid="svcTitle")}
-<p class="sec-lead side" data-reveal="">End-to-end digital marketing tailored to your goals, from strategy to execution and reporting.</p>
+<p class="sec-lead side" data-reveal="">End-to-end digital marketing for businesses in <a href="digital-marketing-expert-ramanathapuram.html">Ramanathapuram</a>, <a href="digital-marketing-expert-chennai.html">Chennai</a> and across Tamil Nadu, plus <a href="custom-saas-tool-development.html">custom software and SaaS tools</a> built for your business.</p>
 </div>
 <ul class="svc-grid">{services}</ul>
 </div>

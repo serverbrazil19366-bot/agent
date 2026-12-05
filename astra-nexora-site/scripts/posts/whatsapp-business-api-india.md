@@ -61,6 +61,10 @@ Meta charges per conversation or message by category (marketing, utility, authen
 
 We handle Meta verification, templates, contact cleaning, your own campaign dashboard and safe sending. See our [WhatsApp Business API marketing service](../services/whatsapp-business-api-marketing.html), or read about our [WhatsApp automation](whatsapp-marketing-automation-small-business.html) work.
 
+## Want WhatsApp outreach that finds new customers too?
+
+Campaigns reach people already on your list. To reach new businesses, we built [LeadReach](leadreach-lead-generation-saas.html), a lead generation SaaS that finds local businesses on Google Maps and messages them on WhatsApp from your own number. We can also build a [custom tool](../services/custom-saas-development.html) around your own workflow.
+
 ## Frequently asked questions
 
 Q: Can I use the WhatsApp Business API with my existing number?

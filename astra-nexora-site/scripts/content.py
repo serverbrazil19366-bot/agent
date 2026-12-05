@@ -381,7 +381,7 @@ SERVICES = [
             ("Will it work for my industry?", "If you sell to other businesses, usually yes. The search, the checks and the email wording are set up for your industry."),
             ("Can I see it working?", "Yes. We run the same system for Astra Nexora's own outreach, and our case study shows the real dashboards and emails."),
         ],
-        "related": ["ai-automation", "email-lead-generation", "website-development"],
+        "related": ["custom-saas-development", "email-lead-generation", "ai-automation"],
     },
 
     {
@@ -426,7 +426,7 @@ SERVICES = [
             ("Can customers reply?", "Yes. Replies and button clicks are routed to your team's WhatsApp number so a person answers."),
             ("Can I see an example?", "Yes. We built this for ProPedoZR, which messaged 150 dentists on day one with zero failures. The case study is on our founder's portfolio."),
         ],
-        "related": ["ai-automation", "lead-generation-automation", "email-lead-generation"],
+        "related": ["custom-saas-development", "lead-generation-automation", "email-lead-generation"],
     },
 ]
 
@@ -627,7 +627,7 @@ HOME = {
 SERVICES.append({
     "slug": "custom-saas-development",
     "seo_title": "Custom SaaS & Business Tool Development | Astra Nexora",
-    "seo_desc": "Custom software for your business: lead generation tools, WhatsApp campaign platforms, booking systems, client portals and dashboards, built around how you work. From Astra Nexora, Ramanathapuram.",
+    "seo_desc": "Custom software and SaaS for your business: lead generation tools, WhatsApp campaign platforms, booking portals and dashboards, built by Astra Nexora.",
     "nav": "Custom SaaS & Business Tools",
     "title": "Custom SaaS & Business Tool Development",
     "h1": "Your own software, <em>built around your business.</em>",
@@ -674,7 +674,7 @@ PROJECTS.insert(0, {
     "real": True,
     "title": "LeadReach – Lead Generation SaaS",
     "category": "Custom SaaS Development",
-    "summary": "Our own multi-tenant SaaS: it finds high-rated local businesses on Google Maps, reaches them on WhatsApp and email from each client's own number, and drops every reply into one inbox.",
+    "summary": "Our own SaaS that finds local businesses on Google Maps, reaches them on WhatsApp and email, and puts every reply in one inbox.",
     "hero": "leadreach-cover",
     "hero_alt": "LeadReach landing page: new clients on autopilot",
     "second": "leadreach-pricing",

@@ -942,6 +942,9 @@ def project_page(pr, index):
     schema = {
         "@context": "https://schema.org",
         "@graph": [
+            *([{"@type": "SoftwareApplication", "name": "LeadReach", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+                "description": pr["summary"], "url": SITE + path, "creator": {"@id": SITE + "#organization"},
+                "offers": {"@type": "Offer", "price": "3499", "priceCurrency": "INR"}}] if pr["slug"] == "leadreach-saas" else []),
             {"@type": "CreativeWork", "name": pr["title"], "description": pr["summary"], "genre": "Case study" if real else "Concept project",
              "creator": {"@type": "Organization", "name": "Astra Nexora", "url": SITE}},
             breadcrumb_schema([("Home", ""), ("Work", "#work"), (pr["title"], path)]),
@@ -1171,8 +1174,7 @@ LOCAL_PAGES = [
     {
         "slug": LOCAL_SLUG, "city": "Ramanathapuram", "nav": "Ramanathapuram",
         "title": "Digital Marketing Company in Ramanathapuram | Astra Nexora",
-        "desc": ("Astra Nexora is a digital marketing company in Ramanathapuram: Google Maps and local SEO, websites, Google & Meta ads, "
-                 "social media and WhatsApp automation for businesses in Ramanathapuram, Rameswaram and Paramakudi."),
+        "desc": "Digital marketing company in Ramanathapuram: Google Maps, local SEO, websites, ads and WhatsApp automation for businesses in Rameswaram and Paramakudi.",
         "kicker": "Ramanathapuram · Tamil Nadu",
         "h1": "Digital marketing company in <em>Ramanathapuram.</em>",
         "lead": ("Astra Nexora is a digital marketing company from Ramanathapuram. We help local businesses in Ramanathapuram, Rameswaram, "
@@ -1222,8 +1224,7 @@ LOCAL_PAGES = [
     {
         "slug": "digital-marketing-agency-chennai", "city": "Chennai", "nav": "Chennai",
         "title": "Digital Marketing Agency in Chennai | SEO & Ads – Astra Nexora",
-        "desc": ("Astra Nexora is a digital marketing agency serving Chennai: SEO, Google Maps, websites, Google & Meta ads, social media "
-                 "and WhatsApp automation for clinics, startups and local businesses. Free website audit."),
+        "desc": "Digital marketing agency for Chennai businesses: SEO, Google Maps, websites, Google & Meta ads and WhatsApp automation. Free website audit.",
         "kicker": "Chennai · Tamil Nadu",
         "h1": "Digital marketing agency for <em>Chennai businesses.</em>",
         "lead": ("Astra Nexora works with businesses across Chennai on SEO, Google Maps, websites, ads and automation, planned as one "

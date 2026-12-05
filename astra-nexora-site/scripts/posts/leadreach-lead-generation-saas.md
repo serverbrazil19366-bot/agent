@@ -1,7 +1,7 @@
 ---
 title: How we built LeadReach: <em>a lead generation SaaS for local businesses</em>
 seo_title: LeadReach: How We Built a Lead Generation SaaS
-description: How Astra Nexora built LeadReach, a multi-tenant SaaS that finds local businesses on Google Maps, reaches them on WhatsApp and email from the client's own number, and collects every reply in one inbox.
+description: How we built LeadReach, a SaaS that finds local businesses on Google Maps, messages them on WhatsApp and email, and collects every reply in one inbox.
 date: 2026-12-05
 category: Automation
 image: pexels-34804005
