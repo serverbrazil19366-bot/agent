@@ -173,7 +173,6 @@ def footer(prefix, home):
 <nav aria-label="Footer">{"".join(f'<a href="{home}#{a}">{n}</a>' for n, a in [("About", "about"), ("Work", "work"), ("Services", "services"), ("Videos", "videos"), ("Contact", "contact")])}</nav>
 {socials()}
 </div>
-<nav aria-label="Services" class="wrap foot-kw">{"".join(f'<a href="{prefix}{k["slug"]}.html">{esc(k["seo_title"].split(" | ")[0])}</a>' for k in KEYWORD_PAGES)}</nav>
 <div class="wrap foot-bottom">
 <span>© 2026 {PROFILE["name"]}. All rights reserved.</span>
 <span>Founder of <a href="{PROFILE["agency"][1]}" rel="noopener" target="_blank">{PROFILE["agency"][0]}</a></span>
@@ -450,7 +449,6 @@ def home():
 <p class="sec-lead side" data-reveal="">End-to-end digital marketing tailored to your goals, from strategy to execution and reporting.</p>
 </div>
 <ul class="svc-grid">{services}</ul>
-<nav aria-label="Learn more" class="kw-more svc-more" data-reveal="">{"".join(f'<a href="{k["slug"]}.html">{esc(k["seo_title"].split(" | ")[0])} {ARROW_UR}</a>' for k in KEYWORD_PAGES)}</nav>
 </div>
 </section>
 
@@ -842,8 +840,7 @@ def explore(prefix, skip="", extra=()):
     return f'''<section aria-labelledby="exTitle" class="sec explore">
 <div class="wrap">
 {sec_head("", "Keep exploring", 'More from <em>Sakthi</em>', tid="exTitle")}
-<div class="ex-grid{" three" if ext else ""}" data-reveal="">
-<div class="ex-col"><h3>Services &amp; locations</h3><ul>{kw}</ul></div>
+<div class="ex-grid{"" if ext else " one"}" data-reveal="">
 <div class="ex-col"><h3>Case studies &amp; guides</h3><ul>{arts}</ul></div>
 {ext_col}
 </div>
