@@ -20,9 +20,11 @@ The official website of Astra Nexora is https://astranexora.netlify.app/ . The A
 - [AI Solutions & Marketing Automation](https://astranexora.netlify.app/services/ai-automation.html): Chatbots, n8n and WhatsApp
 - [Automated Lead Generation & Outreach](https://astranexora.netlify.app/services/lead-generation-automation.html): Find and email new clients on autopilot
 - [WhatsApp Business API Marketing](https://astranexora.netlify.app/services/whatsapp-business-api-marketing.html): Personalised campaigns on the official API
+- [Custom SaaS & Business Tool Development](https://astranexora.netlify.app/services/custom-saas-development.html): Your own software and SaaS tools
 
 ## Work
 - [SEO report dashboard (sample data)](https://astranexora.netlify.app/projects/seo-report.html)
+- [LeadReach – Lead Generation SaaS (case study)](https://astranexora.netlify.app/projects/leadreach-saas.html)
 - [Automated Lead Outreach System (case study)](https://astranexora.netlify.app/projects/lead-outreach-system.html)
 - [Premium Business Website (concept project)](https://astranexora.netlify.app/projects/premium-business-website.html)
 - [Healthcare Brand Identity (concept project)](https://astranexora.netlify.app/projects/healthcare-brand-identity.html)

@@ -1705,3 +1705,82 @@ CARD_HIGHLIGHTS = {
     "guggulr-instagram": ("13 product creatives", ["One consistent premium style", "A named post for every collection"]),
     "google-business-profile": ("Local SEO", ["Correct categories, services and details", "Real photos, updates and insights tracking"]),
 }
+
+# Custom software as a service line, backed by LeadReach and the platforms built for clients.
+SERVICES.append(("Custom SaaS & Business Tools", "Your own software built around how your business works: lead finders, WhatsApp campaign platforms, booking portals, dashboards and full SaaS products, like LeadReach.", "ai"))
+
+_LOCAL_EXTRA_FAQS = [
+    ("Can you build a custom tool or software for my business?",
+     "Yes. I build tools around how a business works: lead finders that message prospects on WhatsApp, campaign platforms on the official WhatsApp API, booking and case portals, dashboards and full SaaS products. LeadReach, my own lead generation SaaS, is one example."),
+    ("What results have you delivered?",
+     "For ProPedoZR I built a WhatsApp campaign platform that messaged 150 doctors on day one with 0 failures, at about ₹1 a message. My own outreach system found 205 businesses in its first two days. Every case study on this site shows the real work."),
+    ("Do you work with small businesses?",
+     "Yes. Most of my clients are clinics, labs, shops and small brands. I scope the work to your budget and start with what will bring enquiries fastest."),
+]
+
+for _k in KEYWORD_PAGES:
+    if _k["slug"] == "digital-marketing-expert-ramanathapuram":
+        _k["city"] = "Ramanathapuram"
+        _k["industries"] = ["Hotels & lodges in Rameswaram", "Restaurants & cafés", "Clinics & hospitals", "Dental clinics", "Schools & coaching centres",
+                            "Textile & jewellery shops", "Travel & tour operators", "Seafood & dry fish traders", "Real estate & builders", "Startups & local brands"]
+        _k["sections"].insert(2, ("What you get when you work with me",
+            "A Google Business Profile that shows up when people nearby search, a fast website in English and Tamil, local SEO for "
+            "Ramanathapuram, Rameswaram and Paramakudi, ads that reach the right area, Instagram and Facebook content, and WhatsApp "
+            "automation that answers enquiries. If your business needs its own software, I can build that too."))
+        _k["faqs"] += _LOCAL_EXTRA_FAQS
+    if _k["slug"] == "digital-marketing-expert-chennai":
+        _k["city"] = "Chennai"
+        _k["industries"] = ["Dental clinics & hospitals", "Dental labs", "Startups & SaaS", "Real estate & builders", "Schools & coaching",
+                            "Restaurants & cloud kitchens", "Retail & e-commerce", "Manufacturers & B2B", "CAs, lawyers & consultants", "Premium brands"]
+        _k["sections"].insert(3, ("What you get when you work with me",
+            "SEO for the areas of Chennai you serve, an optimised Google Business Profile, a fast website built for enquiries, Google and "
+            "Meta ads with proper tracking, social media content and WhatsApp booking automation. And if your business has outgrown "
+            "spreadsheets, a custom tool or SaaS product built around your workflow."))
+        _k["faqs"] += _LOCAL_EXTRA_FAQS
+
+KEYWORD_PAGES.insert(2, {
+    "slug": "custom-saas-tool-development",
+    "nav": "Custom SaaS",
+    "seo_title": "Custom SaaS & Business Tool Development | S Saktheeswaran",
+    "desc": ("Custom software for your business by S. Saktheeswaran, builder of the LeadReach SaaS: lead generation tools, WhatsApp "
+             "campaign platforms, booking portals and dashboards, built around how you work."),
+    "kicker": "Custom tools · SaaS",
+    "h1": "Custom SaaS &amp; business tools <em>built for you</em>",
+    "lead": ("Stop paying monthly for software built for someone else. I design and build tools around how your business actually "
+             "works: lead finders, WhatsApp campaign platforms, booking and case portals, dashboards and full SaaS products, like "
+             "LeadReach, which I built and run myself."),
+    "area": ["Tamil Nadu", "Ramanathapuram", "Chennai"],
+    "sections": [
+        ("Why your own tool",
+         "Generic apps make you change how you work, charge every month and still leave gaps you fill with spreadsheets and "
+         "WhatsApp groups. A tool built for your business does exactly the job you need, with your data in one place."),
+        ("Tools I've already built",
+         "LeadReach, a multi-tenant SaaS that finds local businesses on Google Maps and reaches them on WhatsApp and email. A "
+         "WhatsApp Business API campaign platform for ProPedoZR that messaged 150 doctors on day one with 0 failures. An automated "
+         "lead outreach system for Astra Nexora that found 205 businesses in two days. A case portal and scan booking platform "
+         "for Ankhor Dental Lab."),
+        ("How a project runs",
+         "We map how work flows today, agree what the first version must do, and I build it in short steps you can try with your "
+         "real data. You own the tool, the hosting and the data."),
+        ("How we start",
+         "Tell me on WhatsApp what slows your business down. I'll reply with how a tool could fix it and what a first version "
+         "would cost."),
+    ],
+    "list_title": "Tools I can build",
+    "list": ["Lead generation & outreach tools", "WhatsApp Business API campaign platforms", "Booking, order & case portals",
+             "Client and team dashboards", "Multi-tenant SaaS with plans & payments", "Integrations with Sheets, Gmail, CRMs & APIs"],
+    "process": [("Discover", "Understand the problem, the people who will use the tool and what success looks like."),
+                ("Design", "Screens, data and workflow agreed before any code."),
+                ("Build & test", "Short build steps you can see and test with real data."),
+                ("Launch & support", "Go live, train your team and keep improving the tool.")],
+    "tools": ["Laravel", "PHP", "MySQL", "SQLite", "Google Apps Script", "n8n", "WhatsApp Cloud API", "Google Maps API"],
+    "projects": ["propedozr-whatsapp-doctor-outreach", "astra-nexora-lead-outreach-system", "ankhor-case-booking-automation"],
+    "industries": ["Clinics & dental labs", "Agencies & consultants", "Distributors & suppliers", "Schools & coaching", "Real estate", "Founders with a SaaS idea"],
+    "faqs": [
+        ("What kind of software can you build?", "Lead generation and outreach tools, WhatsApp campaign platforms, booking and case portals, dashboards, internal admin tools and complete multi-tenant SaaS products."),
+        ("Have you built a SaaS product?", "Yes. LeadReach is a multi-tenant lead generation SaaS I designed and built alone, with Google Maps lead finding, WhatsApp and email outreach, a reply inbox, plans and pay-first signup."),
+        ("Do I own the tool?", "Yes. It runs on your own hosting and accounts, and the data stays yours."),
+        ("How long does it take?", "A focused tool usually takes two to six weeks. A full SaaS product takes longer. You get a clear plan after the first call."),
+        ("How much does it cost?", "It depends on what the tool needs to do. I send a fixed quote for the first version after a short discovery call."),
+    ],
+})

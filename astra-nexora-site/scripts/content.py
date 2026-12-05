@@ -605,7 +605,7 @@ HOME = {
     },
     "faqs": [
         ("What services does Astra Nexora offer?",
-         "Ten service areas: SEO (including local and AI search), social media marketing, performance marketing and paid ads, content marketing and creative, website design and development, branding and personal branding, email and lead generation, AI solutions and marketing automation, automated lead generation and outreach, and WhatsApp Business API marketing."),
+         "Eleven service areas: SEO (including local and AI search), social media marketing, performance marketing and paid ads, content marketing and creative, website design and development, branding and personal branding, email and lead generation, AI solutions and marketing automation, automated lead generation and outreach, WhatsApp Business API marketing, and custom SaaS and business tool development."),
         ("How long does a typical project take?",
          "It depends on scope. A website usually takes 4–8 weeks and a brand identity 3–4 weeks. SEO typically starts showing results in 3–6 months. You get a detailed timeline at kickoff and regular updates throughout."),
         ("Do you work with businesses of all sizes?",
@@ -622,3 +622,73 @@ HOME = {
          "Our approach works across industries, including healthcare, professional services, e-commerce, education and creative businesses."),
     ],
 }
+
+# Custom SaaS and business tools: software built around how a client's business works.
+SERVICES.append({
+    "slug": "custom-saas-development",
+    "seo_title": "Custom SaaS & Business Tool Development | Astra Nexora",
+    "seo_desc": "Custom software for your business: lead generation tools, WhatsApp campaign platforms, booking systems, client portals and dashboards, built around how you work. From Astra Nexora, Ramanathapuram.",
+    "nav": "Custom SaaS & Business Tools",
+    "title": "Custom SaaS & Business Tool Development",
+    "h1": "Your own software, <em>built around your business.</em>",
+    "lead": "We build the tools your business actually needs: lead generation platforms, WhatsApp campaign systems, booking and case portals, client dashboards and full SaaS products, so you stop paying for software that doesn't fit and own something that does.",
+    "hero": "leadreach-cover",
+    "hero_alt": "LeadReach, a lead generation SaaS built by Astra Nexora, showing its landing page",
+    "side": "leadreach-how",
+    "side_alt": "How LeadReach works and its main features",
+    "facts": [("Best for", "Businesses that outgrew spreadsheets and generic apps"), ("Built with", "Laravel, PHP, Google Apps Script, n8n, APIs"), ("You own", "The tool, the data and the workflow")],
+    "overview": [
+        "Most small businesses run on a patchwork of spreadsheets, WhatsApp groups and monthly subscriptions to tools built for someone else. Leads get lost, follow-ups are forgotten and the team does the same copy-paste work every day.",
+        "We design and build software around the way your business already works. It might be a lead finder that messages prospects from your own WhatsApp number, a campaign platform on the official WhatsApp API, a case or booking portal for your customers, or a complete SaaS product you sell to others. We built LeadReach, our own multi-tenant lead generation SaaS, the same way.",
+    ],
+    "includes": [
+        ("Discovery & workflow mapping", "We sit with your team, map how work actually flows today and agree on what the tool must do first."),
+        ("Lead generation tools", "Find prospects from Google Maps or other sources, rank them and reach them automatically on WhatsApp and email."),
+        ("WhatsApp & email automation", "Campaigns on the official WhatsApp Cloud API, follow-ups, reminders and replies routed to a real person."),
+        ("Portals & booking systems", "Online forms, case or order portals, appointment and slot booking, with alerts to your team."),
+        ("Dashboards & reports", "One screen for leads, orders, campaigns or bookings, on laptop and phone."),
+        ("Full SaaS products", "Multi-tenant apps with sign-up, plans, payments and an admin panel, ready to sell to your own customers."),
+        ("Integrations", "Connect Google Sheets, Gmail, WhatsApp, payment gateways, CRMs and other APIs you already use."),
+        ("Hosting, security & support", "Deployed on secure hosting with SSL, encrypted keys, backups and ongoing improvements."),
+    ],
+    "process": [
+        ("Discover", "Understand your business, the problem the tool solves and what success looks like."),
+        ("Design", "Screens, data and workflow agreed before any code, so there are no surprises."),
+        ("Build & test", "Build in short steps you can see and try, tested with your real data."),
+        ("Launch & support", "Go live, train your team and keep improving the tool as your business grows."),
+    ],
+    "deliverables": ["Workflow map and feature plan", "Clickable screens before build", "Working web app on your own hosting", "Admin panel and user accounts", "WhatsApp, email and API integrations", "Training and handover guide", "Ongoing support option"],
+    "ideal": ["Clinics and dental labs", "Agencies and consultants", "Distributors and suppliers", "Schools and coaching centres", "Real estate and builders", "Founders with a SaaS idea"],
+    "faqs": [
+        ("What kind of tools can you build?", "Lead generation tools, WhatsApp and email campaign platforms, booking and case portals, client dashboards, internal admin tools and complete multi-tenant SaaS products with plans and payments."),
+        ("Have you built a SaaS product before?", "Yes. We designed and built LeadReach, a multi-tenant lead generation SaaS that finds local businesses on Google Maps, reaches them on WhatsApp and email from each client's own number, and collects every reply in one inbox."),
+        ("Do I own the tool and the data?", "Yes. The tool runs on your own hosting and accounts, and your data stays yours."),
+        ("How long does it take?", "A focused tool usually takes two to six weeks. A full SaaS product with sign-up, plans and payments takes longer. You get a clear timeline after discovery."),
+        ("How much does it cost?", "It depends on scope. We start with a short discovery call and then send a fixed quote for the first version, so you know the cost before we build."),
+    ],
+    "related": ["lead-generation-automation", "whatsapp-business-api-marketing", "ai-automation"],
+})
+
+PROJECTS.insert(0, {
+    "slug": "leadreach-saas",
+    "real": True,
+    "title": "LeadReach – Lead Generation SaaS",
+    "category": "Custom SaaS Development",
+    "summary": "Our own multi-tenant SaaS: it finds high-rated local businesses on Google Maps, reaches them on WhatsApp and email from each client's own number, and drops every reply into one inbox.",
+    "hero": "leadreach-cover",
+    "hero_alt": "LeadReach landing page: new clients on autopilot",
+    "second": "leadreach-pricing",
+    "second_alt": "LeadReach pricing plans: Starter, Growth and Pro",
+    "meta": [("Client", "Astra Nexora (own product)"), ("Services", "Product design, development, billing"), ("Built with", "Laravel, WhatsApp Cloud API, Places API"), ("Status", "Live")],
+    "challenge": "Local businesses want new customers but don't have time to search for prospects, message each one and track who replied. Most outreach tools are built for large sales teams, need complex setup, or send messages from someone else's number.",
+    "approach": [
+        ("Find the right leads", "Pull fresh, high-rated local businesses from Google Maps through the Places API for each client's industry and cities, ranked by quality."),
+        ("Reach them from the client's own number", "Personalised template messages on the WhatsApp Cloud API from each client's own verified number, with email for leads without WhatsApp."),
+        ("One inbox and pipeline", "Every reply in one inbox with delivery and read status, and each lead moved from New to Contacted to Converted."),
+        ("Built as a real SaaS", "Multi-tenant data isolation, encrypted keys, plan-based limits, pay-first UPI signup and admin and billing dashboards."),
+    ],
+    "deliverables": ["Google Maps lead engine", "WhatsApp outreach engine", "Email fallback per client", "Unified reply inbox and pipeline", "Plans, billing and admin panel", "Secure hosting with SSL"],
+    "goals": ["Live with a public landing page and three monthly plans", "Two outreach channels: WhatsApp and email", "Every client's data and keys kept separate and encrypted", "Built end to end in-house"],
+    "gallery": [("leadreach-how", "How LeadReach works and what's included."), ("leadreach-why", "Why businesses choose LeadReach."), ("leadreach-pricing", "Monthly plans with daily lead limits.")],
+    "related": "custom-saas-development",
+})

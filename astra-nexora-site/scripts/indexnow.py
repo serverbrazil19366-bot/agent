@@ -20,6 +20,8 @@ if len(sys.argv) > 1:
     urls = [f"https://{HOST}/{p.lstrip('/')}" for p in sys.argv[1:]]
 else:
     urls = re.findall(r"<loc>(.*?)</loc>", open(os.path.join(ROOT, "sitemap.xml")).read())
+    # The published site uses clean URLs (see clean_urls.py): page.html -> page/
+    urls = [re.sub(r"index\.html$", "", u) if u.endswith("index.html") else re.sub(r"\.html$", "/", u) for u in urls]
 
 body = json.dumps({"host": HOST, "key": KEY, "keyLocation": f"https://{HOST}/{KEY}.txt", "urlList": urls}).encode()
 for endpoint in ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"]:

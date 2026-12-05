@@ -425,7 +425,7 @@ def home():
 </div>
 <div class="prod-list">
 {products}
-<div class="prod-soon" data-reveal=""><span class="pc-badge soon">In the works</span><p>More tools are on the way. Want one built for your business? <a href="#contact">Tell me what you need {ARROW_UR}</a></p></div>
+<div class="prod-soon" data-reveal=""><span class="pc-badge soon">Custom tools</span><p>More tools are on the way, and I build them for clients too: lead finders, WhatsApp platforms, booking portals and dashboards made for your business. <a href="custom-saas-tool-development.html">See custom tools {ARROW_UR}</a></p></div>
 </div>
 </div>
 </section>
@@ -851,6 +851,64 @@ def explore(prefix, skip="", extra=()):
 </section>'''
 
 
+TRUST_NUMBERS = [("150", "doctors messaged on day one, 0 failed (ProPedoZR)"), ("205", "leads found in 2 days by my outreach system"),
+                 ("4", "custom tools built: LeadReach, outreach, WhatsApp & booking platforms"), ("{n}", "case studies with real results")]
+WHY_ME = [("I do the work myself", "No juniors, no outsourcing. The person you talk to is the person who builds your website, SEO and campaigns."),
+          ("Real, documented results", "Every project on this site shows the problem, what I built and what changed, with real numbers where they exist."),
+          ("I build my own tools", "LeadReach, an outreach system and WhatsApp platforms I built and run, so I can build the right tool for your business too."),
+          ("Local, in Tamil or English", "From Ramanathapuram, working with businesses in Chennai and across Tamil Nadu. We can talk in the language you prefer."),
+          ("Clear reports, no jargon", "Search Console, GA4 and simple monthly reports that show calls, enquiries and rankings, not vanity numbers."),
+          ("One system, not scattered work", "Website, Google profile, SEO, ads, social and WhatsApp follow-up planned together towards more enquiries.")]
+
+
+def rich_blocks(k, p, h):
+    """Extra trust-building sections for location and service pages."""
+    svcs = "".join(
+        f'''<li class="svc" data-reveal=""><span class="svc-ic">{svg(I[ic])}</span><h3>{esc(t)}</h3><p>{esc(d)}</p><span aria-hidden="true" class="svc-n">{n:02d}</span></li>'''
+        for n, (t, d, ic) in enumerate(SERVICES, 1))
+    why = "".join(f'<li data-reveal="">{CHECK}<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for t, d in WHY_ME)
+    inds = k.get("industries", [])
+    ind_html = f'''<div class="kw-inds" data-reveal=""><h3>Businesses I help{esc(" in " + k["city"]) if k.get("city") else ""}</h3><ul class="chips">{"".join(f"<li>{esc(x)}</li>" for x in inds)}</ul></div>''' if inds else ""
+    quotes = "".join(
+        f'''<li class="quote" data-reveal=""><div class="stars">{STAR * 5}</div><blockquote>“{esc(q)}”</blockquote>
+<div class="q-who"><span class="q-av">{esc(n[:1])}</span><div><b>{esc(n)}</b><small>{esc(r)}</small></div></div></li>''' for q, n, r in TESTIMONIALS)
+    prods = "".join(product_card(x, p) for x in PRODUCTS)
+    return {
+        "services": f'''<section aria-labelledby="kwSvc" class="sec services kw-svcs">
+<div class="wrap">
+<div class="work-head">
+{sec_head("", "What I can do for you", 'Every service, <em>one person</em>', tid="kwSvc")}
+<p class="sec-lead side" data-reveal="">Pick one service or let me run the whole system. Every project starts with a free check of where you're losing customers today.</p>
+</div>
+<ul class="svc-grid">{svcs}</ul>
+</div>
+</section>''',
+        "why": f'''<section aria-labelledby="kwWhy" class="sec kw-why">
+<div class="wrap">
+{sec_head("", "Why businesses trust me", 'Why work <em>with me</em>', tid="kwWhy")}
+<ul class="why-grid">{why}</ul>
+{ind_html}
+</div>
+</section>''',
+        "products": f'''<section aria-labelledby="kwProd" class="sec products">
+<div class="wrap">
+<div class="work-head">
+{sec_head("", "Tools I build", 'Software for <em>your business</em>', "I build custom tools and SaaS products around how a business works. LeadReach is one I built and run myself.", tid="kwProd")}
+</div>
+<div class="prod-list">{prods}
+<div class="prod-soon" data-reveal=""><span class="pc-badge soon">Custom tools</span><p>Need a lead finder, WhatsApp campaign platform, booking portal or dashboard built for your business? <a href="{WA}" rel="noopener" target="_blank">Tell me what you need {ARROW_UR}</a></p></div>
+</div>
+</div>
+</section>''',
+        "quotes": f'''<section aria-labelledby="kwQ" class="sec quotes">
+<div class="wrap">
+{sec_head("", "Kind words", 'What clients <em>say</em>', center=True, tid="kwQ")}
+<ul class="q-grid">{quotes}</ul>
+</div>
+</section>''',
+    }
+
+
 def keyword_page(k):
     p, h = "", "index.html"
     path = f"{k['slug']}.html"
@@ -873,13 +931,16 @@ def keyword_page(k):
     cards = "".join(work_card(x, p, i, len(projs)) for i, x in enumerate(projs))
     others = "".join(f'<a href="{o["slug"]}.html">{esc(o["seo_title"].split(" | ")[0])} {ARROW_UR}</a>' for o in KEYWORD_PAGES if o is not k)
     others += "".join(f'<a href="insights/{a["slug"]}.html">{esc(a["seo_title"])} {ARROW_UR}</a>' for a in ARTICLES)
-    ext = {"digital-marketing-expert-chennai": [("Digital marketing agency in Chennai", "../digital-marketing-agency-chennai"), ("Digital marketing for dentists", "digital-marketing-for-dentists")],
+    ext = {"custom-saas-tool-development": [("Custom SaaS & business tool development", "../services/custom-saas-development"), ("LeadReach case study", "../projects/leadreach-saas")],
+           "digital-marketing-expert-chennai": [("Digital marketing agency in Chennai", "../digital-marketing-agency-chennai"), ("Digital marketing for dentists", "digital-marketing-for-dentists")],
            "digital-marketing-expert-ramanathapuram": [("Digital marketing company in Ramanathapuram", "../digital-marketing-company-ramanathapuram"), ("Google Business Profile guide", "google-business-profile-guide")],
            "seo-expert-tamil-nadu": [("SEO services cost in India", "seo-services-cost-india"), ("Local SEO guide", "local-seo-guide")],
            "digital-marketing-expert-tamil-nadu": [("How to choose a digital marketing agency", "digital-marketing-agency-tamil-nadu"), ("Digital marketing for dentists", "digital-marketing-for-dentists")],
            "marketing-automation-expert": [("WhatsApp marketing & automation guide", "whatsapp-marketing-automation-small-business")],
            "freelance-digital-marketer-tamil-nadu": [("Website design cost in Tamil Nadu", "website-design-cost-tamil-nadu"), ("Google Ads for small business", "google-ads-small-business-india")]}
     extra = [(t, f'{PROFILE["agency"][1]}{u[3:] if u.startswith("../") else "blog/" + u}.html') for t, u in ext.get(k["slug"], [])]
+    rb = rich_blocks(k, p, h)
+    trust = "".join(f"<li><b>{esc(n.format(n=len(PROJECTS)))}</b><span>{esc(t)}</span></li>" for n, t in TRUST_NUMBERS)
     body = f'''{header(p, h)}
 
 <main id="main">
@@ -902,6 +963,8 @@ def keyword_page(k):
 </div>
 </section>
 
+<section aria-label="Proof" class="kw-trust"><ul class="wrap kw-trust-in">{trust}</ul></section>
+
 <section class="sec cs-body">
 <div class="wrap cs-in">
 <div class="cs-text">{secs}</div>
@@ -909,6 +972,8 @@ def keyword_page(k):
 <h3>About me</h3><p>I'm {esc(PROFILE["name"])} (Sakthi), founder &amp; CEO of <a href="{PROFILE["agency"][1]}" rel="noopener" target="_blank">Astra Nexora</a>, based in Ramanathapuram and working across Tamil Nadu.</p>{btn("Chat on WhatsApp", WA, "btn-dark btn-sm", target=True)}</aside>
 </div>
 </section>
+
+{rb["services"]}
 
 <section class="sec kw-process">
 <div class="wrap">
@@ -924,6 +989,12 @@ def keyword_page(k):
 <div class="work-grid kw-work{" three" if len(projs) == 3 else ""}">{cards}</div>
 </div>
 </section>
+
+{rb["products"]}
+
+{rb["why"]}
+
+{rb["quotes"]}
 
 <section class="sec faq">
 <div class="wrap faq-in">
