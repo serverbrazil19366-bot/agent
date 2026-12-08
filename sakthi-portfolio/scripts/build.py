@@ -136,6 +136,8 @@ def head(title, desc, path, prefix, schema, preload=""):
 <link href="{SITE}{path}" rel="canonical"/>
 <meta content="#F5F1EA" name="theme-color"/>
 <meta content="profile" property="og:type"/>
+<meta content="S Saktheeswaran" property="og:site_name"/>
+<meta content="S Saktheeswaran" name="application-name"/>
 <meta content="{attr(title)}" property="og:title"/>
 <meta content="{attr(desc)}" property="og:description"/>
 <meta content="{SITE}{path}" property="og:url"/>
@@ -288,7 +290,7 @@ def home():
         {"@type": "Organization", "@id": PROFILE["agency"][1] + "#org", "name": "Astra Nexora", "url": PROFILE["agency"][1],
          "founder": {"@id": SITE + "#person"}},
         {"@type": "ProfilePage", "url": SITE, "name": title, "mainEntity": {"@id": SITE + "#person"}},
-        {"@type": "WebSite", "name": PROFILE["name"] + " Portfolio", "url": SITE},
+        {"@type": "WebSite", "@id": SITE + "#website", "name": "S Saktheeswaran", "alternateName": ["Saktheeswaran", "Sakthi", "S. Saktheeswaran – Digital Marketing Expert"], "url": SITE, "inLanguage": "en-IN", "publisher": {"@id": SITE + "#person"}},
         faq_schema(FAQS),
     ]}
 
