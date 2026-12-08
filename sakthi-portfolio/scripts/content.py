@@ -1692,15 +1692,15 @@ KEYWORD_PAGES.insert(1, {
 
 # Card highlights on the home page: a short real result for the image badge and two proof points.
 CARD_HIGHLIGHTS = {
-    "propedozr-whatsapp-doctor-outreach": ("150 doctors · 0 failed", ["About ₹1 a message, no subscription", "Meta-verified sender and approved template"]),
-    "astra-nexora-lead-outreach-system": ("205 leads in 2 days", ["Under a minute per lead, research to email", "₹0 a month to run"]),
+    "propedozr-whatsapp-doctor-outreach": ("WhatsApp API platform", ["About ₹1 a message, no subscription", "Meta-verified sender and approved template"]),
+    "astra-nexora-lead-outreach-system": ("Automated outreach", ["Under a minute per lead, research to email", "₹0 a month to run"]),
     "astra-nexora-website": ("Live & indexed", ["Service pages, projects and a blog", "Enquiries land on WhatsApp, details filled in"]),
     "ankhor-case-booking-automation": ("Instant case alerts", ["Cases and scan files in one dashboard and app", "Online scan booking with no double bookings"]),
     "ankhor-referral-program": ("Diwali campaign", ["Personal referral links shared on WhatsApp", "Referrals and rewards tracked in one dashboard"]),
     "ankhor-dental-lab": ("Page for every product", ["Every page optimised, with a full sitemap", "Send a Case from any page"]),
     "akeela-dental-care": ("Page for every treatment", ["SEO and Search Console from day one", "Booking, call and WhatsApp one tap away"]),
     "akeela-whatsapp-automation": ("Bookings on WhatsApp", ["Name, number and treatment in every request", "Confirmed in one reply, no call-backs"]),
-    "guggulr-instagram": ("13 product creatives", ["One consistent premium style", "A named post for every collection"]),
+    "guggulr-instagram": ("Premium creatives", ["One consistent premium style", "A named post for every collection"]),
     "google-business-profile": ("Local SEO", ["Correct categories, services and details", "Real photos, updates and insights tracking"]),
 }
 
@@ -1710,8 +1710,8 @@ SERVICES.append(("Custom SaaS & Business Tools", "Your own software built around
 _LOCAL_EXTRA_FAQS = [
     ("Can you build a custom tool or software for my business?",
      "Yes. I build tools around how a business works: lead finders that message prospects on WhatsApp, campaign platforms on the official WhatsApp API, booking and case portals, dashboards and full SaaS products. LeadReach, my own lead generation SaaS, is one example."),
-    ("What results have you delivered?",
-     "For ProPedoZR I built a WhatsApp campaign platform that messaged 150 doctors on day one with 0 failures, at about ₹1 a message. My own outreach system found 205 businesses in its first two days. Every case study on this site shows the real work."),
+    ("What kind of work have you delivered?",
+     "WhatsApp campaign platforms, automated lead outreach, clinic and dental lab websites with SEO, booking and case portals, referral campaigns and social media creatives. Every case study on this site shows the problem, what I built and the result."),
     ("Do you work with small businesses?",
      "Yes. Most of my clients are clinics, labs, shops and small brands. I scope the work to your budget and start with what will bring enquiries fastest."),
 ]
@@ -1753,8 +1753,8 @@ KEYWORD_PAGES.insert(2, {
          "WhatsApp groups. A tool built for your business does exactly the job you need, with your data in one place."),
         ("Tools I've already built",
          "LeadReach, a multi-tenant SaaS that finds local businesses on Google Maps and reaches them on WhatsApp and email. A "
-         "WhatsApp Business API campaign platform for ProPedoZR that messaged 150 doctors on day one with 0 failures. An automated "
-         "lead outreach system for Astra Nexora that found 205 businesses in two days. A case portal and scan booking platform "
+         "WhatsApp Business API campaign platform for ProPedoZR. An automated "
+         "lead outreach system for Astra Nexora. A case portal and scan booking platform "
          "for Ankhor Dental Lab."),
         ("How a project runs",
          "We map how work flows today, agree what the first version must do, and I build it in short steps you can try with your "

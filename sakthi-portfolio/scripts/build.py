@@ -461,7 +461,7 @@ def home():
 {sec_head("04", "Selected work", 'Recent <em>projects</em>', "Real client work: websites, SEO, automation and campaigns. Every project shows the problem, what I built and the result.", tid="workTitle")}
 <div aria-label="Filter projects" class="filters" data-reveal="">{filters}</div>
 </div>
-<div class="brand-strip" data-reveal=""><span class="bs-label">Brands I've worked with</span><ul>{"".join(f"<li><b>{esc(n)}</b><small>{esc(d)}</small></li>" for n, d in [("ProPedoZR", "Pediatric dental products"), ("Ankhor Dental Lab", "Dental laboratory"), ("Akeela Dental Care", "Dental clinic, Chennai"), ("GUGGULR", "Premium gift boxes"), ("Astra Nexora", "My agency")])}</ul><span class="bs-count"><b>{len(PROJECTS)}</b> case studies</span></div>
+<div class="brand-strip" data-reveal=""><span class="bs-label">Brands I've worked with</span><ul>{"".join(f"<li><b>{esc(n)}</b><small>{esc(d)}</small></li>" for n, d in [("ProPedoZR", "Pediatric dental products"), ("Ankhor Dental Lab", "Dental laboratory"), ("Akeela Dental Care", "Dental clinic, Chennai"), ("GUGGULR", "Premium gift boxes"), ("Astra Nexora", "My agency")])}</ul></div>
 <div class="work-grid">
 {works}
 </div>
@@ -847,7 +847,6 @@ def founder_band(prefix, photo="img/sakthi-lean", title=None):
 <h2 id="fbTitle">S. Saktheeswaran <em>(Sakthi)</em></h2>
 <p>I'm a digital marketer from Ramanathapuram and the founder of <a href="{agency[1]}" rel="noopener" target="_blank">{esc(agency[0])}</a>. I plan and do the work myself: SEO, Google Maps, websites, ads, social media and the automation that ties it together, for clinics, labs, brands and local businesses across Tamil Nadu.</p>
 <ul class="fb-facts">{facts_html}</ul>
-<ul class="fb-stats">{stats}</ul>
 <div class="actions">{btn("Chat on WhatsApp", WA, "btn-accent", target=True)}{btn("LinkedIn", PROFILE["social"][0][1], "btn-dark", ARROW_UR, target=True)}{btn("About me", prefix + "index.html#about", "btn-line")}</div>
 </div>
 </div>
@@ -975,7 +974,6 @@ def keyword_page(k):
 <h1>{k["h1"]}</h1>
 <p class="sec-lead">{esc(k["lead"])}</p>
 <div class="actions">{btn("Chat on WhatsApp", WA, "btn-accent", target=True)}{btn("See my work", h + "#work", "btn-dark")}</div>
-<ul class="kw-proof">{"".join(f"<li><b>{esc(n)}</b><span>{esc(t)}</span></li>" for n, t in STATS)}</ul>
 </div>
 <div class="kw-visual" aria-hidden="true">
 <span class="kw-disc"></span>
@@ -985,8 +983,6 @@ def keyword_page(k):
 </div>
 </div>
 </section>
-
-<section aria-label="Proof" class="kw-trust"><ul class="wrap kw-trust-in">{trust}</ul></section>
 
 <section class="sec cs-body">
 <div class="wrap cs-in">
