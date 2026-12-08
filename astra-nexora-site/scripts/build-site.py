@@ -176,7 +176,17 @@ def asset_version(rel):
         return hashlib.sha1(fh.read()).hexdigest()[:10]
 
 
+def fit(text, limit):
+    """Shortens text at a word boundary so search results don't cut it off."""
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:–- ") + "…"
+
+
 def head(title, description, path, prefix, schemas, preload=None, body_class="site"):
+    if len(title) > 65 and title.endswith(" | Astra Nexora"):
+        title = title[: -len(" | Astra Nexora")]
+    description = fit(description, 158)
     pre = ""
     if preload:
         w = DIMS[preload][0]
@@ -622,8 +632,8 @@ def home_page(posts=()):
     faq = {"@context": "https://schema.org", **faq_schema(HOME["faqs"])}
 
     title = "Astra Nexora | Digital Marketing Agency in Ramanathapuram & Tamil Nadu"
-    desc = ("Astra Nexora (AstraNexora) is a digital marketing agency in Ramanathapuram & Chennai, serving all of Tamil Nadu: SEO, websites, branding, "
-            "social media, Google & Meta ads and AI automation.")
+    desc = ("Astra Nexora is a digital marketing agency in Ramanathapuram serving all of Tamil Nadu: SEO, websites, branding, "
+            "Google & Meta ads and AI automation.")
 
     cards = "\n".join(svc_card(i, s["title"], SERVICE_TAGLINES[s["slug"]] + ". " + strip_tags(s["lead"]).split(". ")[0] + ".",
                                f"services/{s['slug']}.html", icon(s["slug"]))
@@ -1060,7 +1070,7 @@ def about_page():
     p, home = "", "index.html"
     path = "about.html"
     f = HOME["founder"]
-    title = "About Astra Nexora | Digital Marketing Agency, Ramanathapuram & Chennai"
+    title = "About Astra Nexora | Digital Marketing Agency, Ramanathapuram"
     desc = ("About Astra Nexora (AstraNexora): a digital marketing agency in Ramanathapuram, serving Chennai and all of Tamil Nadu, founded in 2025 by S. Saktheeswaran. "
             "Services, founder, official website and social profiles.")
     schema = {

@@ -112,7 +112,18 @@ def sec_head(num, kicker, title, lead="", center=False, tid=""):
 </div>'''
 
 
+def fit(text, limit):
+    """Shortens text at a word boundary so search results don't cut it off."""
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:–- ")
+    return cut + "…"
+
+
 def head(title, desc, path, prefix, schema, preload=""):
+    if len(title) > 65 and title.endswith(" | S Saktheeswaran"):
+        title = title[: -len(" | S Saktheeswaran")]
+    desc = fit(desc, 158)
     pre = f'<link as="image" href="{prefix}assets/{preload}" rel="preload"/>\n' if preload else ""
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
@@ -148,6 +159,18 @@ def head(title, desc, path, prefix, schema, preload=""):
 '''
 
 
+SVC_LINKS = {"Search Engine Optimization": "seo-expert-tamil-nadu.html", "Marketing Automation": "marketing-automation-expert.html",
+             "Google & Meta Ads": "digital-marketing-expert-tamil-nadu.html", "Website Development": "freelance-digital-marketer-tamil-nadu.html",
+             "Lead Generation Automation": "insights/automated-lead-outreach-system.html",
+             "WhatsApp Business API Campaigns": "insights/whatsapp-business-api-campaign-platform.html",
+             "Custom SaaS & Business Tools": "custom-saas-tool-development.html"}
+
+
+def svc_more(t, prefix):
+    u = SVC_LINKS.get(t)
+    return f'<a class="svc-link" href="{prefix}{u}">Learn more {ARROW}</a>' if u else ""
+
+
 def header(prefix, home):
     links = [("About", "about"), ("Skills", "skills"), ("Experience", "experience"), ("Products", "products"), ("Work", "work"),
              ("Services", "services"), ("Videos", "videos"), ("Design", "design"), ("Contact", "contact")]
@@ -173,6 +196,7 @@ def footer(prefix, home):
 <nav aria-label="Footer">{"".join(f'<a href="{home}#{a}">{n}</a>' for n, a in [("About", "about"), ("Work", "work"), ("Services", "services"), ("Videos", "videos"), ("Contact", "contact")])}</nav>
 {socials()}
 </div>
+<nav aria-label="Services" class="wrap foot-svc"><b>Services</b>{"".join(f'<a href="{prefix}{k["slug"]}.html">{esc(k["nav"])}</a>' for k in KEYWORD_PAGES)}</nav>
 <div class="wrap foot-bottom">
 <span>© 2026 {PROFILE["name"]}. All rights reserved.</span>
 <span>Founder of <a href="{PROFILE["agency"][1]}" rel="noopener" target="_blank">{PROFILE["agency"][0]}</a></span>
@@ -240,7 +264,7 @@ def product_card(x, prefix):
 
 def home():
     p, h = "", ""
-    title = "S Saktheeswaran – Founder of Astra Nexora | Digital Marketing & SEO Expert, Tamil Nadu"
+    title = "S Saktheeswaran | Digital Marketing Expert & Founder, Astra Nexora"
     desc = (f"{PROFILE['name']} (Sakthi), founder of Astra Nexora, is a digital marketing and SEO expert in Tamil "
             "Nadu: SEO, websites, ads and marketing automation.")
     schema = {"@context": "https://schema.org", "@graph": [
@@ -292,7 +316,7 @@ def home():
     works = "\n".join(work_card(x, p, i) for i, x in enumerate(PROJECTS))
     products = "\n".join(product_card(x, p) for x in PRODUCTS)
     services = "".join(
-        f'<li class="svc" data-reveal=""><span class="svc-ic">{svg(I[ic])}</span><h3>{esc(t)}</h3><p>{esc(d)}</p><span aria-hidden="true" class="svc-n">{k:02d}</span></li>'
+        f'<li class="svc" data-reveal=""><span class="svc-ic">{svg(I[ic])}</span><h3>{esc(t)}</h3><p>{esc(d)}</p>{svc_more(t, p)}<span aria-hidden="true" class="svc-n">{k:02d}</span></li>'
         for k, (t, d, ic) in enumerate(SERVICES, 1))
     videos = "".join(
         f'''<li class="vid{" tall" if kind == "short" else ""}" data-reveal="">
@@ -861,7 +885,7 @@ WHY_ME = [("I do the work myself", "No juniors, no outsourcing. The person you t
 def rich_blocks(k, p, h):
     """Extra trust-building sections for location and service pages."""
     svcs = "".join(
-        f'''<li class="svc" data-reveal=""><span class="svc-ic">{svg(I[ic])}</span><h3>{esc(t)}</h3><p>{esc(d)}</p><span aria-hidden="true" class="svc-n">{n:02d}</span></li>'''
+        f'''<li class="svc" data-reveal=""><span class="svc-ic">{svg(I[ic])}</span><h3>{esc(t)}</h3><p>{esc(d)}</p>{svc_more(t, p)}<span aria-hidden="true" class="svc-n">{n:02d}</span></li>'''
         for n, (t, d, ic) in enumerate(SERVICES, 1))
     why = "".join(f'<li data-reveal="">{CHECK}<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for t, d in WHY_ME)
     inds = k.get("industries", [])

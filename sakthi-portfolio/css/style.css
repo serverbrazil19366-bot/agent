@@ -930,3 +930,10 @@ main { overflow-x: clip; }
 @media (max-width: 1100px) { .kw-work .work-card.full { grid-column: span 3; } }
 @media (max-width: 700px) { .kw-work .work-card.full { grid-column: span 6; } }
 .ex-grid.one { grid-template-columns: 1fr; }
+.svc-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 700; font-size: 14px; color: var(--accent); position: relative; z-index: 1; }
+.svc-link .ic { width: 15px; height: 15px; transition: transform .3s var(--ease); }
+.svc-link:hover .ic { transform: translateX(4px); }
+.foot-svc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 18px; font-size: 14px; }
+.foot-svc b { font-weight: 700; color: #fff; margin-right: 4px; }
+.foot-svc a { color: #A6A6B3; transition: color .3s; }
+.foot-svc a:hover { color: var(--accent); }
