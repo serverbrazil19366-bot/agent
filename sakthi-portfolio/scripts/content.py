@@ -7,8 +7,8 @@ PROFILE = {
     "short": "Sakthi",
     "role": "Founder & CEO @ Astra Nexora",
     "headline": "SEO, AI automation & high-performance websites",
-    "lead": ("I help businesses grow their online visibility, traffic and leads through structured, data-driven "
-             "digital marketing, from SEO strategy to websites to marketing automation."),
+    "lead": ("I help businesses grow their online visibility, traffic and leads through data-driven digital marketing, "
+             "from SEO and websites to automation, and I build custom SaaS tools around how your business works."),
     "location": "Ramanathapuram, Tamil Nadu",
     "email": "saktheesw2005@gmail.com",
     "whatsapp": "918838417707",
@@ -21,7 +21,7 @@ PROFILE = {
 }
 
 # Shown as given by Sakthi: real figures from his own work.
-STATS = [("2+", "Years experience"), ("18+", "Projects completed"), ("12+", "Happy clients")]
+STATS = [("3+", "Years experience"), ("25+", "Projects completed"), ("20+", "Happy clients"), ("360°", "Marketing + SaaS builder")]
 RESULTS = [("98%", "Client satisfaction"), ("200%", "Revenue growth delivered for clients")]
 
 ABOUT = [
@@ -449,8 +449,8 @@ FAQS = [
      "WhatsApp automation, social media content and GA4 reporting."),
     ("Do you work with clients outside Tamil Nadu?",
      "Yes. Sakthi is based in Tamil Nadu and works with businesses across India, remotely over WhatsApp, email and calls."),
-    ("Are you open to full-time roles as well as freelance projects?",
-     "Yes, both. Recruiters and businesses can reach Sakthi on WhatsApp or at saktheesw2005@gmail.com."),
+    ("How can I start a project with Sakthi?",
+     "Message Sakthi on WhatsApp or email saktheesw2005@gmail.com with your website or business details. You'll get a reply with the first things to fix and how the project would run."),
 ]
 
 # Pages for the searches people use to find someone like Sakthi
@@ -1303,7 +1303,7 @@ KEYWORD_PAGES.append({
         ("Do you work as a freelancer or through your agency?",
          "Both. Smaller projects I handle directly as a freelancer; bigger ones run through Astra Nexora, with me leading."),
         ("Do you work with clients outside Tamil Nadu?", "Yes, with businesses across India, remotely over WhatsApp, email and calls."),
-        ("Are you available for full-time roles?", "Yes, I'm open to the right full-time opportunity as well as freelance projects."),
+        ("Do you take on new projects?", "Yes. I take on new projects for businesses across Tamil Nadu and India, from a single website to ongoing marketing."),
         ("How do we start?", "Send me your website or Instagram on WhatsApp and I'll reply with the first things I'd fix."),
     ],
 })

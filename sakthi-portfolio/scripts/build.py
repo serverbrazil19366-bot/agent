@@ -351,7 +351,7 @@ def home():
     results = "".join(f'<li><b>{esc(n)}</b><span>{esc(t)}</span></li>' for n, t in [STATS[2]] + RESULTS)
     hero_stats = "".join(f'<li><b>{esc(n)}</b><span>{esc(t)}</span></li>' for n, t in STATS)
     BIG_MARQUEE = "".join("<span>Let's work together</span><i>✦</i>" for _ in range(4))
-    options = "".join(f'<option>{esc(t)}</option>' for t, _, _ in SERVICES) + "<option>Job opportunity</option><option>Something else</option>"
+    options = "".join(f'<option>{esc(t)}</option>' for t, _, _ in SERVICES) + "<option>Something else</option>"
 
     body = f'''{header(p, h)}
 
@@ -362,7 +362,7 @@ def home():
 <div aria-hidden="true" class="hero-grid-bg"></div>
 <div class="wrap hero-in">
 <div class="hero-copy">
-<span class="avail"><i></i>Available for freelance &amp; full-time work</span>
+<span class="avail"><i></i>Available for new projects</span>
 <p class="hello">Hello, I'm</p>
 <h1 class="hero-name"><span class="hn-s">S</span> <span class="hn-line">{esc(PROFILE["first"]).upper()}</span></h1>
 <p class="hero-role">{esc(PROFILE["role"])}</p>
@@ -395,7 +395,7 @@ def home():
 <div class="wrap about-in">
 <div class="about-photo" data-reveal="">
 <div class="ap-img">{img("img/saktheeswaran-digital-marketing-expert-tamil-nadu", "Saktheeswaran, digital marketing expert and founder of Astra Nexora, Tamil Nadu", "(min-width: 1001px) 440px, 90vw", p)}</div>
-<div class="ap-badge"><b>2+</b><span>Years<br/>active</span></div>
+<div class="ap-badge"><b>3+</b><span>Years<br/>active</span></div>
 </div>
 <div class="about-copy">
 {sec_head("01", "Who I am", 'Helping businesses <em>grow online</em> with smart marketing', tid="aboutTitle")}
@@ -530,7 +530,7 @@ def home():
 <span aria-hidden="true" class="sec-num">08</span>
 <span class="kicker">Let's connect</span>
 <h2 id="contactTitle">Got a project <em>in mind?</em></h2>
-<p class="sec-lead">Open to freelance projects and full-time roles. Tell me what you need and I'll reply on WhatsApp.</p>
+<p class="sec-lead">Open to new projects for your business. Tell me what you need and I'll reply on WhatsApp.</p>
 </div>
 <div class="contact-in">
 <div class="contact-info" data-reveal="">
