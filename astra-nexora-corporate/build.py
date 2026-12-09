@@ -384,10 +384,13 @@ COMPANY = [("about", "About Us", "about/", "compass", "Who we are, our story and
 
 
 def brand(p, footer=False):
-    mark = "an-mark-white" if footer else "an-mark"
-    return (f'<a class="brand" href="{p or "./"}" aria-label="Astra Nexora home">'
-            f'<img src="{p}assets/brand/{mark}.webp" width="284" height="160" alt=""/>'
-            f'<span class="brand-word"><b>Astra<span>Nexora</span></b><small>The Next Era in Digital Marketing</small></span></a>')
+    home = p or "./"
+    if footer:
+        return (f'<a class="brand brand-foot" href="{home}" aria-label="Astra Nexora home">'
+                f'<img src="{p}assets/brand/an-logo-white.webp" width="640" height="400" alt="Astra Nexora, the next era in digital marketing"/></a>')
+    return (f'<a class="brand" href="{home}" aria-label="Astra Nexora home">'
+            f'<img src="{p}assets/brand/an-mark.webp" width="360" height="289" alt=""/>'
+            f'<span class="brand-word"><b>ASTRA NE<i>X</i>ORA</b><small>The Next Era in Digital Marketing</small></span></a>')
 
 
 def header(active, p):
@@ -586,7 +589,7 @@ HERO_CHART = ('<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden
               '<defs><linearGradient id="hc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#075BFF" stop-opacity=".28"/>'
               '<stop offset="1" stop-color="#075BFF" stop-opacity="0"/></linearGradient></defs>'
               '<path d="M0 98 C30 92 45 70 75 74 S120 50 150 56 S200 28 230 34 S275 12 300 8 L300 120 L0 120Z" fill="url(#hc)"/>'
-              '<path d="M0 98 C30 92 45 70 75 74 S120 50 150 56 S200 28 230 34 S275 12 300 8" fill="none" stroke="#075BFF" stroke-width="2.5"/>'
+              '<path pathLength="1" d="M0 98 C30 92 45 70 75 74 S120 50 150 56 S200 28 230 34 S275 12 300 8" fill="none" stroke="#075BFF" stroke-width="2.5"/>'
               '<path d="M0 108 C40 104 70 96 110 96 S180 84 220 80 S270 70 300 66" fill="none" stroke="#08B9EF" stroke-width="2" stroke-dasharray="5 5"/>'
               '</svg>')
 
@@ -614,41 +617,168 @@ HERO_ART = f'''<div class="art" aria-hidden="true">
 </div>'''
 
 
+# ------------------------------------------------------------------ shared blocks
+MARQUEE = ["SEO & Local SEO", "Google & Meta Ads", "WhatsApp Business API", "Websites & Platforms", "Workflow Automation",
+           "AI Integrations", "SaaS Products", "Analytics & Reporting", "Content & Social Media", "Lead Generation"]
+
+PROCESS = [
+    ("search", "Discover", "We learn your business, your customers and your goals, and review what you already have online."),
+    ("target", "Plan", "A clear scope: what to do first, what can wait, and how we will measure it."),
+    ("layers", "Build", "Websites, campaigns, automations or software, delivered in stages you can review."),
+    ("growth", "Grow", "Plain-language reporting, then we improve what works and keep building."),
+]
+
+TECH = [
+    ("growth", "Marketing & search", ["Google Search Console", "Google Analytics 4", "Google Ads", "Meta Ads", "Google Business Profile"]),
+    ("code", "Build", ["HTML, CSS & JavaScript", "Laravel & PHP", "REST APIs", "Responsive, accessible front-ends"]),
+    ("auto", "Automate", ["n8n workflows", "Google Apps Script", "WhatsApp Cloud API", "Google Maps Places API"]),
+]
+
+FAQS = [
+    ("Where is Astra Nexora based?", "We are based in Ramanathapuram, Tamil Nadu, and work with businesses across India, mostly remotely over WhatsApp, email and calls."),
+    ("Can I hire you for just one service?", "Yes. Digital marketing, websites, automation and product development each work on their own, and they also fit together as one plan when you need that."),
+    ("Is LeadReach available now?", "Yes. LeadReach is live, with monthly plans listed on its product page. You can open it and try it from the LeadReach page."),
+    ("Are DentalSuite and Astra Store available?", "Not yet. DentalSuite is in development and Astra Store is planned. Their pages say so clearly, and nothing can be bought or downloaded until they launch."),
+    ("Do you guarantee search rankings?", "No one honestly can. We plan and measure the work that improves visibility, and we report on enquiries and leads, not on promises."),
+    ("How do we get started?", "Send a message through the contact page or WhatsApp. We usually reply within one working day, ask a few questions about your goals and suggest a sensible first step."),
+]
+
+
+SOL_FAQS = [
+    ("What do I get from digital growth work?", "A plan built around enquiries: search and local SEO, content, ads where they make sense, and tracking that shows which work produced which lead."),
+    ("Do you build websites on a platform or from scratch?", "We choose per project. Content-led business sites are often hand-built for speed and search; stores and portals may use trusted platforms or custom code."),
+    ("What can be automated?", "Repetitive steps between tools: new-lead alerts, follow-up messages, booking reminders, report building and data entry. We start with the one that saves the most time."),
+    ("Can you build software, not just websites?", "Yes. LeadReach is a SaaS product we designed and built ourselves, and we use the same approach for client ideas, starting with the smallest useful first version."),
+    ("Do I have to buy everything together?", "No. Each solution stands alone. Many clients begin with one and add others once the first one is working."),
+]
+
+
+def marquee_block():
+    items = "".join(f"<li>{ic('spark')}{esc(t)}</li>" for t in MARQUEE)
+    return f'<div class="marquee" aria-label="What we work on"><ul class="mq-track">{items}{items}</ul></div>'
+
+
+def process_block(p):
+    steps = "".join(
+        f'<li class="step" data-reveal style="--d:{i * 110}ms"><span class="step-n">{ic(icn)}</span><h3>{t}</h3><p>{d}</p></li>'
+        for i, (icn, t, d) in enumerate(PROCESS))
+    return f'''<section class="sec" aria-labelledby="proc-title">
+<div class="wrap">
+<div class="sec-head split"><div><span class="eyebrow">How we work</span><h2 id="proc-title">A simple process, in the open.</h2></div><p class="lead">Four steps, the same on a small website or a software product. You always know what is happening and what comes next.</p></div>
+<ol class="process" data-line>{steps}</ol>
+</div>
+</section>'''
+
+
+def tech_block():
+    cols = ""
+    for icn, title, items in TECH:
+        chips = "".join(f"<li>{esc(x)}</li>" for x in items)
+        cols += f'<div class="tcol" data-reveal data-spot><span class="ti">{ic(icn)}</span><h3>{title}</h3><ul class="chips-static">{chips}</ul></div>'
+    return f'''<section class="sec soft" aria-labelledby="tech-title">
+<div class="wrap">
+<div class="sec-head split"><div><span class="eyebrow">Tools &amp; platforms</span><h2 id="tech-title">What we work with every day.</h2></div><p class="lead">The platforms behind our client projects and our own products. We pick tools for the job, not the other way round.</p></div>
+<div class="tgrid">{cols}</div>
+</div>
+</section>'''
+
+
+def faq_block(items=None, title="Questions we hear often.", eyebrow="FAQ"):
+    items = items or FAQS
+    qa = "".join(f'<details class="qa" data-reveal><summary>{esc(q)}<span class="qa-i">{ic("chev")}</span></summary><div class="qa-a"><p>{esc(a)}</p></div></details>' for q, a in items)
+    return f'''<section class="sec" aria-labelledby="faq-title">
+<div class="wrap faq-wrap">
+<div class="faq-intro" data-reveal><span class="eyebrow">{eyebrow}</span><h2 id="faq-title">{title}</h2><p class="lead">Straight answers. If yours is not here, send us a message.</p><a class="btn btn-ghost" href="CONTACT_HREF">Ask us directly {ARROW}</a></div>
+<div class="faqs">{qa}</div>
+</div>
+</section>'''
+
+
+def faq_schema(items=None):
+    items = items or FAQS
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+
+
+def spotlight(p):
+    lr = PRODUCT_BY["leadreach"]
+    shots = [("leadreach-cover", "Overview", "LeadReach landing page: new clients on autopilot"),
+             ("leadreach-how", "How it works", "How LeadReach works and what is included"),
+             ("leadreach-pricing", "Plans", "LeadReach monthly plans with daily lead limits")]
+    tabs = "".join(f'<button type="button" role="tab" id="lt{i}" aria-controls="lp{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{lbl}</button>' for i, (_, lbl, _) in enumerate(shots))
+    panes = "".join(f'<div class="shot" role="tabpanel" id="lp{i}" aria-labelledby="lt{i}"{"" if i == 0 else " hidden"}>{img(k, alt, "(min-width: 1000px) 640px, 100vw", p)}</div>' for i, (k, _, alt) in enumerate(shots))
+    feats = "".join(f'<li>{ic("check")}<span><b>{t}</b> {esc(d.split(".")[0])}.</span></li>' for _, t, d in lr["features"][:4])
+    return f'''<section class="spot" aria-labelledby="spot-title">
+<div class="wrap spot-grid">
+<div class="spot-copy" data-reveal>
+<span class="eyebrow" style="color:var(--cyan)">Product spotlight</span>
+<h2 id="spot-title">LeadReach finds the clients, you close them.</h2>
+<p class="lead">{esc(lr["summary"])}</p>
+<ul class="spot-feats">{feats}</ul>
+<div class="actions"><a class="btn btn-light" href="{lr["external"][0]}" rel="noopener" target="_blank">{lr["external"][1]} {ARROW_UR}</a><a class="btn btn-outline-light" href="{p}products/leadreach/">Product details</a></div>
+</div>
+<div class="spot-shots" data-reveal>
+<div class="browser"><div class="b-bar"><i></i><i></i><i></i><span class="status live"><i></i>Live</span></div>
+<div class="tabs" role="tablist" aria-label="LeadReach screens">{tabs}</div>
+<div class="b-body">{panes}</div></div>
+</div>
+</div>
+</section>'''
+
+
+IND_IMG = {
+    "Healthcare": ("pexels-4270093", "Dental patient and clinician reviewing a plan on a tablet"),
+    "E-commerce & Retail": ("pexels-4467737", "Browsing an online store on a phone with a laptop open"),
+    "Manufacturing": ("pexels-12969403", "Laptop showing a business analytics dashboard"),
+    "Education": ("pexels-39205089", "Trainer presenting at a whiteboard to a small group"),
+    "Professional Services": ("pexels-39190577", "Team reviewing a presentation screen in a meeting"),
+}
+
+
 # ------------------------------------------------------------------ pages
 def home(posts):
     def body(p):
-        inds = "".join(f'<div class="ind" data-reveal><span class="ii">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i, t, d in INDUSTRIES)
+        inds = ""
+        for i, t, d in INDUSTRIES:
+            k, alt = IND_IMG[t]
+            inds += (f'<article class="indp" data-reveal data-spot style="--d:{len(inds) % 5 * 0}ms"><div class="indp-pic">{img(k, alt, "(min-width: 1000px) 240px, 50vw", p)}'
+                     f'<span class="ii">{ic(i)}</span></div><div class="indp-body"><h3>{t}</h3><p>{d}</p></div></article>')
         cls = ["sol-a", "sol-b", "sol-c", "sol-d"]
         sols = ""
         for k, s in enumerate(SOLUTIONS):
-            pic = f'<div class="sol-pic">{img(s["image"], s["image_alt"], "(min-width: 900px) 640px, 100vw", p)}</div>' if k == 0 else ""
+            if k < 3:
+                pic = f'<div class="sol-pic">{img(s["image"], s["image_alt"], "(min-width: 900px) 640px, 100vw", p)}</div>'
+            else:
+                pic = f'<div class="sol-pic">{img("leadreach-how", "LeadReach, a product built in-house by Astra Nexora", "(min-width: 900px) 640px, 100vw", p)}</div>'
             tags = "".join(f"<li>{t}</li>" for t in s["tags"])
-            sols += f'''<article class="sol {cls[k]}" data-reveal>{pic}<span class="si">{ic(s["icon"])}</span><h3>{s["title"]}</h3><p>{s["short"]}</p><ul class="tags">{tags}</ul><a class="link" href="{p}solutions/#{s["id"]}">Explore {s["title"].split(" &")[0].split(" ")[0].lower() if False else "this solution"} {ARROW}</a></article>'''
+            sols += f'''<article class="sol {cls[k]}" data-reveal data-spot>{pic}<span class="si">{ic(s["icon"])}</span><h3>{s["title"]}</h3><p>{s["short"]}</p><ul class="tags">{tags}</ul><a class="link" href="{p}solutions/#{s["id"]}">Explore this solution {ARROW}</a></article>'''
         prods = "".join(product_card(x, p) for x in PRODUCTS)
-        why = [("Strategic thinking", "Every project starts with your business goals and the few things that will move them."),
-               ("Creative execution", "Clean design and clear writing that make a business look as good as it is."),
-               ("Technology-led solutions", "Automation and software where they genuinely save time or open new revenue."),
-               ("Practical business understanding", "Advice grounded in how small and growing businesses actually operate."),
-               ("Long-term growth mindset", "Foundations that keep paying off: search visibility, data and systems you own.")]
-        whys = "".join(f'<li data-reveal><span class="wn">0{i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(why, 1))
+        why = [("target", "Strategic thinking", "Every project starts with your business goals and the few things that will move them."),
+               ("spark", "Creative execution", "Clean design and clear writing that make a business look as good as it is."),
+               ("auto", "Technology-led solutions", "Automation and software where they genuinely save time or open new revenue."),
+               ("brief", "Practical business understanding", "Advice grounded in how small and growing businesses actually operate."),
+               ("compass", "Long-term growth mindset", "Foundations that keep paying off: search visibility, data and systems you own.")]
+        whys = "".join(f'<li data-reveal data-spot style="--d:{i * 70}ms"><span class="wn">{ic(icn)}</span><h3>{t}</h3><p>{d}</p></li>' for i, (icn, t, d) in enumerate(why))
         cards = "".join(post_card(x, p) for x in posts[:3])
+        faq = faq_block().replace("CONTACT_HREF", p + "contact/")
         return f'''<section class="hero" aria-labelledby="hero-title">
+<div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
 <div class="wrap hero-grid">
-<div>
+<div class="hero-copy">
 <span class="hero-tag"><b>Astra Nexora</b>Digital &amp; technology company</span>
-<h1 id="hero-title">Building <span class="grad-text">What's Next.</span></h1>
+<h1 id="hero-title"><span class="h-line">Building</span> <span class="h-line grad-text">What's Next.</span></h1>
 <p class="lead">We combine digital thinking, creative strategy and emerging technology to help businesses move forward.</p>
 <div class="actions"><a class="btn btn-primary" href="{p}solutions/">Explore Solutions {ARROW}</a><a class="btn btn-ghost" href="{p}about/">Discover Astra Nexora</a></div>
 <div class="hero-note"><span>{ic("check")}Digital marketing</span><span>{ic("check")}Websites &amp; platforms</span><span>{ic("check")}Automation &amp; SaaS</span></div>
 </div>
 {HERO_ART}
 </div>
+{marquee_block()}
 </section>
 
 <section class="sec tight" aria-labelledby="ind-title">
 <div class="wrap">
 <div class="sec-head split"><div><span class="eyebrow">Industries &amp; expertise</span><h2 id="ind-title">Where we focus our work.</h2></div><p class="lead">Our experience is strongest where trust, visibility and follow-up decide who wins the customer.</p></div>
-<div class="inds">{inds}</div>
+<div class="indps">{inds}</div>
 </div>
 </section>
 
@@ -659,6 +789,10 @@ def home(posts):
 </div>
 </section>
 
+{process_block(p)}
+
+{spotlight(p)}
+
 <section class="sec" aria-labelledby="prod-title">
 <div class="wrap">
 <div class="sec-head split"><div><span class="eyebrow">Featured products</span><h2 id="prod-title">Products we build and run.</h2></div><p class="lead">One product is live, one is in development and one is planned. Each card shows exactly where it stands.</p></div>
@@ -667,10 +801,12 @@ def home(posts):
 </div>
 </section>
 
-<section class="sec soft" aria-labelledby="about-title">
+{tech_block()}
+
+<section class="sec" aria-labelledby="about-title">
 <div class="wrap split">
 <div class="photo-stack" data-reveal>
-<div class="p-main">{img("pexels-39205089", "Team planning a digital strategy around a table", "(min-width: 900px) 560px, 100vw", p)}</div>
+<div class="p-main">{img("pexels-7598011", "Brand strategy planning on a clipboard", "(min-width: 900px) 560px, 100vw", p)}</div>
 <div class="p-card"><b>Astra + Nexora</b><span>A shooting star for the next era.</span></div>
 </div>
 <div data-reveal>
@@ -688,12 +824,14 @@ def home(posts):
 </div>
 </section>
 
-<section class="sec" aria-labelledby="why-title">
+<section class="sec soft" aria-labelledby="why-title">
 <div class="wrap">
 <div class="sec-head"><span class="eyebrow">Why Astra Nexora</span><h2 id="why-title">How we think about your growth.</h2></div>
 <ul class="why">{whys}</ul>
 </div>
 </section>
+
+{faq}
 
 <section class="sec soft" aria-labelledby="ins-title">
 <div class="wrap">
@@ -704,7 +842,7 @@ def home(posts):
 </section>
 
 {cta_band(p)}'''
-    schema = [ORG, {"@type": "WebSite", "@id": SITE_URL + "#website", "name": "Astra Nexora", "url": SITE_URL, "publisher": {"@id": SITE_URL + "#org"}}]
+    schema = [ORG, {"@type": "WebSite", "@id": SITE_URL + "#website", "name": "Astra Nexora", "url": SITE_URL, "publisher": {"@id": SITE_URL + "#org"}}, faq_schema()]
     return page("", "home", "Astra Nexora | Digital & Technology Company",
                 "Astra Nexora combines digital marketing, websites, automation and emerging technology to help businesses move forward. Building what's next.",
                 body, schema)
@@ -796,6 +934,17 @@ def about():
 </div>
 </section>
 
+<section class="sec soft" aria-labelledby="id-title">
+<div class="wrap">
+<div class="sec-head split"><div><span class="eyebrow">Our identity</span><h2 id="id-title">A shooting star over a rising A.</h2></div><p class="lead">The mark pairs a strong, upright A with a bright arc crossing it: direction, momentum and the next era. Navy for trust, electric blue and cyan for energy.</p></div>
+<div class="logo-pair" data-reveal>
+<figure class="lp-light"><img src="{p}assets/brand/an-logo.webp" width="640" height="402" alt="Astra Nexora logo on a light background" loading="lazy"/></figure>
+<figure class="lp-dark"><img src="{p}assets/brand/an-logo-white.webp" width="640" height="400" alt="Astra Nexora logo in white on a dark background" loading="lazy"/></figure>
+</div>
+<ul class="swatches" aria-label="Brand colours"><li><i style="background:#061632"></i>Navy<small>#061632</small></li><li><i style="background:#075BFF"></i>Electric blue<small>#075BFF</small></li><li><i style="background:#08B9EF"></i>Cyan<small>#08B9EF</small></li><li><i style="background:#F5F8FD;border:1px solid #E6ECF4"></i>Soft white<small>#F5F8FD</small></li></ul>
+</div>
+</section>
+
 {cta_band(p, "Work with Astra Nexora.", "Tell us where your business wants to go next, and we'll show you how we would get there.")}'''
     schema = [ORG, crumb_schema([("Home", ""), ("About Us", "about/")]), {"@type": "AboutPage", "name": "About Astra Nexora", "url": SITE_URL + "about/"}]
     return page("about/", "about", "About Us",
@@ -821,21 +970,12 @@ def solutions():
 </div>
 </article>'''
         jump = "".join(f'<a class="chip" style="display:inline-flex;align-items:center" href="#{s["id"]}">{s["title"]}</a>' for s in SOLUTIONS)
-        steps = [("Discover", "We learn your business, goals and constraints, and review where you stand today."),
-                 ("Plan", "A clear plan with priorities, timelines and a fixed scope for the first phase."),
-                 ("Build", "Design, development, campaigns or automation, delivered in visible steps."),
-                 ("Grow", "Measure, report and improve, so results compound over time.")]
-        st = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in steps)
         return f'''{phero(p, [("Solutions", None)], "Solutions", "Solutions for every stage of growth.", "Four connected areas of work: digital growth, websites and platforms, automation and AI, and product development. Use one, or combine them into one plan.", f'<nav class="chips" aria-label="Jump to a solution">{jump}</nav>')}
 <div class="wrap">{blocks}</div>
-<section class="sec soft" aria-labelledby="proc-title">
-<div class="wrap">
-<div class="sec-head"><span class="eyebrow">How we work</span><h2 id="proc-title">A clear process, start to finish.</h2><p class="lead">You always know what is happening, what comes next and what it is achieving.</p></div>
-<ol class="steps">{st}</ol>
-</div>
-</section>
+{process_block(p)}
+{faq_block(SOL_FAQS, "Before you choose a solution.", "Solutions FAQ").replace("CONTACT_HREF", p + "contact/")}
 {cta_band(p, "Not sure which solution fits?", "Describe your goal and we'll recommend where to start, with no obligation.")}'''
-    schema = [crumb_schema([("Home", ""), ("Solutions", "solutions/")])] + [
+    schema = [crumb_schema([("Home", ""), ("Solutions", "solutions/")]), faq_schema(SOL_FAQS)] + [
         {"@type": "Service", "name": s["title"], "description": s["short"], "provider": {"@id": SITE_URL + "#org"}, "url": SITE_URL + "solutions/#" + s["id"]} for s in SOLUTIONS]
     return page("solutions/", "solutions", "Solutions",
                 "Digital growth and marketing, website and platform development, AI and business automation, and product development from Astra Nexora.",
@@ -851,6 +991,7 @@ def products():
                   '<span class="status planned"><i></i>Planned: not started or not open</span></div>')
         return f'''{phero(p, [("Products", None)], "Products", "Software we build, run and plan.", "Our products grow out of problems we see in client work. Each one shows its real status, so you always know what you can use today.", legend)}
 <section class="sec"><div class="wrap"><div class="prod-grid">{cards}</div></div></section>
+{spotlight(p)}
 <section class="sec soft" aria-labelledby="custom-title">
 <div class="wrap split">
 <div data-reveal><span class="eyebrow">Custom products</span><h2 id="custom-title">Need a product of your own?</h2><p class="lead" style="margin-top:16px">We design and build software around how a business works: lead tools, booking and case portals, dashboards and full SaaS products.</p>
@@ -1190,9 +1331,9 @@ def og_image():
     for r in range(420, 0, -6):
         a = int(70 * (1 - r / 420))
         d.ellipse((900 - r, 120 - r, 900 + r, 120 + r), fill=(6 + a // 6, 22 + a // 2, 50 + a * 2))
-    m = Image.open(os.path.join(OUT, "assets", "brand", "an-mark-white.png")).convert("RGBA")
-    m = m.resize((m.width * 2, m.height * 2), Image.LANCZOS)
-    im.paste(m, (90, 200), m)
+    m = Image.open(os.path.join(OUT, "assets", "brand", "an-logo-white.png")).convert("RGBA")
+    m = m.resize((int(m.width * 0.95), int(m.height * 0.95)), Image.LANCZOS)
+    im.paste(m, ((1200 - m.width) // 2, (630 - m.height) // 2), m)
     im.save(os.path.join(OUT, "assets", "og-image.jpg"), quality=88)
 
 

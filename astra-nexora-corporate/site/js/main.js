@@ -218,4 +218,82 @@
                 .then(function () { btn.disabled = false; btn.textContent = "Send message"; });
         });
     }
+
+    /* ---------- v2 motion ---------- */
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // reading progress bar
+    var bar = document.createElement("div");
+    bar.className = "progress"; bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    function prog() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.setProperty("--p", h > 0 ? Math.min(1, window.scrollY / h).toFixed(4) : 0);
+    }
+    window.addEventListener("scroll", prog, { passive: true }); prog();
+
+    // card spotlight follows the pointer
+    document.addEventListener("pointermove", function (e) {
+        var c = e.target.closest && e.target.closest("[data-spot]");
+        if (!c) return;
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--sx", (e.clientX - r.left) + "px");
+        c.style.setProperty("--sy", (e.clientY - r.top) + "px");
+    }, { passive: true });
+
+    // hero parallax
+    var heroEl = document.querySelector(".hero");
+    var art = document.querySelector(".hero .art");
+    if (heroEl && art && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        heroEl.addEventListener("pointermove", function (e) {
+            var r = heroEl.getBoundingClientRect();
+            art.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+            art.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+        });
+        heroEl.addEventListener("pointerleave", function () { art.style.setProperty("--mx", 0); art.style.setProperty("--my", 0); });
+    }
+
+    // stagger delays only while revealing, so hover transitions stay instant
+    document.querySelectorAll("[data-reveal][style*='--d']").forEach(function (el) {
+        var mo = new MutationObserver(function () {
+            if (el.classList.contains("in")) {
+                el.style.transitionDelay = getComputedStyle(el).getPropertyValue("--d");
+                setTimeout(function () { el.style.transitionDelay = ""; }, 1200);
+                mo.disconnect();
+            }
+        });
+        mo.observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+
+    // process line draws when it scrolls into view
+    document.querySelectorAll("[data-line]").forEach(function (el) {
+        if (!("IntersectionObserver" in window) || reduce) { el.classList.add("line-in"); return; }
+        var o = new IntersectionObserver(function (en) {
+            if (en[0].isIntersecting) { el.classList.add("line-in"); o.disconnect(); }
+        }, { threshold: 0.35 });
+        o.observe(el);
+    });
+
+    // product spotlight tabs
+    document.querySelectorAll(".spot .tabs").forEach(function (list) {
+        var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+        function show(t, focus) {
+            tabs.forEach(function (x) {
+                var on = x === t;
+                x.setAttribute("aria-selected", on ? "true" : "false");
+                x.tabIndex = on ? 0 : -1;
+                document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+            });
+            if (focus) t.focus();
+        }
+        tabs.forEach(function (t, i) {
+            t.addEventListener("click", function () { show(t); });
+            t.addEventListener("keydown", function (e) {
+                var n = null;
+                if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+                if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+                if (n) { e.preventDefault(); show(n, true); }
+            });
+        });
+    });
 })();

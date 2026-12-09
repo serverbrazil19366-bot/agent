@@ -40,6 +40,12 @@ With an endpoint set, it POSTs JSON and shows success or failure from the real r
 - **Astra Store, Marketplace templates/workflows, Developers APIs**: planned. Pages say so and have no checkout or fake download.
 - No statistics, testimonials, customer logos, certifications or article dates are shown.
 
+## Brand assets
+The supplied logo is processed into transparent files in `site/assets/brand/`: `an-logo` (colour, for light backgrounds), `an-logo-white` (for dark backgrounds), `an-mark` (the A and arc on its own, used in the header) and favicons. The header pairs the mark with live text; the footer, About page and social image use the full lockup.
+
+## Motion
+Hero parallax and shooting-star animation, scroll reveals with stagger, animated process line, marquee, card spotlight on hover, reading-progress bar, product screenshot tabs. All of it is disabled under `prefers-reduced-motion`.
+
 ## Design
 Navy `#061632`, electric blue `#075BFF`, cyan `#08B9EF`, white, soft `#F5F8FD`; mostly white surfaces.
 Space Grotesk (headings) and Inter (body), loaded from Google Fonts. Reduced-motion and keyboard navigation supported.
