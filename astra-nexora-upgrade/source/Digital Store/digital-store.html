@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore digital templates, business resources, marketing assets and productivity tools at Astra Nexora Digital Store.">
+<meta name="theme-color" content="#061632">
+<title>Digital Store | Astra Nexora</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#061632;
+ --blue:#075BFF;
+ --cyan:#08B9EF;
+ --white:#FFFFFF;
+ --soft:#F5F8FD;
+ --text:#101D35;
+ --body:#526078;
+ --line:#E6ECF4;
+ --max:1200px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:white}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+img{max-width:100%;display:block}
+
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+
+h1,h2,h3,h4{
+ font-family:'Space Grotesk',sans-serif;
+ line-height:1.15;
+ letter-spacing:-.035em;
+ margin:0;
+}
+h1{font-size:clamp(43px,6vw,70px)}
+h2{font-size:clamp(31px,4vw,45px)}
+p{color:var(--body);line-height:1.8}
+
+.gradient{
+ background:linear-gradient(90deg,var(--blue),var(--cyan));
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.eyebrow{
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ color:var(--blue);
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:14px 22px;
+ border-radius:40px;
+ background:var(--blue);
+ color:white;
+ font-size:13px;
+ font-weight:700;
+ border:1px solid var(--blue);
+ transition:.25s;
+ cursor:pointer;
+}
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 28px #075bff30;
+}
+.btn-light{
+ background:white;
+ color:var(--navy);
+ border-color:var(--line);
+}
+.btn-light:hover{color:var(--blue);border-color:var(--blue)}
+
+.section{padding:90px 0}
+.section-head{max-width:730px;margin-bottom:40px}
+.section-head h2{margin:14px 0}
+.section-head p{font-size:14px}
+
+/* HEADER */
+
+.header{
+ height:78px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:#ffffffef;
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+.logo{
+ width:155px;
+ height:64px;
+ display:flex;
+ align-items:center;
+ flex-shrink:0;
+}
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:clamp(12px,1.7vw,23px);
+}
+.nav-links a{
+ font-size:12px;
+ font-weight:700;
+ color:#344158;
+ white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.nav-links .nav-cta{
+ background:var(--blue);
+ color:white;
+ padding:12px 19px;
+ border-radius:40px;
+}
+.menu-btn{
+ display:none;
+ border:1px solid var(--line);
+ background:white;
+ border-radius:9px;
+ padding:8px 12px;
+ font-size:21px;
+}
+
+/* HERO */
+
+.hero{
+ padding:80px 0 85px;
+ background:linear-gradient(120deg,#F6F9FF,#ECF5FF);
+ overflow:hidden;
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1fr .95fr;
+ align-items:center;
+ gap:55px;
+}
+.hero-copy h1{margin:18px 0}
+.hero-copy p{max-width:550px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-image{
+ width:100%;
+ height:410px;
+ object-fit:cover;
+ border-radius:22px;
+ box-shadow:0 25px 70px #06163220;
+}
+.hero-visual{position:relative}
+.hero-caption{
+ position:absolute;
+ left:22px;
+ right:22px;
+ bottom:22px;
+ padding:20px;
+ background:#061632bd;
+ backdrop-filter:blur(10px);
+ border-radius:14px;
+ color:white;
+}
+.hero-caption small{
+ color:#8ce8ff;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+.hero-caption h3{font-size:23px;margin-top:7px}
+
+/* BENEFITS */
+
+.benefit-strip{border-bottom:1px solid var(--line)}
+.benefit-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+}
+.benefit{
+ padding:25px 15px;
+ text-align:center;
+ border-right:1px solid var(--line);
+}
+.benefit:last-child{border:0}
+.benefit strong{
+ display:block;
+ font-family:'Space Grotesk';
+ font-size:16px;
+}
+.benefit span{
+ display:block;
+ color:var(--body);
+ font-size:11px;
+ margin-top:5px;
+}
+
+/* FEATURED */
+
+.featured-section{background:var(--soft)}
+.product-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+.product-card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:17px;
+ overflow:hidden;
+ transition:.3s;
+}
+.product-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 20px 50px #06163212;
+}
+.product-image{
+ height:220px;
+ overflow:hidden;
+ position:relative;
+ background:#eaf2ff;
+}
+.product-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+.product-card:hover .product-image img{transform:scale(1.05)}
+.product-badge{
+ position:absolute;
+ top:14px;
+ left:14px;
+ padding:7px 11px;
+ border-radius:30px;
+ background:white;
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+}
+.product-content{padding:22px}
+.product-category{
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+ text-transform:uppercase;
+}
+.product-content h3{font-size:21px;margin:9px 0}
+.product-content p{font-size:12px;margin:0 0 18px;min-height:62px}
+.product-meta{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding-top:15px;
+ border-top:1px solid var(--line);
+}
+.product-price{font-size:14px;font-weight:800;color:var(--navy)}
+.product-type{font-size:10px;color:var(--body)}
+.product-actions{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-top:17px;
+}
+.preview-btn{
+ border:0;
+ background:none;
+ color:var(--blue);
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+ padding:0;
+}
+
+/* CATEGORIES */
+
+.category-section{background:white}
+.category-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+.category-card{
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:24px 20px;
+ background:white;
+ transition:.25s;
+ cursor:pointer;
+}
+.category-card:hover{
+ border-color:var(--blue);
+ transform:translateY(-4px);
+ box-shadow:0 12px 35px #075bff0d;
+}
+.category-card h3{font-size:17px;margin-bottom:8px}
+.category-card p{font-size:11px;margin:0;line-height:1.6}
+
+/* BROWSE */
+
+.browse-section{background:var(--soft)}
+.browse-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-bottom:28px;
+}
+.filter-list{display:flex;gap:9px;flex-wrap:wrap}
+.filter-btn{
+ padding:10px 16px;
+ border:1px solid var(--line);
+ background:white;
+ color:var(--body);
+ border-radius:30px;
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+.filter-btn:hover,.filter-btn.active{
+ background:var(--blue);
+ color:white;
+ border-color:var(--blue);
+}
+.search-box{width:min(300px,100%)}
+.search-box input{
+ width:100%;
+ padding:13px 17px;
+ border:1px solid var(--line);
+ border-radius:30px;
+ outline:none;
+ font-size:12px;
+}
+.search-box input:focus{border-color:var(--blue)}
+.empty-state{
+ display:none;
+ padding:45px;
+ text-align:center;
+ border:1px dashed #b8c9e3;
+ border-radius:15px;
+ color:var(--body);
+}
+
+/* HOW IT WORKS */
+
+.process-section{
+ background:var(--navy);
+ color:white;
+}
+.process-section .section-head p{color:#bdcce0}
+.process-section .eyebrow{color:#7de3ff}
+.process-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.process-card{
+ border:1px solid #ffffff20;
+ background:#ffffff09;
+ padding:27px;
+ border-radius:16px;
+}
+.process-number{
+ font-family:'Space Grotesk';
+ font-size:31px;
+ color:#55cfff;
+ font-weight:700;
+ margin-bottom:20px;
+}
+.process-card h3{font-size:18px;margin-bottom:10px}
+.process-card p{font-size:12px;color:#bdcce0;margin:0}
+
+/* RESOURCE CTA */
+
+.resource-section{background:white}
+.resource-card{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+ padding:45px;
+ background:linear-gradient(120deg,#f7faff,#edf5ff);
+ border:1px solid #e1eaff;
+ border-radius:22px;
+}
+.resource-card img{
+ width:100%;
+ height:340px;
+ object-fit:cover;
+ border-radius:16px;
+}
+.resource-copy h2{margin:14px 0}
+.resource-copy p{font-size:14px}
+.resource-points{
+ display:grid;
+ gap:12px;
+ margin:23px 0;
+}
+.resource-points div{font-size:13px;font-weight:700}
+.resource-points span{color:var(--blue);margin-right:9px}
+
+/* FAQ */
+
+.faq-section{background:var(--soft)}
+.faq-list{max-width:850px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{
+ width:100%;
+ padding:21px 0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ border:0;
+ background:none;
+ text-align:left;
+ font-size:14px;
+ font-weight:800;
+ color:var(--text);
+ cursor:pointer;
+}
+.faq-question span{
+ font-size:22px;
+ color:var(--blue);
+ transition:.2s;
+}
+.faq-answer{display:none;padding:0 35px 18px 0}
+.faq-answer p{font-size:13px;margin:0}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* CTA */
+
+.cta{padding:85px 0;background:white}
+.cta-card{
+ display:grid;
+ grid-template-columns:1fr .9fr;
+ align-items:center;
+ gap:45px;
+ padding:50px;
+ border:1px solid #e1eaff;
+ border-radius:23px;
+ background:linear-gradient(120deg,#fff,#f0f6ff);
+}
+.cta-copy h2{margin:15px 0}
+.cta-copy p{font-size:14px}
+.cta-image{
+ width:100%;
+ height:330px;
+ overflow:hidden;
+ border-radius:17px;
+}
+.cta-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+.cta-image:hover img{transform:scale(1.04)}
+
+/* FOOTER */
+
+.footer{
+ background:#041027;
+ color:white;
+ padding:60px 0 22px;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1fr;
+ gap:38px;
+ padding-bottom:40px;
+}
+.footer-logo{
+ width:175px;
+ height:70px;
+ display:flex;
+ align-items:center;
+ margin-bottom:15px;
+}
+.footer-logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.footer-about p{
+ font-size:12px;
+ color:#aab8ce;
+ max-width:280px;
+}
+.footer-col h4{font-size:13px;margin-bottom:17px}
+.footer-col a{
+ display:block;
+ font-size:12px;
+ color:#aab8ce;
+ margin:11px 0;
+}
+.footer-col a:hover{color:white}
+.footer-bottom{
+ border-top:1px solid #ffffff18;
+ padding-top:19px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ font-size:11px;
+ color:#91a2bc;
+}
+
+/* PREVIEW MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ background:#061632b8;
+ backdrop-filter:blur(5px);
+ padding:20px;
+ align-items:center;
+ justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(560px,100%);
+ background:white;
+ border-radius:20px;
+ padding:32px;
+ position:relative;
+ max-height:85vh;
+ overflow:auto;
+}
+.modal-close{
+ position:absolute;
+ right:18px;
+ top:14px;
+ border:0;
+ background:#edf3fb;
+ border-radius:50%;
+ width:34px;
+ height:34px;
+ font-size:20px;
+ cursor:pointer;
+}
+.modal-box img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ border-radius:12px;
+ margin:15px 0;
+}
+.modal-box h2{font-size:28px;margin:14px 0}
+.modal-box p{font-size:13px}
+
+/* REVEAL */
+
+.reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:.7s;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+@media(max-width:1000px){
+ .nav-links{gap:11px}
+ .nav-links a{font-size:10px}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 36px)}
+ .header{height:72px}
+ .logo{width:145px;height:58px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:72px;
+  left:0;
+  right:0;
+  background:white;
+  padding:15px 22px 22px;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 20px 30px #06163212;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:14px;padding:12px 3px}
+ .nav-links .nav-cta{text-align:center;margin-top:8px}
+ .hero{padding:60px 0}
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero-image{height:300px}
+ .section{padding:70px 0}
+ .benefit-grid{grid-template-columns:1fr}
+ .benefit{border-right:0;border-bottom:1px solid var(--line)}
+ .benefit:last-child{border:0}
+ .product-grid{grid-template-columns:repeat(2,1fr)}
+ .resource-card{grid-template-columns:1fr;padding:27px;gap:28px}
+ .resource-card img{height:260px}
+ .cta-card{grid-template-columns:1fr;padding:30px 24px}
+ .cta-image{height:250px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .footer-about{grid-column:1/-1}
+}
+@media(max-width:520px){
+ h1{font-size:42px}
+ .hero-actions .btn{width:100%}
+ .product-grid{grid-template-columns:1fr}
+ .category-grid{grid-template-columns:1fr}
+ .process-grid{grid-template-columns:1fr}
+ .browse-top{align-items:stretch}
+ .search-box{width:100%}
+ .filter-list{gap:7px}
+ .filter-btn{padding:9px 12px}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-about{grid-column:auto}
+ .cta-card{padding:25px 20px}
+ .cta-copy h2{font-size:32px}
+}
+</style>
+
+<style>
+
+/* ASTRA NEXORA COMMON MASTER HEADER */
+.anx-header {
+  height: 78px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #E6ECF4;
+  box-shadow: 0 3px 18px rgba(6,22,50,.035);
+}
+.anx-nav {
+  width: min(1440px, calc(100% - 70px));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.anx-logo {
+  width: 155px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.anx-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.anx-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 23px);
+}
+.anx-links a {
+  position: relative;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #344158;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .25s ease, transform .25s ease;
+}
+.anx-links a:not(.anx-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: #075BFF;
+  border-radius: 4px;
+  transition: width .25s ease;
+}
+.anx-links a:hover,
+.anx-links a.anx-active {
+  color: #075BFF;
+}
+.anx-links a:not(.anx-cta):hover::after,
+.anx-links a:not(.anx-cta).anx-active::after {
+  width: 100%;
+}
+.anx-links .anx-cta {
+  background: #075BFF;
+  color: #fff;
+  padding: 12px 19px;
+  border-radius: 40px;
+  box-shadow: 0 6px 16px rgba(7,91,255,.16);
+}
+.anx-links .anx-cta:hover {
+  background: #0648D8;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.anx-menu-btn {
+  display: none;
+  width: 42px;
+  height: 40px;
+  border: 1px solid #E6ECF4;
+  border-radius: 9px;
+  background: #fff;
+  color: #061632;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media(max-width:1050px) {
+  .anx-nav { width: calc(100% - 40px); }
+  .anx-menu-btn { display: block; }
+  .anx-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 14px 24px 22px;
+    background: #fff;
+    border-bottom: 1px solid #E6ECF4;
+    box-shadow: 0 18px 30px rgba(6,22,50,.10);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .anx-links.anx-open { display: flex; }
+  .anx-links a { font-size: 14px; padding: 12px 3px; }
+  .anx-links a::after { display: none; }
+  .anx-links .anx-cta { text-align: center; margin-top: 8px; }
+}
+@media(max-width:700px) {
+  .anx-header { height: 72px; }
+  .anx-nav { width: calc(100% - 36px); }
+  .anx-logo { width: 145px; height: 58px; }
+  .anx-links { top: 72px; }
+}
+
+</style>
+
+<style id="anx-reveal-visibility-fix">
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+</style>
+
+<style id="resource-card-image-fix">
+/* Fix only the Browse Resources cards. */
+.product-card.resource-card {
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+  align-items: initial;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.product-card.resource-card .product-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-card.resource-card .product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="anx-header">
+  <div class="anx-nav">
+    <a class="anx-logo" href="../Home/index.html" aria-label="Astra Nexora Home">
+      <img src="../Home/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+    </a>
+    <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="anx-links" aria-label="Main navigation">
+      <a href="../Home/index.html">Home</a><a href="../Solutions/solutions.html">Solutions</a><a href="../Products/products.html">Products</a><a href="../Marketplace/marketplace.html">Marketplace</a><a href="digital-store.html" class="anx-active" aria-current="page">Digital Store</a><a href="../Developers/developers.html">Developers</a><a href="../Insights/insights.html">Insights</a><a href="../About/about.html">About</a>
+      <a class="anx-cta" href="../Home/index.html#contact">Let's Talk ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+ <div class="container hero-grid">
+
+  <div class="hero-copy reveal">
+   <span class="eyebrow">Astra Nexora Digital Store</span>
+
+   <h1>Useful Resources.<br><span class="gradient">Smarter Work.</span></h1>
+
+   <p>
+    Discover practical digital resources, templates, creative assets
+    and productivity tools designed to help you work smarter,
+    create faster and grow with confidence.
+   </p>
+
+   <div class="hero-actions">
+    <a href="#browse" class="btn">Explore Digital Store ↗</a>
+    <a href="#categories" class="btn btn-light">Browse Categories</a>
+   </div>
+  </div>
+
+  <div class="hero-visual reveal">
+   <img
+    class="hero-image"
+    src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85"
+    alt="Digital planning and creative resources"
+   >
+   <div class="hero-caption">
+    <small>TOOLS FOR YOUR NEXT BIG IDEA</small>
+    <h3>Everything You Need to Create and Grow.</h3>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- BENEFITS -->
+
+<section class="benefit-strip">
+ <div class="container benefit-grid">
+
+  <div class="benefit">
+   <strong>Ready-to-Use Resources</strong>
+   <span>Practical assets for everyday work</span>
+  </div>
+
+  <div class="benefit">
+   <strong>Digital Downloads</strong>
+   <span>Access downloadable files</span>
+  </div>
+
+  <div class="benefit">
+   <strong>Built for Productivity</strong>
+   <span>Resources that help simplify work</span>
+  </div>
+
+ </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="section featured-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Featured Resources</span>
+   <h2>Resources to Make <span class="gradient">Work Easier.</span></h2>
+   <p>
+    Explore different types of digital resources for business,
+    marketing, design and productivity.
+   </p>
+  </div>
+
+  <div class="product-grid">
+
+   <article class="product-card reveal">
+    <div class="product-image">
+     <span class="product-badge">Featured</span>
+     <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85" alt="Business planning template" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">Business Templates</span>
+     <h3>Business Planning Resources</h3>
+     <p>Organise business goals, workflows and planning activities with structured digital resources.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Digital Resource</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="Business Planning Resources" data-description="Digital resources designed to help organise business goals, plans and workflows." data-image="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="product-card reveal">
+    <div class="product-image">
+     <span class="product-badge">Explore</span>
+     <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=1000&q=85" alt="Social media design templates" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">Social Media</span>
+     <h3>Social Media Design Resources</h3>
+     <p>Creative design resources for planning and creating consistent social media content.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Digital Resource</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="Social Media Design Resources" data-description="Explore creative resources for social media content planning and design." data-image="https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="product-card reveal">
+    <div class="product-image">
+     <span class="product-badge">Explore</span>
+     <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85" alt="Creative design assets" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">Design Resources</span>
+     <h3>Creative Design Assets</h3>
+     <p>Explore digital design assets and resources for creative projects and presentations.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Digital Resource</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="Creative Design Assets" data-description="Digital design assets and resources for creative projects and presentations." data-image="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section category-section" id="categories">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Explore Collections</span>
+   <h2>Browse by <span class="gradient">Category.</span></h2>
+   <p>
+    Find resources based on your work, goals and creative needs.
+   </p>
+  </div>
+
+  <div class="category-grid">
+
+   <article class="category-card reveal" data-category="business">
+    <h3>Business Templates</h3>
+    <p>Business plans, trackers, worksheets and useful documents.</p>
+   </article>
+
+   <article class="category-card reveal" data-category="marketing">
+    <h3>Marketing Resources</h3>
+    <p>Campaign planners, marketing checklists and strategy resources.</p>
+   </article>
+
+   <article class="category-card reveal" data-category="social">
+    <h3>Social Media Templates</h3>
+    <p>Content calendars, post templates and creative resources.</p>
+   </article>
+
+   <article class="category-card reveal" data-category="website">
+    <h3>Website & UI Kits</h3>
+    <p>Website layouts, interface resources and design assets.</p>
+   </article>
+
+   <article class="category-card reveal" data-category="seo">
+    <h3>SEO Resources</h3>
+    <p>SEO checklists, keyword planning and website audit resources.</p>
+   </article>
+
+   <article class="category-card reveal" data-category="productivity">
+    <h3>Productivity Tools</h3>
+    <p>Task planners, workflow templates and organisation tools.</p>
+   </article>
+
+   <article class="category-card reveal" data-category="documents">
+    <h3>Documents & Checklists</h3>
+    <p>Ready-to-use document formats and practical checklists.</p>
+   </article>
+
+   <article class="category-card reveal" data-category="creative">
+    <h3>Creative Assets</h3>
+    <p>Digital resources for design, branding and creative work.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- BROWSE -->
+
+<section class="section browse-section" id="browse">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Explore the Collection</span>
+   <h2>Find Your Next <span class="gradient">Useful Resource.</span></h2>
+   <p>
+    Browse the digital store collection and discover resources
+    that fit your requirements.
+   </p>
+  </div>
+
+  <div class="browse-top">
+
+   <div class="filter-list">
+    <button class="filter-btn active" data-filter="all">All Resources</button>
+    <button class="filter-btn" data-filter="business">Business</button>
+    <button class="filter-btn" data-filter="marketing">Marketing</button>
+    <button class="filter-btn" data-filter="social">Social Media</button>
+    <button class="filter-btn" data-filter="seo">SEO</button>
+    <button class="filter-btn" data-filter="creative">Creative</button>
+   </div>
+
+   <div class="search-box">
+    <input type="search" id="resourceSearch" placeholder="Search resources...">
+   </div>
+
+  </div>
+
+  <!-- DEMONSTRATION RESOURCE CARDS
+       Replace these with actual products when the store catalogue is ready. -->
+
+  <div class="product-grid" id="resourceGrid">
+
+   <article class="product-card resource-card reveal" data-category="business" data-name="business planner">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="Business planner" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">Business</span>
+     <h3>Business Planner</h3>
+     <p>A structured planning resource for organising business priorities.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Template</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="Business Planner" data-description="A planning resource for organising goals, priorities and business activities." data-image="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="product-card resource-card reveal" data-category="marketing" data-name="marketing campaign planner">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85" alt="Marketing planner" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">Marketing</span>
+     <h3>Marketing Campaign Planner</h3>
+     <p>Organise campaign ideas, activities and marketing schedules.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Planner</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="Marketing Campaign Planner" data-description="A resource for organising marketing activities and campaign schedules." data-image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="product-card resource-card reveal" data-category="social" data-name="social media content planner">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=85" alt="Social media planning" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">Social Media</span>
+     <h3>Content Planner</h3>
+     <p>Plan and organise your social media content publishing schedule.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Template</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="Social Media Content Planner" data-description="A resource for organising social media content ideas and publishing plans." data-image="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="product-card resource-card reveal" data-category="seo" data-name="seo website audit checklist">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1000&q=85" alt="SEO website audit" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">SEO</span>
+     <h3>SEO Audit Checklist</h3>
+     <p>A structured checklist for reviewing essential website SEO elements.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Checklist</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="SEO Audit Checklist" data-description="A checklist covering important website SEO review areas." data-image="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="product-card resource-card reveal" data-category="creative" data-name="creative design resource kit">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85" alt="Creative design kit" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">Creative</span>
+     <h3>Creative Design Kit</h3>
+     <p>Design resources for building polished creative projects.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Digital Asset</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="Creative Design Kit" data-description="A collection of digital resources for creative design projects." data-image="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="product-card resource-card reveal" data-category="business" data-name="business document templates">
+    <div class="product-image">
+     <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=85" alt="Business documents" loading="lazy">
+    </div>
+    <div class="product-content">
+     <span class="product-category">Documents</span>
+     <h3>Business Document Templates</h3>
+     <p>Structured document resources for common business activities.</p>
+     <div class="product-meta">
+      <span class="product-price">Coming Soon</span>
+      <span class="product-type">Documents</span>
+     </div>
+     <div class="product-actions">
+      <button class="preview-btn" data-title="Business Document Templates" data-description="Ready-to-customise document resources for business use." data-image="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=85">Preview Details ↗</button>
+     </div>
+    </div>
+   </article>
+
+  </div>
+
+  <div class="empty-state" id="emptyState">
+   <strong>No matching resources found.</strong>
+   <p>Try another search term or select a different category.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section process-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Simple & Convenient</span>
+   <h2>From Discovery to Download.</h2>
+   <p>
+    A simple shopping experience for discovering and accessing
+    useful digital resources.
+   </p>
+  </div>
+
+  <div class="process-grid">
+
+   <article class="process-card reveal">
+    <div class="process-number">01</div>
+    <h3>Discover</h3>
+    <p>Browse digital resources and find the right product for your needs.</p>
+   </article>
+
+   <article class="process-card reveal">
+    <div class="process-number">02</div>
+    <h3>Purchase</h3>
+    <p>Review product details and complete the purchase through the available checkout system.</p>
+   </article>
+
+   <article class="process-card reveal">
+    <div class="process-number">03</div>
+    <h3>Download</h3>
+    <p>Access your purchased digital files through the download delivery system.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- RESOURCE CTA -->
+
+<section class="section resource-section">
+ <div class="container">
+
+  <div class="resource-card reveal">
+
+   <div>
+    <img
+     src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
+     alt="Digital resources and creative work"
+     loading="lazy"
+    >
+   </div>
+
+   <div class="resource-copy">
+    <span class="eyebrow">Make Your Work Simpler</span>
+    <h2>Less Time Organising. More Time Creating.</h2>
+    <p>
+     The right resources can simplify everyday tasks.
+     Explore digital templates, practical documents and
+     creative assets designed to support your workflow.
+    </p>
+
+    <div class="resource-points">
+     <div><span>✓</span>Practical digital resources</div>
+     <div><span>✓</span>Ready-to-use templates</div>
+     <div><span>✓</span>Useful tools for different workflows</div>
+    </div>
+
+    <a href="#browse" class="btn">Explore Resources ↗</a>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section faq-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Frequently Asked Questions</span>
+   <h2>Digital Store Questions.</h2>
+   <p>Learn more about digital products, purchases and downloads.</p>
+  </div>
+
+  <div class="faq-list reveal">
+
+   <div class="faq-item">
+    <button class="faq-question">
+     What can I find in the Digital Store?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>You can explore digital templates, business resources, marketing materials, social media resources, design assets, productivity tools and downloadable documents.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     How do digital downloads work?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>After a successful purchase, customers can access the relevant downloadable files through the configured delivery system.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Are digital products physical items?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>No. Digital Store products are downloadable digital files and resources. Physical delivery is not included.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     What file formats are available?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Available formats depend on each product. Listings can specify formats such as PDF, DOCX, XLSX, PPTX, ZIP and other digital formats.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Is the Digital Store the same as Marketplace?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>No. Digital Store focuses on downloadable resources and digital assets. Marketplace is a separate platform for products submitted by founders, developers and businesses.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Can I get a refund for a digital product?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Refund eligibility will depend on the published refund policy and the individual product's purchase terms. Please review those details before purchasing.</p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="cta">
+ <div class="container">
+  <div class="cta-card">
+
+   <div class="cta-copy">
+    <span class="eyebrow">THE RIGHT RESOURCE MAKES A DIFFERENCE</span>
+    <h2>Find the Tools That Move Your Work Forward.</h2>
+    <p>
+     Explore practical digital resources for business,
+     marketing, creativity and productivity.
+    </p>
+    <a href="#browse" class="btn">Explore Digital Store ↗</a>
+   </div>
+
+   <div class="cta-image">
+    <img
+     src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=90"
+     alt="Modern creative workspace"
+     loading="lazy"
+    >
+   </div>
+
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div class="footer-about">
+    <a class="footer-logo" href="../Home/index.html">
+     <img src="../Home/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+    </a>
+    <p>
+     Bringing digital thinking, creative strategy and emerging
+     technology together to help businesses move forward.
+    </p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="../Home/index.html">Home</a>
+    <a href="../Solutions/solutions.html">Solutions</a>
+    <a href="../Products/products.html">Products</a>
+    <a href="../Marketplace/marketplace.html">Marketplace</a>
+    <a href="./digital-store.html">Digital Store</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Company</h4>
+    <a href="../About/about.html">About Us</a>
+    <a href="../Developers/developers.html">Developers</a>
+    <a href="../Insights/insights.html">Insights</a>
+    <a href="../Home/index.html#contact">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Get in Touch</h4>
+    <a href="../Home/index.html#contact">Start a Conversation ↗</a>
+    <a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
+   <span>Strategy. Creativity. Technology.</span>
+  </div>
+
+ </div>
+</footer>
+
+<!-- PRODUCT PREVIEW MODAL -->
+
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <button class="modal-close" aria-label="Close dialog">×</button>
+  <span class="eyebrow">Resource Preview</span>
+  <h2 id="modalTitle">Resource</h2>
+  <img id="modalImage" src="" alt="Resource preview">
+  <p id="modalDescription"></p>
+  <p><strong>Availability:</strong> Coming Soon</p>
+  <button class="btn" id="modalCloseButton">Close Preview</button>
+ </div>
+</div>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuButton=document.querySelector('.menu-btn');
+const nav=document.querySelector('.nav-links');
+
+menuButton.addEventListener('click',()=>{
+ const open=nav.classList.toggle('open');
+ menuButton.textContent=open?'✕':'☰';
+ menuButton.setAttribute('aria-expanded',String(open));
+});
+
+nav.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
+ });
+});
+
+/* FOOTER YEAR */
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* RESOURCE FILTER AND SEARCH */
+
+const filterButtons=document.querySelectorAll('.filter-btn');
+const resourceCards=document.querySelectorAll('.resource-card');
+const searchInput=document.getElementById('resourceSearch');
+const emptyState=document.getElementById('emptyState');
+
+let activeCategory='all';
+
+function filterResources(){
+ const search=searchInput.value.trim().toLowerCase();
+ let visibleCount=0;
+
+ resourceCards.forEach(card=>{
+  const category=card.dataset.category;
+  const name=card.dataset.name.toLowerCase();
+  const text=card.textContent.toLowerCase();
+
+  const categoryMatch=activeCategory==='all'||category===activeCategory;
+  const searchMatch=!search||name.includes(search)||text.includes(search);
+  const show=categoryMatch&&searchMatch;
+
+  card.style.display=show?'block':'none';
+
+  if(show)visibleCount++;
+ });
+
+ emptyState.style.display=visibleCount===0?'block':'none';
+}
+
+filterButtons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  filterButtons.forEach(btn=>btn.classList.remove('active'));
+  button.classList.add('active');
+  activeCategory=button.dataset.filter;
+  filterResources();
+ });
+});
+
+searchInput.addEventListener('input',filterResources);
+
+/* CATEGORY CARDS */
+
+document.querySelectorAll('.category-card').forEach(card=>{
+ card.addEventListener('click',()=>{
+  const category=card.dataset.category;
+
+  const matchingButton=document.querySelector(
+   `.filter-btn[data-filter="${category}"]`
+  );
+
+  if(matchingButton){
+   matchingButton.click();
+  }else{
+   document.querySelector('.filter-btn[data-filter="all"]').click();
+  }
+
+  document.getElementById('browse').scrollIntoView({behavior:'smooth'});
+ });
+});
+
+/* PRODUCT PREVIEW MODAL */
+
+const modal=document.getElementById('previewModal');
+const modalTitle=document.getElementById('modalTitle');
+const modalDescription=document.getElementById('modalDescription');
+const modalImage=document.getElementById('modalImage');
+
+function closeModal(){
+ modal.classList.remove('show');
+ document.body.style.overflow='';
+}
+
+document.querySelectorAll('.preview-btn').forEach(button=>{
+ button.addEventListener('click',()=>{
+  modalTitle.textContent=button.dataset.title;
+  modalDescription.textContent=button.dataset.description;
+  modalImage.src=button.dataset.image;
+  modalImage.alt=button.dataset.title;
+  modal.classList.add('show');
+  document.body.style.overflow='hidden';
+ });
+});
+
+document.querySelector('.modal-close').addEventListener('click',closeModal);
+document.getElementById('modalCloseButton').addEventListener('click',closeModal);
+
+modal.addEventListener('click',event=>{
+ if(event.target===modal)closeModal();
+});
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape')closeModal();
+});
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll('.faq-question').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const item=button.closest('.faq-item');
+  item.classList.toggle('open');
+ });
+});
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+
+</script>
+
+
+<script>
+(function () {
+  const header = document.querySelector('.anx-header');
+  if (!header || header.dataset.menuReady) return;
+  header.dataset.menuReady = 'true';
+
+  const button = header.querySelector('.anx-menu-btn');
+  const nav = header.querySelector('.anx-links');
+
+  button.addEventListener('click', function () {
+    const open = nav.classList.toggle('anx-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '×' : '☰';
+  });
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('anx-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

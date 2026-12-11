@@ -1,0 +1,1194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Astra Nexora's digital marketing, web development, AI automation, branding and custom software solutions.">
+  <title>Our Solutions | Astra Nexora</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./solutions.css?v=4">
+
+  <style>
+    /* HEADER LOGO SIZE FIX */
+    .site-header {
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #fff;
+    }
+
+    .site-header .nav-container {
+      min-height: 88px;
+    }
+
+    .header-logo {
+      width: 150px !important;
+      height: 65px !important;
+      display: flex !important;
+      align-items: center !important;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .header-logo img {
+      display: block !important;
+      width: 150px !important;
+      height: 60px !important;
+      max-width: 150px !important;
+      max-height: 60px !important;
+      object-fit: contain !important;
+    }
+
+    .logo-fallback {
+      display: none;
+      font-size: 17px;
+      font-weight: 800;
+      color: #061632;
+    }
+
+    .logo-fallback b {
+      color: #075BFF;
+    }
+
+    /* SERVICE LAYOUT */
+    @media (min-width: 1101px) {
+      .solutions-intro,
+      .section-heading,
+      .service-row {
+        width: min(1180px, calc(100% - 80px));
+      }
+
+      .solutions-intro {
+        grid-template-columns: 1.1fr .9fr;
+      }
+
+      .service-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 72px;
+      }
+
+      .service-image {
+        height: 390px;
+      }
+
+      .service-content {
+        min-width: 0;
+      }
+
+      .service-list {
+        column-gap: 28px;
+      }
+
+      .digital-marketing-groups {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      .digital-marketing-group h4 {
+        margin: 0 0 12px;
+        color: #075BFF;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 13px;
+        line-height: 1.4;
+        font-weight: 700;
+      }
+
+      .digital-marketing-group .service-list {
+        display: block;
+        columns: 1;
+        margin: 0;
+        padding: 0;
+      }
+
+      .digital-marketing-group .service-list li {
+        break-inside: avoid;
+      }
+    }
+
+    @media (min-width: 701px) and (max-width: 1100px) {
+      .solutions-intro,
+      .section-heading,
+      .service-row {
+        width: min(960px, calc(100% - 56px));
+      }
+
+      .service-row {
+        gap: 34px;
+      }
+
+      .service-image {
+        height: 320px;
+      }
+
+      .digital-marketing-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header-logo {
+        width: 125px !important;
+      }
+
+      .header-logo img {
+        width: 125px !important;
+      }
+
+      .digital-marketing-groups {
+        display: block;
+      }
+
+      .digital-marketing-group + .digital-marketing-group {
+        margin-top: 18px;
+      }
+    }
+
+    .service-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .service-image {
+      overflow: hidden;
+    }
+  </style>
+
+<style>
+
+/* ASTRA NEXORA COMMON MASTER HEADER */
+.anx-header {
+  height: 78px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #E6ECF4;
+  box-shadow: 0 3px 18px rgba(6,22,50,.035);
+}
+.anx-nav {
+  width: min(1440px, calc(100% - 70px));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.anx-logo {
+  width: 155px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.anx-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.anx-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 23px);
+}
+.anx-links a {
+  position: relative;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #344158;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .25s ease, transform .25s ease;
+}
+.anx-links a:not(.anx-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: #075BFF;
+  border-radius: 4px;
+  transition: width .25s ease;
+}
+.anx-links a:hover,
+.anx-links a.anx-active {
+  color: #075BFF;
+}
+.anx-links a:not(.anx-cta):hover::after,
+.anx-links a:not(.anx-cta).anx-active::after {
+  width: 100%;
+}
+.anx-links .anx-cta {
+  background: #075BFF;
+  color: #fff;
+  padding: 12px 19px;
+  border-radius: 40px;
+  box-shadow: 0 6px 16px rgba(7,91,255,.16);
+}
+.anx-links .anx-cta:hover {
+  background: #0648D8;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.anx-menu-btn {
+  display: none;
+  width: 42px;
+  height: 40px;
+  border: 1px solid #E6ECF4;
+  border-radius: 9px;
+  background: #fff;
+  color: #061632;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media(max-width:1050px) {
+  .anx-nav { width: calc(100% - 40px); }
+  .anx-menu-btn { display: block; }
+  .anx-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 14px 24px 22px;
+    background: #fff;
+    border-bottom: 1px solid #E6ECF4;
+    box-shadow: 0 18px 30px rgba(6,22,50,.10);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .anx-links.anx-open { display: flex; }
+  .anx-links a { font-size: 14px; padding: 12px 3px; }
+  .anx-links a::after { display: none; }
+  .anx-links .anx-cta { text-align: center; margin-top: 8px; }
+}
+@media(max-width:700px) {
+  .anx-header { height: 72px; }
+  .anx-nav { width: calc(100% - 36px); }
+  .anx-logo { width: 145px; height: 58px; }
+  .anx-links { top: 72px; }
+}
+
+</style>
+
+<style id="anx-reveal-visibility-fix">
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+</style>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="anx-header">
+  <div class="anx-nav">
+    <a class="anx-logo" href="../Home/index.html" aria-label="Astra Nexora Home">
+      <img src="../Home/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+    </a>
+    <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="anx-links" aria-label="Main navigation">
+      <a href="../Home/index.html">Home</a><a href="solutions.html" class="anx-active" aria-current="page">Solutions</a><a href="../Products/products.html">Products</a><a href="../Marketplace/marketplace.html">Marketplace</a><a href="../Digital Store/digital-store.html">Digital Store</a><a href="../Developers/developers.html">Developers</a><a href="../Insights/insights.html">Insights</a><a href="../About/about.html">About</a>
+      <a class="anx-cta" href="../Home/index.html#contact">Let's Talk ↗</a>
+    </nav>
+  </div>
+</header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="solutions-hero">
+      <div class="hero-container">
+
+        <div class="hero-content reveal">
+          <span class="eyebrow"><span></span> WHAT WE DO</span>
+
+          <h1>
+            Digital ideas.<br>
+            <span>Real possibilities.</span>
+          </h1>
+
+          <p>
+            From digital growth to custom technology, we create
+            thoughtful solutions that help businesses work smarter,
+            connect better and move forward.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#services" class="primary-btn">
+              Explore Our Solutions <span>↗</span>
+            </a>
+            <a href="../Home/index.html#contact" class="text-btn">
+              Start a Conversation <span>↗</span>
+            </a>
+          </div>
+
+          <div class="hero-caption">
+            STRATEGY. CREATIVITY. TECHNOLOGY.
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"
+            alt="Digital professionals collaborating on business and technology projects"
+            loading="eager">
+
+          <div class="hero-image-overlay">
+            <span>ASTRA NEXORA</span>
+            <h3>Ideas into impact.</h3>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-bottom-line">
+        <span>OUR CAPABILITIES</span>
+        <div></div>
+        <span>01 / 16</span>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="solutions-intro reveal">
+      <div>
+        <span class="eyebrow">OUR APPROACH</span>
+        <h2>
+          One partner.<br>
+          <span>Multiple possibilities.</span>
+        </h2>
+      </div>
+
+      <p>
+        Every business has different goals. We bring together
+        marketing, design and technology to build solutions
+        around what your business actually needs.
+      </p>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">OUR SERVICES — 16 CATEGORIES</span>
+        <h2>What we <span>can build together.</span></h2>
+        <p>
+          Explore our complete range of digital, creative and technology services.
+        </p>
+      </div>
+
+      <!-- SERVICE 01 -->
+      <article class="service-row digital-marketing-row reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85"
+            alt="Digital marketing analytics and growth"
+            loading="lazy">
+          <span class="image-number">01</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">VISIBILITY & GROWTH</span>
+          <h3>Digital Marketing & Growth</h3>
+          <p>Build a stronger digital presence, reach the right audience and turn online visibility into measurable business opportunities.</p>
+
+          <div class="digital-marketing-groups">
+            <div class="digital-marketing-group">
+              <h4>SEO & Organic Visibility</h4>
+              <ul class="service-list">
+                <li>Digital Marketing Strategy</li>
+                <li>SEO</li>
+                <li>Local SEO</li>
+                <li>Technical SEO</li>
+                <li>On-Page SEO</li>
+                <li>Off-Page SEO</li>
+                <li>E-commerce SEO</li>
+                <li>International SEO</li>
+                <li>Keyword Research</li>
+              </ul>
+            </div>
+
+            <div class="digital-marketing-group">
+              <h4>Paid Ads & Campaigns</h4>
+              <ul class="service-list">
+                <li>Google Ads Management</li>
+                <li>Search Ads</li>
+                <li>Display Advertising</li>
+                <li>YouTube Advertising</li>
+                <li>Meta Ads Management</li>
+                <li>Facebook Advertising</li>
+                <li>Instagram Advertising</li>
+                <li>LinkedIn Advertising</li>
+              </ul>
+            </div>
+
+            <div class="digital-marketing-group">
+              <h4>Growth & Performance</h4>
+              <ul class="service-list">
+                <li>Competitor Analysis</li>
+                <li>Google Business Profile Optimization</li>
+                <li>Performance Marketing</li>
+                <li>Lead Generation Campaigns</li>
+                <li>Conversion Rate Optimization</li>
+                <li>Marketing Funnel Development</li>
+                <li>Remarketing & Retargeting</li>
+                <li>Campaign Performance Analysis</li>
+              </ul>
+            </div>
+          </div>
+
+          <a href="../Home/index.html#contact" class="service-link">
+            Discuss your requirements ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- SERVICE 02 -->
+      <article class="service-row reverse reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1200&q=85"
+            alt="Social media marketing with Instagram and social platforms"
+            loading="lazy">
+          <span class="image-number">02</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">SOCIAL CONNECTIONS</span>
+          <h3>Social Media Marketing</h3>
+          <p>Create a consistent social presence, build meaningful communities and connect your brand with the audiences that matter.</p>
+
+          <ul class="service-list">
+            <li>Social Media Strategy</li>
+            <li>Social Media Account Management</li>
+            <li>Instagram Marketing</li>
+            <li>Facebook Marketing</li>
+            <li>LinkedIn Marketing</li>
+            <li>YouTube Channel Management</li>
+            <li>X Marketing</li>
+            <li>Social Media Content Planning</li>
+            <li>Social Media Calendar Management</li>
+            <li>Community Management</li>
+            <li>Audience Growth Strategy</li>
+            <li>Social Media Advertising</li>
+            <li>Influencer Marketing</li>
+            <li>Personal Branding</li>
+            <li>Social Media Analytics</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 03 -->
+      <article class="service-row reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=85"
+            alt="Content marketing and creative content production"
+            loading="lazy">
+          <span class="image-number">03</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">STORIES THAT CONNECT</span>
+          <h3>Content Marketing</h3>
+          <p>Plan and create useful content that communicates your value, supports discovery and helps customers make informed decisions.</p>
+
+          <ul class="service-list">
+            <li>Content Marketing Strategy</li>
+            <li>Website Content Writing</li>
+            <li>Blog Writing</li>
+            <li>SEO Content Writing</li>
+            <li>Social Media Copywriting</li>
+            <li>Product Descriptions</li>
+            <li>Website Copywriting</li>
+            <li>Email Marketing Content</li>
+            <li>Case Study Writing</li>
+            <li>Content Calendar Planning</li>
+            <li>Landing Page Content</li>
+            <li>Brand Storytelling</li>
+            <li>Content Repurposing</li>
+            <li>Script Writing</li>
+            <li>Content Optimization</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 04 -->
+      <article class="service-row reverse reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85"
+            alt="Graphic design and brand identity creative work"
+            loading="lazy">
+          <span class="image-number">04</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">VISUAL IDENTITY</span>
+          <h3>Graphic Design & Branding</h3>
+          <p>Create a consistent visual identity and polished creative assets that make your brand recognisable.</p>
+
+          <ul class="service-list">
+            <li>Brand Identity Design</li>
+            <li>Logo Design</li>
+            <li>Brand Guidelines</li>
+            <li>Social Media Design</li>
+            <li>Marketing Collateral Design</li>
+            <li>Brochure Design</li>
+            <li>Flyer Design</li>
+            <li>Poster Design</li>
+            <li>Business Card Design</li>
+            <li>Presentation Design</li>
+            <li>Packaging Design</li>
+            <li>Infographic Design</li>
+            <li>Ad Creative Design</li>
+            <li>Website Graphics</li>
+            <li>UI Visual Design</li>
+            <li>Digital Banner Design</li>
+            <li>Creative Direction</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 05 -->
+      <article class="service-row reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=85"
+            alt="Video production and professional video editing"
+            loading="lazy">
+          <span class="image-number">05</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">VISUAL STORYTELLING</span>
+          <h3>Video Production</h3>
+          <p>Bring ideas to life through engaging video content designed for digital platforms and business communication.</p>
+
+          <ul class="service-list">
+            <li>Video Production</li>
+            <li>Reels Production</li>
+            <li>Short-form Video Editing</li>
+            <li>Promotional Videos</li>
+            <li>Product Videos</li>
+            <li>Corporate Videos</li>
+            <li>Explainer Videos</li>
+            <li>Motion Graphics</li>
+            <li>Video Ads</li>
+            <li>Social Media Video Content</li>
+            <li>Video Script Writing</li>
+            <li>Video Editing</li>
+            <li>AI-assisted Video Creation</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 06 -->
+      <article class="service-row reverse reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=85"
+            alt="Website development and responsive web design"
+            loading="lazy">
+          <span class="image-number">06</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">DIGITAL EXPERIENCES</span>
+          <h3>Website Development</h3>
+          <p>Build responsive, user-friendly websites that communicate your brand and support your business goals.</p>
+
+          <ul class="service-list">
+            <li>Business Website Development</li>
+            <li>WordPress Development</li>
+            <li>Custom Website Development</li>
+            <li>Landing Page Development</li>
+            <li>Corporate Website Design</li>
+            <li>Portfolio Website Development</li>
+            <li>Website Redesign</li>
+            <li>Website Maintenance</li>
+            <li>Website Speed Optimization</li>
+            <li>Website SEO Setup</li>
+            <li>Responsive Web Design</li>
+            <li>UI/UX Design</li>
+            <li>Web Application Development</li>
+            <li>Website Security Setup</li>
+            <li>Website Hosting Support</li>
+            <li>Website Migration</li>
+            <li>Website Analytics Integration</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 07 -->
+      <article class="service-row reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85"
+            alt="E-commerce store and online shopping experience"
+            loading="lazy">
+          <span class="image-number">07</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">ONLINE COMMERCE</span>
+          <h3>E-commerce Solutions</h3>
+          <p>Build and improve online stores with practical shopping experiences, product presentation and connected business tools.</p>
+
+          <ul class="service-list">
+            <li>E-commerce Website Development</li>
+            <li>Shopify Store Development</li>
+            <li>WooCommerce Development</li>
+            <li>Online Store Setup</li>
+            <li>Product Catalogue Management</li>
+            <li>Product Page Optimization</li>
+            <li>Payment Gateway Integration</li>
+            <li>Shopping Cart Optimization</li>
+            <li>Order Management Integration</li>
+            <li>Inventory Management Integration</li>
+            <li>Marketplace Store Setup</li>
+            <li>E-commerce SEO</li>
+            <li>E-commerce Analytics</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 08 -->
+      <article class="service-row reverse reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85"
+            alt="Artificial intelligence and business automation technology"
+            loading="lazy">
+          <span class="image-number">08</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">SMARTER WORKFLOWS</span>
+          <h3>AI & Automation</h3>
+          <p>Reduce repetitive work and connect business processes through practical AI integrations and workflow automation.</p>
+
+          <ul class="service-list">
+            <li>AI Automation Solutions</li>
+            <li>Business Process Automation</li>
+            <li>Workflow Automation</li>
+            <li>n8n Workflow Development</li>
+            <li>Zapier Automation</li>
+            <li>Make.com Automation</li>
+            <li>AI Chatbot Development</li>
+            <li>Website Chatbot Integration</li>
+            <li>WhatsApp Automation</li>
+            <li>WhatsApp Business API Integration</li>
+            <li>AI-powered Lead Management</li>
+            <li>Automated Email Workflows</li>
+            <li>Automated Notifications</li>
+            <li>Appointment Booking Automation</li>
+            <li>Form & Data Automation</li>
+            <li>Google Sheets Automation</li>
+            <li>API Integration</li>
+            <li>Third-party Tool Integration</li>
+            <li>AI-powered Content Workflows</li>
+            <li>Custom Automation Systems</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 09 -->
+      <article class="service-row reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85"
+            alt="CRM and lead management team collaboration"
+            loading="lazy">
+          <span class="image-number">09</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">CUSTOMER PIPELINES</span>
+          <h3>CRM & Lead Management</h3>
+          <p>Organise customer information, improve follow-ups and create more structured lead management workflows.</p>
+
+          <ul class="service-list">
+            <li>CRM Setup & Configuration</li>
+            <li>CRM Customization</li>
+            <li>Lead Management Systems</li>
+            <li>Lead Capture Integration</li>
+            <li>Lead Distribution Automation</li>
+            <li>Lead Tracking Systems</li>
+            <li>Sales Pipeline Setup</li>
+            <li>Customer Database Management</li>
+            <li>CRM Workflow Automation</li>
+            <li>CRM Reporting & Analytics</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 10 -->
+      <article class="service-row reverse reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85"
+            alt="Software technology hardware and digital systems"
+            loading="lazy">
+          <span class="image-number">10</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">SOFTWARE & SYSTEMS</span>
+          <h3>Software & Technology</h3>
+          <p>Develop digital tools and connected systems that help businesses manage operations and deliver better experiences.</p>
+
+          <ul class="service-list">
+            <li>Custom Software Development</li>
+            <li>Web Application Development</li>
+            <li>Business Software Development</li>
+            <li>Custom Dashboard Development</li>
+            <li>Admin Panel Development</li>
+            <li>API Development</li>
+            <li>API Integration</li>
+            <li>Database Design</li>
+            <li>Database Management</li>
+            <li>Cloud Application Development</li>
+            <li>SaaS Product Development</li>
+            <li>Software Maintenance</li>
+            <li>Software Testing</li>
+            <li>System Integration</li>
+            <li>Technology Support</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 11 -->
+      <article class="service-row reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
+            alt="Digital products and online resources"
+            loading="lazy">
+          <span class="image-number">11</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">PRODUCTS & RESOURCES</span>
+          <h3>Digital Products</h3>
+          <p>Create useful digital resources, templates and product experiences for online distribution.</p>
+
+          <ul class="service-list">
+            <li>Digital Product Strategy</li>
+            <li>E-book Creation</li>
+            <li>Digital Template Development</li>
+            <li>Business Document Templates</li>
+            <li>Canva Template Development</li>
+            <li>Social Media Template Packs</li>
+            <li>Digital Guide Creation</li>
+            <li>Online Resource Development</li>
+            <li>Digital Product Store Setup</li>
+            <li>Digital Product Consulting</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 12 -->
+      <article class="service-row reverse reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85"
+            alt="SEO analytics reporting and performance dashboard"
+            loading="lazy">
+          <span class="image-number">12</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">DATA & PERFORMANCE</span>
+          <h3>SEO Analytics & Reporting</h3>
+          <p>Understand digital performance through useful reporting, measurement and actionable insights.</p>
+
+          <ul class="service-list">
+            <li>SEO Performance Reporting</li>
+            <li>Google Analytics 4 Setup</li>
+            <li>Google Search Console Setup</li>
+            <li>Website Traffic Analysis</li>
+            <li>Keyword Ranking Reports</li>
+            <li>Competitor SEO Analysis</li>
+            <li>Conversion Tracking</li>
+            <li>Campaign Analytics</li>
+            <li>Looker Studio Dashboards</li>
+            <li>Website Audit Reporting</li>
+            <li>Technical SEO Audits</li>
+            <li>Performance Recommendations</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 13 -->
+      <article class="service-row reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1200&q=85"
+            alt="Customer engagement and customer support"
+            loading="lazy">
+          <span class="image-number">13</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">CUSTOMER EXPERIENCE</span>
+          <h3>Customer Engagement</h3>
+          <p>Improve customer communication, strengthen relationships and create more helpful digital experiences.</p>
+
+          <ul class="service-list">
+            <li>WhatsApp Business Setup</li>
+            <li>Customer Communication Automation</li>
+            <li>Email Marketing Automation</li>
+            <li>Customer Feedback Systems</li>
+            <li>Review Management Strategy</li>
+            <li>Customer Journey Optimization</li>
+            <li>Customer Support Workflows</li>
+            <li>Customer Notification Systems</li>
+            <li>Online Reputation Management</li>
+            <li>Customer Retention Campaigns</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 14 -->
+      <article class="service-row reverse reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85"
+            alt="Digital transformation and business strategy"
+            loading="lazy">
+          <span class="image-number">14</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">BUSINESS EVOLUTION</span>
+          <h3>Digital Transformation</h3>
+          <p>Explore practical ways to modernise business processes, connect digital tools and plan technology-led improvements.</p>
+
+          <ul class="service-list">
+            <li>Digital Transformation Strategy</li>
+            <li>Business Digitalization Consulting</li>
+            <li>Digital Infrastructure Planning</li>
+            <li>Technology Consulting</li>
+            <li>Digital Business Strategy</li>
+            <li>Online Brand Positioning</li>
+            <li>Business Automation Consulting</li>
+            <li>Digital Growth Consulting</li>
+            <li>Marketing Technology Consulting</li>
+            <li>Digital Product Consulting</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 15 -->
+      <article class="service-row reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85"
+            alt="Industry-specific business solutions"
+            loading="lazy">
+          <span class="image-number">15</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">SOLUTIONS BY INDUSTRY</span>
+          <h3>Industry-specific Solutions</h3>
+          <p>Bring digital strategy and technology closer to the needs of different sectors and business models.</p>
+
+          <ul class="service-list">
+            <li>Healthcare Digital Marketing</li>
+            <li>Dental Clinic Digital Marketing</li>
+            <li>Healthcare Website Development</li>
+            <li>Clinic Appointment Automation</li>
+            <li>Dental Practice Management Solutions</li>
+            <li>Manufacturing Digital Marketing</li>
+            <li>Education Marketing Solutions</li>
+            <li>Professional Services Marketing</li>
+            <li>Retail & E-commerce Growth Solutions</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+      <!-- SERVICE 16 -->
+      <article class="service-row reverse reveal">
+        <div class="service-image">
+          <img
+            src="https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&w=1200&q=85"
+            alt="Emerging technology and artificial intelligence"
+            loading="lazy">
+          <span class="image-number">16</span>
+        </div>
+
+        <div class="service-content">
+          <span class="service-label">WHAT'S NEXT</span>
+          <h3>Emerging Technology</h3>
+          <p>Explore emerging technologies and new digital approaches that can support evolving business ideas and opportunities.</p>
+
+          <ul class="service-list">
+            <li>AI Agent Development</li>
+            <li>AI Business Assistant Integration</li>
+            <li>AI-powered Customer Support</li>
+            <li>AI Content Workflow Systems</li>
+            <li>AI Document Processing</li>
+            <li>AI Lead Qualification</li>
+            <li>No-code / Low-code Application Development</li>
+            <li>Cloud-based Business Solutions</li>
+            <li>Software Product Consulting</li>
+            <li>Digital Ecosystem Development</li>
+          </ul>
+
+          <a href="../Home/index.html#contact" class="service-link">Discuss your requirements ↗</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- SAAS SPOTLIGHT -->
+    <section class="saas-section reveal">
+      <div class="saas-image">
+        <img
+          src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=85"
+          alt="Digital product interface and software experience"
+          loading="lazy">
+      </div>
+
+      <div class="saas-content">
+        <span class="eyebrow">BEYOND DIGITAL MARKETING</span>
+        <h2>Your business idea.<br><span>Our technology.</span></h2>
+        <p>
+          We don't just help businesses grow online.
+          We also build the digital tools, platforms and
+          software that help businesses operate better.
+        </p>
+        <a href="../Home/index.html#contact" class="light-btn">
+          Let's build something ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process-section reveal">
+      <div class="section-heading">
+        <span class="eyebrow">HOW WE WORK</span>
+        <h2>From idea <span>to impact.</span></h2>
+        <p>A clear process. Thoughtful execution. Meaningful outcomes.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-item">
+          <span>01</span>
+          <h3>Discover</h3>
+          <p>Understand your business, goals and the challenge to solve.</p>
+        </div>
+
+        <div class="process-item">
+          <span>02</span>
+          <h3>Strategize</h3>
+          <p>Identify the right direction, approach and solution.</p>
+        </div>
+
+        <div class="process-item">
+          <span>03</span>
+          <h3>Build</h3>
+          <p>Turn the agreed strategy into a practical digital outcome.</p>
+        </div>
+
+        <div class="process-item">
+          <span>04</span>
+          <h3>Improve</h3>
+          <p>Keep refining the experience as your business evolves.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="solutions-cta reveal">
+      <div class="cta-image">
+        <img
+          src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85"
+          alt="Modern creative workspace"
+          loading="lazy">
+      </div>
+
+      <div class="cta-content">
+        <span class="eyebrow">HAVE A CHALLENGE TO SOLVE?</span>
+        <h2>Let's build<br><span>what's next.</span></h2>
+        <p>
+          Tell us about your goals, your business or an idea
+          you want to bring to life. Let's start a conversation.
+        </p>
+        <a href="../Home/index.html#contact" class="light-btn">
+          Start a Conversation ↗
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+          <a href="../Home/index.html" class="footer-logo">
+            <img
+              src="../Home/assets/astra-nexora-white-logo.png"
+              alt="Astra Nexora"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="footer-logo-fallback">ASTRA <b>NEXORA</b></span>
+          </a>
+
+          <p>
+            Digital thinking. Creative strategy. Emerging
+            technology. Building meaningful digital solutions
+            for businesses.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <a href="../Home/index.html">Home</a>
+          <a href="solutions.html">Solutions</a>
+          <a href="../Home/index.html#products">Products</a>
+          <a href="../Home/index.html#insights">Insights</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="../Home/index.html#about">About Us</a>
+          <a href="../Home/index.html#contact">Contact</a>
+          <a href="mailto:hello@astranexora.com">Email Us</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
+        <span>Building What's Next.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach(item => revealObserver.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+  </script>
+
+
+<script>
+(function () {
+  const header = document.querySelector('.anx-header');
+  if (!header || header.dataset.menuReady) return;
+  header.dataset.menuReady = 'true';
+
+  const button = header.querySelector('.anx-menu-btn');
+  const nav = header.querySelector('.anx-links');
+
+  button.addEventListener('click', function () {
+    const open = nav.classList.toggle('anx-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '×' : '☰';
+  });
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('anx-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+</body>s
+</html>

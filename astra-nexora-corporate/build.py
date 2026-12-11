@@ -443,6 +443,7 @@ def footer(p):
 <div class="foot-col"><h3>Contact</h3><ul>
 <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}" rel="noopener" target="_blank">WhatsApp</a></li><li>{LOCATION.replace(", India", "")}</li><li><a href="{p}contact/">Contact form</a></li></ul></div>
 </div>
+<div class="foot-mega" aria-hidden="true">ASTRA NEXORA</div>
 <div class="foot-bottom">
 <span>© <span data-year>{datetime.date.today().year}</span> Astra Nexora. All rights reserved.</span>
 <nav aria-label="Legal"><a href="{p}privacy/">Privacy Policy</a><a href="{p}terms/">Terms &amp; Conditions</a></nav>
@@ -457,7 +458,7 @@ def cta_band(p, title="Let's build what's next.", text="Have a business idea, pr
 <div class="cta" data-reveal>
 <div class="cta-in">
 <div><span class="eyebrow" style="color:var(--cyan)">Get in touch</span><h2 id="cta-title">{title}</h2><p>{text}</p></div>
-<div class="actions"><a class="btn btn-light" href="{WA}" rel="noopener" target="_blank">Start a Conversation {ARROW}</a><a class="btn btn-outline-light" href="{p}contact/">Contact Us</a></div>
+<div class="actions"><a class="btn btn-light btn-lg" href="{WA}" rel="noopener" target="_blank">Start a Conversation {ARROW}</a><a class="btn btn-outline-light" href="{p}contact/">Contact Us</a></div>
 </div>
 </div>
 </div>
@@ -735,22 +736,36 @@ IND_IMG = {
 
 
 # ------------------------------------------------------------------ pages
+STATEMENT = ("We help businesses get found, get organised and get ahead. "
+             "Digital marketing and websites today, our own software for what comes next.")
+HL = {"found,", "organised", "ahead.", "software"}
+
+BIG_ROWS = [
+    ["Digital growth", "Websites", "Automation", "SaaS products"],
+    ["Local SEO", "WhatsApp API", "AI integrations", "Lead generation"],
+]
+
+
 def home(posts):
     def body(p):
-        inds = ""
+        words = STATEMENT.split(" ")
+        stmt = "".join(f'<span class="sw{" hl" if w in HL else ""}">{esc(w)}</span> ' for w in words)
+        svc = ""
+        for k, sol in enumerate(SOLUTIONS, 1):
+            im = f'{p}assets/img/{sol["image"]}-w800.webp'
+            svc += (f'<li><a class="svc" href="{p}solutions/#{sol["id"]}" data-peek="{im}" data-cursor="View">'
+                    f'<span class="svc-n">0{k}</span><h3>{sol["title"]}</h3><p>{sol["short"]}</p>'
+                    f'<span class="svc-go">{ARROW}</span>'
+                    f'<img class="svc-img" src="{im}" width="800" height="533" alt="{attr(sol["image_alt"])}" loading="lazy" decoding="async"/></a></li>')
+        rail = ""
         for i, t, d in INDUSTRIES:
             k, alt = IND_IMG[t]
-            inds += (f'<article class="indp" data-reveal data-spot style="--d:{len(inds) % 5 * 0}ms"><div class="indp-pic">{img(k, alt, "(min-width: 1000px) 240px, 50vw", p)}'
-                     f'<span class="ii">{ic(i)}</span></div><div class="indp-body"><h3>{t}</h3><p>{d}</p></div></article>')
-        cls = ["sol-a", "sol-b", "sol-c", "sol-d"]
-        sols = ""
-        for k, s in enumerate(SOLUTIONS):
-            if k < 3:
-                pic = f'<div class="sol-pic">{img(s["image"], s["image_alt"], "(min-width: 900px) 640px, 100vw", p)}</div>'
-            else:
-                pic = f'<div class="sol-pic">{img("leadreach-how", "LeadReach, a product built in-house by Astra Nexora", "(min-width: 900px) 640px, 100vw", p)}</div>'
-            tags = "".join(f"<li>{t}</li>" for t in s["tags"])
-            sols += f'''<article class="sol {cls[k]}" data-reveal data-spot>{pic}<span class="si">{ic(s["icon"])}</span><h3>{s["title"]}</h3><p>{s["short"]}</p><ul class="tags">{tags}</ul><a class="link" href="{p}solutions/#{s["id"]}">Explore this solution {ARROW}</a></article>'''
+            rail += (f'<article class="rcard">{img(k, alt, "320px", p)}<div class="rcard-in"><span class="ii">{ic(i)}</span>'
+                     f'<h3>{t}</h3><p>{d}</p></div></article>')
+        mq = ""
+        for r, row in enumerate(BIG_ROWS):
+            items = "".join(f'<li class="{"fill" if j % 2 else "line"}">{esc(x)}</li>' for j, x in enumerate(row))
+            mq += f'<div class="bigmq r{r}" aria-hidden="true"><ul class="bigmq-track">{items}{items}{items}</ul></div>'
         prods = "".join(product_card(x, p) for x in PRODUCTS)
         why = [("target", "Strategic thinking", "Every project starts with your business goals and the few things that will move them."),
                ("spark", "Creative execution", "Clean design and clear writing that make a business look as good as it is."),
@@ -760,38 +775,40 @@ def home(posts):
         whys = "".join(f'<li data-reveal data-spot style="--d:{i * 70}ms"><span class="wn">{ic(icn)}</span><h3>{t}</h3><p>{d}</p></li>' for i, (icn, t, d) in enumerate(why))
         cards = "".join(post_card(x, p) for x in posts[:3])
         faq = faq_block().replace("CONTACT_HREF", p + "contact/")
-        return f'''<section class="hero" aria-labelledby="hero-title">
-<div class="hero-glow" aria-hidden="true"><i></i><i></i></div>
-<div class="wrap hero-grid">
-<div class="hero-copy">
-<span class="hero-tag"><b>Astra Nexora</b>Digital &amp; technology company</span>
-<h1 id="hero-title"><span class="h-line">Building</span> <span class="h-line grad-text">What's Next.</span></h1>
-<p class="lead">We combine digital thinking, creative strategy and emerging technology to help businesses move forward.</p>
-<div class="actions"><a class="btn btn-primary" href="{p}solutions/">Explore Solutions {ARROW}</a><a class="btn btn-ghost" href="{p}about/">Discover Astra Nexora</a></div>
-<div class="hero-note"><span>{ic("check")}Digital marketing</span><span>{ic("check")}Websites &amp; platforms</span><span>{ic("check")}Automation &amp; SaaS</span></div>
+        return f'''<section class="hero2" aria-labelledby="hero-title">
+<canvas class="globe" aria-hidden="true"></canvas>
+<div class="hero2-fade" aria-hidden="true"></div>
+<div class="wrap hero2-in">
+<span class="hero-tag rise" style="--d:.05s"><b>Astra Nexora</b>Digital &amp; technology company</span>
+<h1 id="hero-title" class="mega"><span class="ln"><span>Building</span></span><span class="ln"><span class="grad-text">What's Next.</span></span></h1>
+<p class="lead rise" style="--d:.45s">We combine digital thinking, creative strategy and emerging technology to help businesses move forward.</p>
+<div class="actions rise" style="--d:.55s"><a class="btn btn-primary btn-lg" href="{p}solutions/">Explore Solutions {ARROW}</a><a class="btn btn-ghost btn-lg" href="{p}about/">Discover Astra Nexora</a></div>
 </div>
-{HERO_ART}
-</div>
-{marquee_block()}
+<div class="wrap hero2-foot rise" style="--d:.8s"><span class="loc">{ic("pin")}Based in Ramanathapuram · Working across India</span><a class="scroll-cue" href="#story" aria-label="Scroll down"><i></i>Scroll</a></div>
 </section>
 
-<section class="sec tight" aria-labelledby="ind-title">
+<section class="story" id="story" aria-label="What Astra Nexora does">
+<div class="wrap"><p class="story-text" data-scrub>{stmt}</p></div>
+</section>
+
+<section class="sec tight" aria-labelledby="sol-title">
 <div class="wrap">
-<div class="sec-head split"><div><span class="eyebrow">Industries &amp; expertise</span><h2 id="ind-title">Where we focus our work.</h2></div><p class="lead">Our experience is strongest where trust, visibility and follow-up decide who wins the customer.</p></div>
-<div class="indps">{inds}</div>
+<div class="idx"><span>Services</span><h2 id="sol-title" class="sr-only">What we do</h2></div>
+<ul class="svc-list">{svc}</ul>
 </div>
 </section>
 
-<section class="sec soft" aria-labelledby="sol-title">
-<div class="wrap">
-<div class="sec-head"><span class="eyebrow">What we do</span><h2 id="sol-title">Four ways we help businesses move forward.</h2><p class="lead">From being found online to running on better systems, each area works on its own or as part of one plan.</p></div>
-<div class="bento">{sols}</div>
-</div>
+<section class="sec soft rail-sec" aria-labelledby="ind-title">
+<div class="wrap sec-head split"><div><span class="eyebrow">Industries &amp; expertise</span><h2 id="ind-title">Where we focus our work.</h2></div>
+<div class="rail-ctl"><button type="button" data-rail="-1" aria-label="Previous">{ARROW}</button><button type="button" data-rail="1" aria-label="Next">{ARROW}</button></div></div>
+<div class="rail" tabindex="0" aria-label="Industries we serve">{rail}</div>
 </section>
 
-{process_block(p)}
+<section class="bigmq-wrap" aria-hidden="true">{mq}</section>
 
 {spotlight(p)}
+
+{process_block(p)}
 
 <section class="sec" aria-labelledby="prod-title">
 <div class="wrap">

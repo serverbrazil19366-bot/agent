@@ -1,0 +1,1579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore Astra Nexora insights on technology, AI, digital marketing, business growth, software development and automation.">
+<meta name="theme-color" content="#061632">
+<title>Insights | Astra Nexora</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#061632;
+ --blue:#075BFF;
+ --cyan:#08B9EF;
+ --white:#FFFFFF;
+ --soft:#F5F8FD;
+ --text:#101D35;
+ --body:#526078;
+ --line:#E6ECF4;
+ --max:1200px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:white}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+img{max-width:100%;display:block}
+
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+
+h1,h2,h3,h4{
+ font-family:'Space Grotesk',sans-serif;
+ line-height:1.15;
+ letter-spacing:-.035em;
+ margin:0;
+}
+h1{font-size:clamp(43px,6vw,70px)}
+h2{font-size:clamp(31px,4vw,45px)}
+p{color:var(--body);line-height:1.8}
+
+.gradient{
+ background:linear-gradient(90deg,var(--blue),var(--cyan));
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.eyebrow{
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ color:var(--blue);
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:14px 22px;
+ border-radius:40px;
+ background:var(--blue);
+ color:white;
+ font-size:13px;
+ font-weight:700;
+ border:1px solid var(--blue);
+ transition:.25s;
+ cursor:pointer;
+}
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 28px #075bff30;
+}
+.btn-light{
+ background:white;
+ color:var(--navy);
+ border-color:var(--line);
+}
+.btn-light:hover{color:var(--blue);border-color:var(--blue)}
+.section{padding:90px 0}
+.section-head{max-width:730px;margin-bottom:40px}
+.section-head h2{margin:14px 0}
+.section-head p{font-size:14px}
+
+/* HEADER */
+
+.header{
+ height:78px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:#ffffffef;
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+.logo{
+ width:155px;
+ height:64px;
+ display:flex;
+ align-items:center;
+ flex-shrink:0;
+}
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:clamp(12px,1.7vw,23px);
+}
+.nav-links a{
+ font-size:12px;
+ font-weight:700;
+ color:#344158;
+ white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.nav-links .nav-cta{
+ background:var(--blue);
+ color:white;
+ padding:12px 19px;
+ border-radius:40px;
+}
+.menu-btn{
+ display:none;
+ border:1px solid var(--line);
+ background:white;
+ border-radius:9px;
+ padding:8px 12px;
+ font-size:21px;
+}
+
+/* HERO */
+
+.hero{
+ padding:75px 0 85px;
+ background:linear-gradient(120deg,#F6F9FF,#ECF5FF);
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1fr .95fr;
+ align-items:center;
+ gap:55px;
+}
+.hero-copy h1{margin:18px 0}
+.hero-copy p{max-width:550px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-image{
+ width:100%;
+ height:410px;
+ object-fit:cover;
+ border-radius:22px;
+ box-shadow:0 25px 70px #06163220;
+}
+.hero-visual{position:relative}
+.hero-caption{
+ position:absolute;
+ left:22px;
+ right:22px;
+ bottom:22px;
+ padding:20px;
+ background:#061632bd;
+ backdrop-filter:blur(10px);
+ border-radius:14px;
+ color:white;
+}
+.hero-caption small{
+ color:#8ce8ff;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+.hero-caption h3{font-size:23px;margin-top:7px}
+
+/* FEATURED ARTICLE */
+
+.featured-section{background:white}
+.featured-card{
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ border:1px solid var(--line);
+ border-radius:20px;
+ overflow:hidden;
+ background:white;
+}
+.featured-image{
+ width:100%;
+ height:100%;
+ min-height:400px;
+ object-fit:cover;
+}
+.featured-content{
+ padding:45px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+.article-label{
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+}
+.featured-content h2{font-size:35px;margin:17px 0}
+.featured-content p{font-size:13px}
+.article-meta{
+ display:flex;
+ flex-wrap:wrap;
+ gap:15px;
+ font-size:11px;
+ color:var(--body);
+ margin:15px 0 24px;
+}
+.read-link{
+ color:var(--blue);
+ font-size:12px;
+ font-weight:800;
+}
+
+/* CATEGORY */
+
+.category-section{background:var(--soft)}
+.category-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+.category-btn{
+ padding:12px 18px;
+ border:1px solid var(--line);
+ background:white;
+ color:var(--body);
+ border-radius:30px;
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+.category-btn:hover,.category-btn.active{
+ background:var(--blue);
+ color:white;
+ border-color:var(--blue);
+}
+
+/* ARTICLE GRID */
+
+.latest-section{background:white}
+.article-tools{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:18px;
+ margin-bottom:30px;
+}
+.search-box{width:min(310px,100%)}
+.search-box input{
+ width:100%;
+ padding:13px 17px;
+ border:1px solid var(--line);
+ border-radius:30px;
+ outline:none;
+ font-size:12px;
+}
+.search-box input:focus{border-color:var(--blue)}
+.article-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:23px;
+}
+.article-card{
+ border:1px solid var(--line);
+ border-radius:16px;
+ overflow:hidden;
+ background:white;
+ transition:.3s;
+}
+.article-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 20px 45px #06163212;
+}
+.article-card-image{
+ height:215px;
+ overflow:hidden;
+ background:#edf3fb;
+}
+.article-card-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+.article-card:hover .article-card-image img{transform:scale(1.05)}
+.article-content{padding:22px}
+.article-category{
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.2px;
+ text-transform:uppercase;
+}
+.article-content h3{
+ font-size:20px;
+ margin:11px 0;
+ line-height:1.3;
+}
+.article-content p{
+ font-size:12px;
+ margin:0 0 17px;
+}
+.article-footer{
+ border-top:1px solid var(--line);
+ padding-top:15px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+.article-date{font-size:10px;color:var(--body)}
+.article-read{
+ color:var(--blue);
+ font-size:11px;
+ font-weight:800;
+ border:0;
+ background:none;
+ cursor:pointer;
+ padding:0;
+}
+.empty-state{
+ display:none;
+ padding:45px;
+ text-align:center;
+ border:1px dashed #b8c9e3;
+ border-radius:15px;
+ color:var(--body);
+ margin-top:20px;
+}
+
+/* POPULAR ARTICLES */
+
+.popular-section{background:var(--soft)}
+.popular-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+}
+.popular-main{
+ min-height:390px;
+ position:relative;
+ border-radius:18px;
+ overflow:hidden;
+}
+.popular-main img{
+ width:100%;
+ height:100%;
+ position:absolute;
+ inset:0;
+ object-fit:cover;
+}
+.popular-main:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#061632e8,transparent 75%);
+}
+.popular-main-content{
+ position:absolute;
+ z-index:1;
+ left:28px;
+ right:28px;
+ bottom:28px;
+ color:white;
+}
+.popular-main-content span{
+ color:#8ce8ff;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+.popular-main-content h3{font-size:27px;margin:12px 0}
+.popular-main-content p{font-size:12px;color:#d4dfef;margin:0}
+.popular-list{
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+}
+.popular-item{
+ display:grid;
+ grid-template-columns:115px 1fr;
+ gap:17px;
+ padding:13px;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:13px;
+ align-items:center;
+}
+.popular-item img{
+ width:115px;
+ height:95px;
+ object-fit:cover;
+ border-radius:9px;
+}
+.popular-item span{
+ color:var(--blue);
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+.popular-item h3{font-size:15px;margin-top:7px}
+
+/* NEWSLETTER */
+
+.newsletter-section{
+ background:var(--navy);
+ color:white;
+ padding:75px 0;
+}
+.newsletter-grid{
+ display:grid;
+ grid-template-columns:1fr .8fr;
+ align-items:center;
+ gap:45px;
+}
+.newsletter-section .eyebrow{color:#7de3ff}
+.newsletter-section h2{margin:14px 0}
+.newsletter-section p{color:#bdcce0;font-size:13px}
+.newsletter-form{
+ display:flex;
+ gap:9px;
+ background:#ffffff12;
+ padding:9px;
+ border:1px solid #ffffff25;
+ border-radius:40px;
+}
+.newsletter-form input{
+ flex:1;
+ min-width:0;
+ padding:10px 14px;
+ background:transparent;
+ color:white;
+ border:0;
+ outline:none;
+ font-size:12px;
+}
+.newsletter-form input::placeholder{color:#b9c9df}
+.newsletter-form button{
+ padding:12px 19px;
+ border:0;
+ border-radius:30px;
+ background:var(--blue);
+ color:white;
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+}
+.newsletter-status{
+ display:none;
+ color:#8ce8ff;
+ font-size:11px;
+ margin:12px 0 0;
+}
+
+/* ABOUT CTA */
+
+.cta{padding:85px 0}
+.cta-card{
+ display:grid;
+ grid-template-columns:1fr .9fr;
+ align-items:center;
+ gap:45px;
+ padding:50px;
+ border:1px solid #e1eaff;
+ border-radius:23px;
+ background:linear-gradient(120deg,#fff,#f0f6ff);
+}
+.cta-copy h2{margin:15px 0}
+.cta-copy p{font-size:14px}
+.cta-image{
+ width:100%;
+ height:320px;
+ overflow:hidden;
+ border-radius:17px;
+}
+.cta-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+/* FAQ */
+
+.faq-section{background:var(--soft)}
+.faq-list{max-width:850px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{
+ width:100%;
+ padding:21px 0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ border:0;
+ background:none;
+ text-align:left;
+ font-size:14px;
+ font-weight:800;
+ color:var(--text);
+ cursor:pointer;
+}
+.faq-question span{
+ font-size:22px;
+ color:var(--blue);
+ transition:.2s;
+}
+.faq-answer{display:none;padding:0 35px 18px 0}
+.faq-answer p{font-size:13px;margin:0}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* FOOTER */
+
+.footer{
+ background:#041027;
+ color:white;
+ padding:60px 0 22px;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1fr;
+ gap:38px;
+ padding-bottom:40px;
+}
+.footer-logo{
+ width:175px;
+ height:70px;
+ display:flex;
+ align-items:center;
+ margin-bottom:15px;
+}
+.footer-logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.footer-about p{
+ font-size:12px;
+ color:#aab8ce;
+ max-width:280px;
+}
+.footer-col h4{font-size:13px;margin-bottom:17px}
+.footer-col a{
+ display:block;
+ font-size:12px;
+ color:#aab8ce;
+ margin:11px 0;
+}
+.footer-col a:hover{color:white}
+.footer-bottom{
+ border-top:1px solid #ffffff18;
+ padding-top:19px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ font-size:11px;
+ color:#91a2bc;
+}
+
+/* ARTICLE MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ background:#061632bd;
+ backdrop-filter:blur(5px);
+ padding:20px;
+ align-items:center;
+ justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(760px,100%);
+ max-height:88vh;
+ overflow:auto;
+ background:white;
+ border-radius:18px;
+ padding:30px;
+ position:relative;
+}
+.modal-close{
+ position:absolute;
+ right:16px;
+ top:15px;
+ width:35px;
+ height:35px;
+ border:0;
+ border-radius:50%;
+ background:#edf3fb;
+ font-size:21px;
+ cursor:pointer;
+}
+.modal-box img{
+ width:100%;
+ height:300px;
+ object-fit:cover;
+ border-radius:12px;
+ margin:15px 0 22px;
+}
+.modal-box h2{font-size:30px;margin:12px 0}
+.modal-box p{font-size:13px;line-height:1.9}
+.modal-box .modal-category{
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+/* REVEAL */
+
+.reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:.7s;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+ .nav-links{gap:11px}
+ .nav-links a{font-size:10px}
+ .article-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 36px)}
+ .header{height:72px}
+ .logo{width:145px;height:58px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:72px;
+  left:0;
+  right:0;
+  background:white;
+  padding:15px 22px 22px;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 20px 30px #06163212;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:14px;padding:12px 3px}
+ .nav-links .nav-cta{text-align:center;margin-top:8px}
+ .hero{padding:60px 0}
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero-image{height:300px}
+ .section{padding:70px 0}
+ .featured-card{grid-template-columns:1fr}
+ .featured-image{height:280px;min-height:0}
+ .featured-content{padding:28px}
+ .featured-content h2{font-size:30px}
+ .popular-layout{grid-template-columns:1fr}
+ .popular-main{min-height:330px}
+ .newsletter-grid{grid-template-columns:1fr;gap:25px}
+ .cta-card{grid-template-columns:1fr;padding:30px 24px}
+ .cta-image{height:250px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .footer-about{grid-column:1/-1}
+}
+@media(max-width:520px){
+ h1{font-size:42px}
+ .hero-actions .btn{width:100%}
+ .article-grid{grid-template-columns:1fr}
+ .article-tools{align-items:stretch}
+ .search-box{width:100%}
+ .category-list{gap:8px}
+ .category-btn{padding:10px 13px}
+ .popular-item{grid-template-columns:95px 1fr;gap:12px}
+ .popular-item img{width:95px;height:85px}
+ .newsletter-form{flex-direction:column;border-radius:14px;padding:12px}
+ .newsletter-form input{padding:13px}
+ .newsletter-form button{width:100%}
+ .cta-card{padding:25px 20px}
+ .cta-copy h2{font-size:32px}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-about{grid-column:auto}
+ .modal-box{padding:22px}
+ .modal-box img{height:210px}
+}
+</style>
+
+<style>
+
+/* ASTRA NEXORA COMMON MASTER HEADER */
+.anx-header {
+  height: 78px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #E6ECF4;
+  box-shadow: 0 3px 18px rgba(6,22,50,.035);
+}
+.anx-nav {
+  width: min(1440px, calc(100% - 70px));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.anx-logo {
+  width: 155px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.anx-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.anx-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 23px);
+}
+.anx-links a {
+  position: relative;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #344158;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .25s ease, transform .25s ease;
+}
+.anx-links a:not(.anx-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: #075BFF;
+  border-radius: 4px;
+  transition: width .25s ease;
+}
+.anx-links a:hover,
+.anx-links a.anx-active {
+  color: #075BFF;
+}
+.anx-links a:not(.anx-cta):hover::after,
+.anx-links a:not(.anx-cta).anx-active::after {
+  width: 100%;
+}
+.anx-links .anx-cta {
+  background: #075BFF;
+  color: #fff;
+  padding: 12px 19px;
+  border-radius: 40px;
+  box-shadow: 0 6px 16px rgba(7,91,255,.16);
+}
+.anx-links .anx-cta:hover {
+  background: #0648D8;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.anx-menu-btn {
+  display: none;
+  width: 42px;
+  height: 40px;
+  border: 1px solid #E6ECF4;
+  border-radius: 9px;
+  background: #fff;
+  color: #061632;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media(max-width:1050px) {
+  .anx-nav { width: calc(100% - 40px); }
+  .anx-menu-btn { display: block; }
+  .anx-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 14px 24px 22px;
+    background: #fff;
+    border-bottom: 1px solid #E6ECF4;
+    box-shadow: 0 18px 30px rgba(6,22,50,.10);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .anx-links.anx-open { display: flex; }
+  .anx-links a { font-size: 14px; padding: 12px 3px; }
+  .anx-links a::after { display: none; }
+  .anx-links .anx-cta { text-align: center; margin-top: 8px; }
+}
+@media(max-width:700px) {
+  .anx-header { height: 72px; }
+  .anx-nav { width: calc(100% - 36px); }
+  .anx-logo { width: 145px; height: 58px; }
+  .anx-links { top: 72px; }
+}
+
+</style>
+
+<style id="anx-reveal-visibility-fix">
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="anx-header">
+  <div class="anx-nav">
+    <a class="anx-logo" href="../Home/index.html" aria-label="Astra Nexora Home">
+      <img src="../Home/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+    </a>
+    <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="anx-links" aria-label="Main navigation">
+      <a href="../Home/index.html">Home</a><a href="../Solutions/solutions.html">Solutions</a><a href="../Products/products.html">Products</a><a href="../Marketplace/marketplace.html">Marketplace</a><a href="../Digital Store/digital-store.html">Digital Store</a><a href="../Developers/developers.html">Developers</a><a href="insights.html" class="anx-active" aria-current="page">Insights</a><a href="../About/about.html">About</a>
+      <a class="anx-cta" href="../Home/index.html#contact">Let's Talk ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+ <div class="container hero-grid">
+
+  <div class="hero-copy reveal">
+   <span class="eyebrow">Astra Nexora Insights</span>
+
+   <h1>Ideas That Move<br><span class="gradient">Businesses Forward.</span></h1>
+
+   <p>
+    Explore perspectives, practical guides and ideas across
+    technology, artificial intelligence, digital marketing,
+    business growth and innovation.
+   </p>
+
+   <div class="hero-actions">
+    <a href="#latest" class="btn">Explore Latest Insights ↗</a>
+    <a href="#categories" class="btn btn-light">Browse Topics</a>
+   </div>
+  </div>
+
+  <div class="hero-visual reveal">
+   <img
+    class="hero-image"
+    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=85"
+    alt="Technology and digital innovation"
+   >
+   <div class="hero-caption">
+    <small>THINK. LEARN. INNOVATE.</small>
+    <h3>Knowledge for a Digital-First World.</h3>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- FEATURED ARTICLE -->
+
+<section class="section featured-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Editor's Pick</span>
+   <h2>Featured <span class="gradient">Insight.</span></h2>
+   <p>
+    A closer look at ideas and developments shaping the digital world.
+   </p>
+  </div>
+
+  <article class="featured-card reveal">
+   <img
+    class="featured-image"
+    src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=85"
+    alt="Artificial intelligence technology"
+    loading="lazy"
+   >
+
+   <div class="featured-content">
+    <span class="article-label">Artificial Intelligence</span>
+    <h2>How AI Is Changing the Way Businesses Work</h2>
+    <p>
+     Discover how artificial intelligence can support business
+     operations, improve workflows and create new opportunities
+     for organisations adopting digital technologies.
+    </p>
+
+    <div class="article-meta">
+     <span>Technology & Innovation</span>
+     <span>8 min read</span>
+    </div>
+
+    <button
+     class="read-link article-open"
+     data-title="How AI Is Changing the Way Businesses Work"
+     data-category="Artificial Intelligence"
+     data-image="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=85"
+     data-content="Artificial intelligence is becoming an important part of modern business operations. From automating repetitive tasks to helping teams analyse information, AI can support more efficient ways of working. Businesses can begin by identifying repetitive processes, evaluating suitable AI tools, testing them with small workflows and reviewing their results. Successful adoption requires clear objectives, responsible data practices and human oversight.">
+     Read Featured Article ↗
+    </button>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section category-section" id="categories">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Explore by Topic</span>
+   <h2>Find Ideas That <span class="gradient">Interest You.</span></h2>
+   <p>
+    Explore insights across different areas of business and technology.
+   </p>
+  </div>
+
+  <div class="category-list reveal">
+   <button class="category-btn active" data-filter="all">All Topics</button>
+   <button class="category-btn" data-filter="technology">Technology & Innovation</button>
+   <button class="category-btn" data-filter="ai">Artificial Intelligence</button>
+   <button class="category-btn" data-filter="marketing">Digital Marketing</button>
+   <button class="category-btn" data-filter="business">Business & Growth</button>
+   <button class="category-btn" data-filter="development">Web & Software</button>
+   <button class="category-btn" data-filter="automation">Automation</button>
+  </div>
+
+ </div>
+</section>
+
+<!-- LATEST ARTICLES -->
+
+<section class="section latest-section" id="latest">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Fresh Perspectives</span>
+   <h2>Latest <span class="gradient">Insights.</span></h2>
+   <p>
+    Explore practical ideas, guides and perspectives for your
+    business and technology journey.
+   </p>
+  </div>
+
+  <div class="article-tools">
+   <div class="article-meta">
+    <span id="resultCount">Showing all articles</span>
+   </div>
+
+   <div class="search-box">
+    <input type="search" id="articleSearch" placeholder="Search articles...">
+   </div>
+  </div>
+
+  <div class="article-grid" id="articleGrid">
+
+   <article class="article-card reveal" data-category="ai" data-name="artificial intelligence small businesses">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=85" alt="AI for small businesses" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Artificial Intelligence</span>
+     <h3>How Small Businesses Can Start Using AI</h3>
+     <p>Understand practical ways small businesses can explore AI in everyday operations.</p>
+     <div class="article-footer">
+      <span class="article-date">AI & Business</span>
+      <button class="article-read article-open" data-title="How Small Businesses Can Start Using AI" data-category="Artificial Intelligence" data-image="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=85" data-content="Small businesses can explore AI by starting with simple, clearly defined tasks. Examples include drafting content, organising information, assisting with customer enquiries and summarising documents. Begin with one workflow, test the output, check accuracy and ensure sensitive information is handled responsibly. AI should support people rather than replace careful decision-making.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="article-card reveal" data-category="marketing" data-name="digital marketing strategy business growth">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85" alt="Digital marketing analytics" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Digital Marketing</span>
+     <h3>Building a Digital Marketing Strategy That Works</h3>
+     <p>Learn how objectives, audience research and consistent execution support marketing.</p>
+     <div class="article-footer">
+      <span class="article-date">Marketing Strategy</span>
+      <button class="article-read article-open" data-title="Building a Digital Marketing Strategy That Works" data-category="Digital Marketing" data-image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85" data-content="A useful digital marketing strategy starts with clear business objectives and a defined audience. Select suitable channels, create relevant content, establish a publishing schedule and measure performance. Review metrics such as qualified leads, conversions and engagement to understand which activities are contributing to business goals.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="article-card reveal" data-category="development" data-name="modern website development user experience">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85" alt="Modern website development" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Web & Software</span>
+     <h3>What Makes a Modern Business Website Effective?</h3>
+     <p>Explore the role of usability, performance and clear communication in website design.</p>
+     <div class="article-footer">
+      <span class="article-date">Web Development</span>
+      <button class="article-read article-open" data-title="What Makes a Modern Business Website Effective?" data-category="Web & Software" data-image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85" data-content="An effective business website combines clear messaging, intuitive navigation, responsive layouts and reliable performance. Visitors should quickly understand what the business offers and how to take the next step. Accessibility, security, useful content and ongoing maintenance also contribute to a better website experience.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="article-card reveal" data-category="automation" data-name="business workflow automation productivity">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Workflow automation technology" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Automation</span>
+     <h3>Why Workflow Automation Matters for Growing Teams</h3>
+     <p>Discover how connected workflows can reduce repetitive manual tasks.</p>
+     <div class="article-footer">
+      <span class="article-date">Productivity</span>
+      <button class="article-read article-open" data-title="Why Workflow Automation Matters for Growing Teams" data-category="Automation" data-image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" data-content="Workflow automation connects repetitive activities across business systems. Teams can begin by mapping a process, identifying repetitive steps and selecting suitable automation tools. Testing, error handling, access controls and monitoring are important parts of a dependable workflow.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="article-card reveal" data-category="business" data-name="digital transformation business growth">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Business team collaboration" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Business & Growth</span>
+     <h3>Understanding Digital Transformation for Businesses</h3>
+     <p>Explore how technology can support better business processes and customer experiences.</p>
+     <div class="article-footer">
+      <span class="article-date">Digital Transformation</span>
+      <button class="article-read article-open" data-title="Understanding Digital Transformation for Businesses" data-category="Business & Growth" data-image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" data-content="Digital transformation involves using technology to improve business processes, services and customer experiences. It is not simply about adopting new software. Organisations should understand their current challenges, prioritise useful changes, involve employees and evaluate whether the changes deliver measurable improvements.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="article-card reveal" data-category="technology" data-name="emerging technology digital innovation">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85" alt="Technology innovation team" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Technology & Innovation</span>
+     <h3>Technology Trends Shaping the Digital Landscape</h3>
+     <p>Understand how emerging technology areas influence modern digital experiences.</p>
+     <div class="article-footer">
+      <span class="article-date">Innovation</span>
+      <button class="article-read article-open" data-title="Technology Trends Shaping the Digital Landscape" data-category="Technology & Innovation" data-image="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85" data-content="The digital landscape continues to evolve through developments in artificial intelligence, cloud computing, connected systems and software platforms. Businesses can evaluate new technologies by considering their actual needs, integration requirements, security implications and long-term value rather than adopting trends without a clear purpose.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="article-card reveal" data-category="marketing" data-name="search engine optimisation seo basics">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1000&q=85" alt="Search engine optimisation" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Digital Marketing</span>
+     <h3>SEO Fundamentals Every Business Should Understand</h3>
+     <p>Explore the foundations of search visibility and useful website content.</p>
+     <div class="article-footer">
+      <span class="article-date">SEO</span>
+      <button class="article-read article-open" data-title="SEO Fundamentals Every Business Should Understand" data-category="Digital Marketing" data-image="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1000&q=85" data-content="Search engine optimisation helps search engines understand website content and helps users discover relevant pages. Important foundations include useful content, descriptive page titles, clear site structure, crawlability, mobile usability and technically sound pages. SEO requires ongoing review rather than a one-time setup.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="article-card reveal" data-category="development" data-name="software development product planning">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=85" alt="Software development code" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Web & Software</span>
+     <h3>Planning a Software Product From Idea to Launch</h3>
+     <p>Understand the steps involved in turning an idea into a digital product.</p>
+     <div class="article-footer">
+      <span class="article-date">Product Development</span>
+      <button class="article-read article-open" data-title="Planning a Software Product From Idea to Launch" data-category="Web & Software" data-image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=85" data-content="Software product planning begins with understanding a real user problem. Define the target audience, identify essential features, create a practical scope and develop a prototype. After testing with users, refine the product, plan deployment and establish a process for maintenance and future improvements.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="article-card reveal" data-category="automation" data-name="business integrations connected systems">
+    <div class="article-card-image">
+     <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="Connected business systems" loading="lazy">
+    </div>
+    <div class="article-content">
+     <span class="article-category">Automation</span>
+     <h3>Connecting Business Tools Through Integrations</h3>
+     <p>Learn how connected platforms can help information move across business workflows.</p>
+     <div class="article-footer">
+      <span class="article-date">Integrations</span>
+      <button class="article-read article-open" data-title="Connecting Business Tools Through Integrations" data-category="Automation" data-image="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" data-content="Business integrations allow different applications to exchange information and support connected workflows. Before integrating tools, identify the data that needs to move, understand the available APIs, plan authentication and permissions, and test failure scenarios. Good integrations reduce duplication while maintaining data quality and security.">Read More ↗</button>
+     </div>
+    </div>
+   </article>
+
+  </div>
+
+  <div class="empty-state" id="emptyState">
+   <strong>No matching articles found.</strong>
+   <p>Try another search term or select a different category.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- POPULAR ARTICLES -->
+
+<section class="section popular-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Worth Exploring</span>
+   <h2>Ideas to <span class="gradient">Explore Further.</span></h2>
+   <p>More perspectives across business, digital technology and innovation.</p>
+  </div>
+
+  <div class="popular-layout">
+
+   <article class="popular-main reveal">
+    <img
+     src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85"
+     alt="Business analytics and digital strategy"
+     loading="lazy"
+    >
+    <div class="popular-main-content">
+     <span>BUSINESS & DIGITAL GROWTH</span>
+     <h3>Making Better Decisions With Business Data</h3>
+     <p>Understand the role of useful data in everyday business decisions.</p>
+    </div>
+   </article>
+
+   <div class="popular-list reveal">
+
+    <article class="popular-item">
+     <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=400&q=85" alt="Digital design" loading="lazy">
+     <div>
+      <span>DESIGN & EXPERIENCE</span>
+      <h3>Why User Experience Matters in Digital Products</h3>
+     </div>
+    </article>
+
+    <article class="popular-item">
+     <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=85" alt="Cloud technology" loading="lazy">
+     <div>
+      <span>TECHNOLOGY</span>
+      <h3>Understanding the Role of Cloud Technology</h3>
+     </div>
+    </article>
+
+    <article class="popular-item">
+     <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=85" alt="Digital productivity" loading="lazy">
+     <div>
+      <span>PRODUCTIVITY</span>
+      <h3>Building More Efficient Digital Workflows</h3>
+     </div>
+    </article>
+
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter-section">
+ <div class="container newsletter-grid">
+
+  <div class="reveal">
+   <span class="eyebrow">Stay Informed</span>
+   <h2>Ideas Worth Reading.<br><span class="gradient">Delivered to You.</span></h2>
+   <p>
+    Subscribe to receive updates about technology, business,
+    digital innovation and new insights from Astra Nexora.
+   </p>
+  </div>
+
+  <div class="reveal">
+   <form class="newsletter-form" id="newsletterForm">
+    <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+    <button type="submit">Subscribe ↗</button>
+   </form>
+   <div class="newsletter-status" id="newsletterStatus" role="status"></div>
+  </div>
+
+ </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section faq-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Frequently Asked Questions</span>
+   <h2>Insights & Content FAQs.</h2>
+   <p>Some common questions about the Astra Nexora Insights platform.</p>
+  </div>
+
+  <div class="faq-list reveal">
+
+   <div class="faq-item">
+    <button class="faq-question">
+     What is Astra Nexora Insights?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Astra Nexora Insights is a knowledge and content section featuring articles, practical guides and perspectives about technology, digital marketing, business growth and innovation.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     What topics will be covered?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Topics include artificial intelligence, technology, digital marketing, business development, web and software development, automation and productivity.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     How often will new articles be published?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>New content can be published according to the Astra Nexora editorial schedule. Follow the page for the latest articles and updates.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Can I suggest a topic?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>You can contact Astra Nexora through the Contact page to suggest topics or share ideas for future articles.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Is the content free to read?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Articles published in the public Insights section are intended to be accessible to visitors unless a specific resource is clearly marked otherwise.</p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="cta">
+ <div class="container">
+
+  <div class="cta-card reveal">
+
+   <div class="cta-copy">
+    <span class="eyebrow">THINK BEYOND TODAY</span>
+    <h2>Have an Idea? Let's Turn It Into Something Meaningful.</h2>
+    <p>
+     Explore how Astra Nexora can support your business with
+     digital strategy, technology and creative solutions.
+    </p>
+    <a href="../Home/index.html#contact" class="btn">Start a Conversation ↗</a>
+   </div>
+
+   <div class="cta-image">
+    <img
+     src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+     alt="Professional collaboration"
+     loading="lazy"
+    >
+   </div>
+
+  </div>
+
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div class="footer-about">
+    <a class="footer-logo" href="../Home/index.html">
+     <img src="../Home/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+    </a>
+    <p>
+     Bringing digital thinking, creative strategy and emerging
+     technology together to help businesses move forward.
+    </p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="../Home/index.html">Home</a>
+    <a href="../Solutions/solutions.html">Solutions</a>
+    <a href="../Products/products.html">Products</a>
+    <a href="../Marketplace/marketplace.html">Marketplace</a>
+    <a href="../Digital Store/digital-store.html">Digital Store</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Company</h4>
+    <a href="../About/about.html">About Us</a>
+    <a href="../Developers/developers.html">Developers</a>
+    <a href="./insights.html">Insights</a>
+    <a href="../Home/index.html#contact">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Connect</h4>
+    <a href="../Home/index.html#contact">Contact Us ↗</a>
+    <a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
+   <span>Strategy. Creativity. Technology.</span>
+  </div>
+
+ </div>
+</footer>
+
+<!-- ARTICLE MODAL -->
+
+<div class="modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <button class="modal-close" aria-label="Close article">×</button>
+  <span class="modal-category" id="modalCategory"></span>
+  <h2 id="modalTitle"></h2>
+  <img id="modalImage" src="" alt="Article cover">
+  <p id="modalContent"></p>
+  <button class="btn" id="modalCloseButton">Close Article</button>
+ </div>
+</div>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuButton=document.querySelector('.menu-btn');
+const nav=document.querySelector('.nav-links');
+
+menuButton.addEventListener('click',()=>{
+ const open=nav.classList.toggle('open');
+ menuButton.textContent=open?'✕':'☰';
+ menuButton.setAttribute('aria-expanded',String(open));
+});
+
+nav.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
+ });
+});
+
+/* FOOTER YEAR */
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* CATEGORY FILTER + SEARCH */
+
+const categoryButtons=document.querySelectorAll('.category-btn');
+const articleCards=document.querySelectorAll('.article-card');
+const articleSearch=document.getElementById('articleSearch');
+const emptyState=document.getElementById('emptyState');
+const resultCount=document.getElementById('resultCount');
+
+let selectedCategory='all';
+
+function filterArticles(){
+ const search=articleSearch.value.trim().toLowerCase();
+ let count=0;
+
+ articleCards.forEach(card=>{
+  const category=card.dataset.category;
+  const name=card.dataset.name.toLowerCase();
+  const content=card.textContent.toLowerCase();
+
+  const categoryMatch=selectedCategory==='all'||category===selectedCategory;
+  const searchMatch=!search||name.includes(search)||content.includes(search);
+  const visible=categoryMatch&&searchMatch;
+
+  card.style.display=visible?'block':'none';
+
+  if(visible)count++;
+ });
+
+ emptyState.style.display=count===0?'block':'none';
+ resultCount.textContent=`Showing ${count} article${count===1?'':'s'}`;
+}
+
+categoryButtons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  categoryButtons.forEach(item=>item.classList.remove('active'));
+  button.classList.add('active');
+  selectedCategory=button.dataset.filter;
+  filterArticles();
+ });
+});
+
+articleSearch.addEventListener('input',filterArticles);
+filterArticles();
+
+/* ARTICLE PREVIEW MODAL */
+
+const articleModal=document.getElementById('articleModal');
+const modalTitle=document.getElementById('modalTitle');
+const modalCategory=document.getElementById('modalCategory');
+const modalImage=document.getElementById('modalImage');
+const modalContent=document.getElementById('modalContent');
+
+document.querySelectorAll('.article-open').forEach(button=>{
+ button.addEventListener('click',()=>{
+  modalTitle.textContent=button.dataset.title;
+  modalCategory.textContent=button.dataset.category;
+  modalImage.src=button.dataset.image;
+  modalImage.alt=button.dataset.title;
+  modalContent.textContent=button.dataset.content;
+  articleModal.classList.add('show');
+  document.body.style.overflow='hidden';
+ });
+});
+
+function closeArticle(){
+ articleModal.classList.remove('show');
+ document.body.style.overflow='';
+}
+
+document.querySelector('.modal-close').addEventListener('click',closeArticle);
+document.getElementById('modalCloseButton').addEventListener('click',closeArticle);
+
+articleModal.addEventListener('click',event=>{
+ if(event.target===articleModal)closeArticle();
+});
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape')closeArticle();
+});
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll('.faq-question').forEach(button=>{
+ button.addEventListener('click',()=>{
+  button.closest('.faq-item').classList.toggle('open');
+ });
+});
+
+/* NEWSLETTER FRONTEND DEMO */
+
+const newsletterForm=document.getElementById('newsletterForm');
+const newsletterStatus=document.getElementById('newsletterStatus');
+
+newsletterForm.addEventListener('submit',event=>{
+ event.preventDefault();
+
+ if(!newsletterForm.checkValidity()){
+  newsletterForm.reportValidity();
+  return;
+ }
+
+ newsletterStatus.style.display='block';
+ newsletterStatus.textContent=
+  'Thank you for your interest! Connect this form to your email marketing platform or backend to save subscriptions.';
+
+ newsletterForm.reset();
+});
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(element=>{
+ observer.observe(element);
+});
+
+</script>
+
+
+<script>
+(function () {
+  const header = document.querySelector('.anx-header');
+  if (!header || header.dataset.menuReady) return;
+  header.dataset.menuReady = 'true';
+
+  const button = header.querySelector('.anx-menu-btn');
+  const nav = header.querySelector('.anx-links');
+
+  button.addEventListener('click', function () {
+    const open = nav.classList.toggle('anx-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '×' : '☰';
+  });
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('anx-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
