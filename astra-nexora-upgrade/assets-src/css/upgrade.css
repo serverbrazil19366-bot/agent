@@ -101,3 +101,21 @@ input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#e5484
 
 .tick{border-left:3px solid var(--nx-blue);padding-left:14px!important}
 .category-photo{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:18px}
+
+/* FAQ block used on pages that had none */
+.an-faq{background:#F5F8FD;padding:88px 0}
+.an-faq .container{width:min(1100px,92%);margin:0 auto}
+.an-faq .eyebrow{display:block;color:#075BFF;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.an-faq h2{font-family:"Space Grotesk",sans-serif;color:#061632;font-size:clamp(28px,3.4vw,40px);margin:0 0 28px}
+.an-faq .faq-list{max-width:850px}
+.an-faq .faq-item{border-bottom:1px solid #E6ECF4}
+.an-faq .faq-question{width:100%;padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:15px;border:0;background:none;text-align:left;font:700 16px/1.4 "DM Sans",sans-serif;color:#101D35;cursor:pointer}
+.an-faq .faq-question span{font-size:22px;color:#075BFF;transition:transform .2s}
+.an-faq .faq-answer{display:none;padding:0 35px 20px 0}
+.an-faq .faq-answer p{font-size:15px;line-height:1.7;margin:0;color:#526078}
+.an-faq .faq-item.open .faq-answer{display:block}
+.an-faq .faq-item.open .faq-question span{transform:rotate(45deg)}
+/* Insights: featured button was an unstyled native button */
+button.read-link{display:inline-flex;align-items:center;justify-content:center;width:auto;align-self:flex-start;background:#075BFF;color:#fff;border:0;border-radius:999px;padding:14px 26px;font:700 14px/1 "DM Sans",sans-serif;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+button.read-link:hover{background:#061632;transform:translateY(-2px);box-shadow:0 12px 26px rgba(6,22,50,.18)}
+button.read-link:focus-visible{outline:3px solid #08B9EF;outline-offset:3px}

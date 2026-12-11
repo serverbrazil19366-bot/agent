@@ -782,6 +782,43 @@ p{color:var(--body);line-height:1.8}
   .anx-links { top: 72px; }
 }
 
+
+
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+
+/* Fix only the Browse Resources cards. */
+.product-card.resource-card {
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+  align-items: initial;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.product-card.resource-card .product-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-card.resource-card .product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 </style>
 <link rel="stylesheet" href="/css/upgrade.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What can I find in the Digital Store?", "acceptedAnswer": {"@type": "Answer", "text": "You can explore digital templates, business resources, marketing materials, social media resources, design assets, productivity tools and downloadable documents."}}, {"@type": "Question", "name": "How do digital downloads work?", "acceptedAnswer": {"@type": "Answer", "text": "Purchases and downloads are not available yet. When checkout opens, files will be delivered through a protected download link."}}, {"@type": "Question", "name": "Are digital products physical items?", "acceptedAnswer": {"@type": "Answer", "text": "No. Digital Store products are downloadable digital files and resources. Physical delivery is not included."}}, {"@type": "Question", "name": "What file formats are available?", "acceptedAnswer": {"@type": "Answer", "text": "Available formats depend on each product. Listings can specify formats such as PDF, DOCX, XLSX, PPTX, ZIP and other digital formats."}}, {"@type": "Question", "name": "Is the Digital Store the same as Marketplace?", "acceptedAnswer": {"@type": "Answer", "text": "No. Digital Store focuses on downloadable resources and digital assets. Marketplace is a separate platform for products submitted by founders, developers and businesses."}}, {"@type": "Question", "name": "Can I get a refund for a digital product?", "acceptedAnswer": {"@type": "Answer", "text": "Refund eligibility will depend on the published refund policy and the individual product's purchase terms. Please review those details before purchasing."}}]}</script>

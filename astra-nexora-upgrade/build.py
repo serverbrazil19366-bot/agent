@@ -319,7 +319,7 @@ def build():
         desc = H.unescape(dm.group(1)) if dm else title
         if key in content.SEO:
             title, desc = content.SEO[key]
-        styles = re.findall(r"<style>(.*?)</style>", s, re.S)
+        styles = re.findall(r"<style[^>]*>(.*?)</style>", s, re.S)
         # body region
         b0 = s.find("</header>") + len("</header>")
         f0 = s.find("<footer")
@@ -332,6 +332,8 @@ def build():
         if 'id="main"' not in body:
             body = '<div id="main">' + body + "</div>"
         body, _missing = content.apply_text(key, body)
+        body = content.add_faq(key, body)
+        body = content.fix_links(body)
         if _missing:
             print("  content not matched on", key, [m[:40] for m in _missing])
         body = fix_unsplash(body)

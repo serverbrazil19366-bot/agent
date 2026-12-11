@@ -26,9 +26,6 @@ SEO = {
 # (old visible text, new inner html)
 TEXT = {
  "home": [
-  ("Building What's Next.", "Digital growth,<br>engineered to <em>scale.</em>"),
-  ("We bring digital strategy, creative thinking and emerging technology together to help businesses build, grow and move forward.",
-   "Astra Nexora is a founder-led studio for SEO, websites, paid campaigns and AI workflow automation. We help businesses get found, win more enquiries and run with less manual work."),
   ("More than digital. A new way forward.", "One team for<br><em>growth and technology.</em>"),
   ("We see every digital challenge as an opportunity to think differently, create intelligently and build something meaningful.",
    "Most businesses juggle an agency for marketing, a freelancer for the website and a tool for everything else. We bring those pieces together so they work as one system."),
@@ -87,6 +84,14 @@ TEXT = {
   ("From digital marketing and brand development to websites, software solutions and automation, we focus on bringing the right capabilities together around real business requirements.",
    "Our work covers digital marketing, brand development, websites, software and workflow automation. We choose the mix that fits the requirement, and nothing more."),
   ("Purpose Behind Every Digital Move.", "What Guides Our Work."),
+  ("Built With Curiosity. Driven by Execution.", "The Founder Behind the Work."),
+  ("Saktheeswaran is a digital growth strategist focused on helping businesses improve online visibility, generate leads and build stronger digital systems. As the founder of Astra Nexora, he works across SEO, website development, analytics, content and marketing automation.",
+   "Saktheeswaran is a digital growth strategist who helps businesses get found online, turn visits into leads and build systems that run without constant manual effort. As founder of Astra Nexora he leads each project across SEO, website development, analytics, content and marketing automation."),
+  ("His hands-on work brings together technical and on-page SEO, local search, WordPress development, website performance, GA4 and Google Search Console reporting, paid campaign execution and n8n workflows for lead capture, booking and reporting.",
+   "Day to day that means technical and on-page SEO, local search, WordPress development, site speed, GA4 and Google Search Console reporting, paid campaign setup and n8n workflows for lead capture, bookings and reporting."),
+  ("He believes strategy should connect directly with execution. By working closely across multiple brand requirements, he aims to build practical digital solutions that are easier to manage, measure and improve.",
+   "He believes strategy only matters when it ships. Working directly across several client brands keeps the work practical: easy to manage, easy to measure and always improving."),
+  ("Connect on LinkedIn ↗", "Astra Nexora on LinkedIn ↗"),
  ],
  "products": [
   ("Technology That Moves Business Forward.", 'Software That Helps <span class="gradient">Businesses Grow.</span>'),
@@ -156,3 +161,46 @@ def apply_text(key, body):
     # headings are split across spans; try a second pass over block-level wrappers
     missing = [o for o, _ in TEXT.get(key, []) if _norm(o) not in used]
     return out, missing
+
+
+FAQ = {
+ "home": ("Questions We Hear Often.", [
+  ("What does Astra Nexora do?", "We run SEO, paid campaigns, websites, online stores, branding, content and AI workflow automation for businesses, and we build our own software products such as LeadReach."),
+  ("Who do you work with?", "Small and growing businesses that want a clear plan and measurable results. We work remotely, so clients can be in India or abroad."),
+  ("Do I have to buy everything together?", "No. You can start with one service, such as SEO or a new website, and add others later as the business grows."),
+  ("How does a project start?", "Contact us on WhatsApp or through the form. We ask about your goal, audience and current setup, then send a scoped proposal before any work begins."),
+  ("Can you guarantee Google rankings?", "No honest agency can. We follow proven search practices, report on real data and focus on visibility and enquiries that you can measure."),
+  ("Which Astra Nexora products are live?", "LeadReach is live. DentalSuite is in development, and Astra Store and the Marketplace are planned. Each page shows the real status."),
+ ]),
+ "solutions": ("Questions About Our Services.", [
+  ("Can I choose a single service?", "Yes. Each of the 16 service areas can be bought on its own or combined into a single plan."),
+  ("How long does SEO take to show results?", "It depends on the site, competition and starting point. Local and technical fixes can show movement sooner. Competitive rankings usually take months. We agree milestones and report progress openly."),
+  ("Is the ad budget included in your fees?", "No. Ad spend is paid directly to Google, Meta or the other platform. Our fee covers strategy, setup, management and reporting."),
+  ("What do I get after a website is built?", "A responsive, search-ready site that you can update, with analytics set up so you can see how visitors use it."),
+  ("Can you automate follow-ups and reporting?", "Yes. We build workflows for lead capture, booking confirmations, notifications and reports using tools such as n8n and your existing systems."),
+  ("How do you charge?", "Pricing depends on scope. We send a written proposal with deliverables, timeline and cost before you commit."),
+ ]),
+ "about": ("About Astra Nexora: Quick Answers.", [
+  ("Who runs Astra Nexora?", "Astra Nexora is founder-led. S. Saktheeswaran plans and oversees each project and works hands-on across SEO, websites and automation."),
+  ("Where is Astra Nexora based?", "Ramanathapuram, Tamil Nadu, India. We work with clients remotely."),
+  ("Can I speak to the founder before hiring you?", "Yes. Message us on WhatsApp or use the contact form and we will arrange a call."),
+  ("Do you only serve clients in India?", "No. Projects are delivered online, so location is not a barrier. We agree communication times for each client."),
+  ("Where can I see the founder's work?", "The founder portfolio is at saktheeswaran.netlify.app. LeadReach, our own product, is live and can be tried directly."),
+ ]),
+}
+
+def faq_html(key):
+    if key not in FAQ: return ""
+    title, items = FAQ[key]
+    rows = "".join('<div class="faq-item"><button class="faq-question">%s <span>+</span></button><div class="faq-answer"><p>%s</p></div></div>' % (H.escape(q), H.escape(a)) for q, a in items)
+    return ('<section class="section faq-section an-faq"><div class="container"><div class="section-head reveal"><span class="eyebrow">Frequently Asked Questions</span>'
+            '<h2>%s</h2></div><div class="faq-list reveal">%s</div></div></section>') % (H.escape(title), rows)
+
+def add_faq(key, body):
+    f = faq_html(key)
+    if not f: return body
+    i = body.rfind("<section")
+    return body[:i] + f + body[i:] if i > 0 else body + f
+
+def fix_links(body):
+    return body.replace('href="https://www.linkedin.com/" target="_blank"', 'href="https://www.linkedin.com/company/astra-nexora/" target="_blank"')
