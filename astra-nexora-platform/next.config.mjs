@@ -17,6 +17,11 @@ const nextConfig = {
           { source: `/${p}/`, destination: `/site/${p}/index.html` },
         ]),
         { source: "/404.html", destination: "/site/404.html" },
+        ...["solutions", "products", "insights", "academy"].flatMap((g) => [
+          { source: `/${g}/:slug`, destination: `/site/${g}/:slug/index.html` },
+          { source: `/${g}/:slug/`, destination: `/site/${g}/:slug/index.html` },
+        ]),
+        { source: "/solutions/industries/:slug", destination: "/site/solutions/industries/:slug/index.html" },
       ],
     };
   },

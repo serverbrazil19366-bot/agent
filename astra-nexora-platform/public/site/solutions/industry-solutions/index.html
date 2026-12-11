@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industry-specific Solutions | Astra Nexora</title><meta name="description" content="We shape our marketing and technology services to the needs of specific sectors, such as healthcare, education and retail."><meta name="theme-color" content="#061632">
+<link rel="canonical" href="https://astranexora.com/solutions/industry-solutions"><link rel="icon" href="/icon.png">
+<meta property="og:title" content="Industry-specific Solutions | Astra Nexora"><meta property="og:description" content="We shape our marketing and technology services to the needs of specific sectors, such as healthcare, education and retail."><meta property="og:type" content="website"><meta property="og:url" content="https://astranexora.com/solutions/industry-solutions">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#061632;
+  --blue:#075BFF;
+  --cyan:#08B9EF;
+  --white:#fff;
+  --soft:#F5F8FD;
+  --text:#101D35;
+  --body:#526078;
+  --line:#E6ECF4;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+img{max-width:100%;display:block}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.15;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(43px,6vw,72px)}
+h2{font-size:clamp(31px,4vw,46px)}
+p{color:var(--body);line-height:1.8}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+.gradient{background:linear-gradient(90deg,var(--blue),var(--cyan));background-clip:text;-webkit-background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:40px;background:var(--blue);color:white;font-size:13px;font-weight:700;border:1px solid var(--blue);transition:.25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #075bff30}
+.btn-light{background:white;color:var(--navy);border-color:var(--line)}
+.btn-light:hover{color:var(--blue);border-color:var(--blue)}
+.section{padding:95px 0}
+.section-head{max-width:720px;margin-bottom:42px}
+.section-head h2{margin:14px 0}
+.section-head p{font-size:14px}
+
+/* HEADER */
+.anx-header{height:78px;position:sticky;top:0;z-index:9999;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 3px 18px rgba(6,22,50,.035)}
+.anx-nav{width:min(1440px,calc(100% - 70px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.anx-logo{width:155px;height:64px;display:flex;align-items:center;flex-shrink:0}
+.anx-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.anx-links{display:flex;align-items:center;gap:clamp(12px,1.7vw,23px)}
+.anx-links a{position:relative;font-size:12px;font-weight:700;color:#344158;white-space:nowrap;transition:color .25s ease,transform .25s ease}
+.anx-links a:not(.anx-cta)::after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:var(--blue);border-radius:4px;transition:width .25s ease}
+.anx-links a:hover,.anx-links a.anx-active{color:var(--blue)}
+.anx-links a:not(.anx-cta):hover::after,.anx-links a:not(.anx-cta).anx-active::after{width:100%}
+.anx-links .anx-cta{background:var(--blue);color:#fff;padding:12px 19px;border-radius:40px;box-shadow:0 6px 16px rgba(7,91,255,.16)}
+.anx-links .anx-cta:hover{background:#0648D8;color:#fff;transform:translateY(-2px)}
+.anx-menu-btn{display:none;width:42px;height:40px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
+
+/* HERO */
+.hero{padding:82px 0 90px;background:linear-gradient(120deg,#F6F9FF,#ECF5FF);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:600px;height:600px;border:1px solid #075bff18;border-radius:50%;right:-240px;top:-330px;box-shadow:0 0 0 65px #075bff08,0 0 0 130px #075bff05}
+.hero-grid{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:55px;position:relative;z-index:1}
+.hero-copy h1{margin:18px 0 20px}
+.hero-copy p{max-width:550px;font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-visual{position:relative;min-width:0}
+.hero-image{height:405px;width:100%;object-fit:cover;border-radius:22px;box-shadow:0 25px 70px #06163220}
+.hero-image-overlay{position:absolute;inset:0;border-radius:22px;background:linear-gradient(0deg,#061632a8,transparent 60%)}
+.hero-visual-label{position:absolute;bottom:25px;left:25px;color:white}
+.hero-visual-label span{font-size:10px;color:#8ce8ff;font-weight:800;letter-spacing:2px}
+.hero-visual-label h3{font-size:25px;margin-top:7px}
+.float-card{position:absolute;top:24px;left:-22px;background:white;padding:15px 19px;border-radius:13px;box-shadow:0 15px 35px #06163218;font-size:12px;font-weight:800}
+.float-card small{display:block;color:var(--body);font-weight:500;margin-top:3px}
+
+/* INTRO */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro h2{margin:15px 0}
+.intro p{font-size:14px}
+.intro-image{height:370px;width:100%;object-fit:cover;border-radius:20px}
+.intro-points{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+.intro-points span{font-size:12px;font-weight:700;background:#edf4ff;color:var(--blue);padding:9px 13px;border-radius:30px}
+
+/* PRODUCTS */
+.featured{background:var(--soft)}
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.product-card{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.3s}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 55px #06163212}
+.product-visual{height:260px;position:relative;overflow:hidden;background:#eaf2ff}
+.product-visual img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product-card:hover .product-visual img{transform:scale(1.04)}
+.product-visual:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#06163245)}
+.status{position:absolute;z-index:2;top:17px;left:17px;background:white;padding:8px 12px;border-radius:30px;font-size:10px;font-weight:800;color:var(--blue)}
+.status.developing{color:#096e9e}
+.status.planned{color:#53647d}
+.product-content{padding:27px}
+.product-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.product-top h3{font-size:24px}
+.product-tag{font-size:10px;font-weight:800;color:var(--blue);letter-spacing:1px;text-transform:uppercase}
+.product-content p{font-size:13px;margin:13px 0 20px}
+.product-features{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}
+.product-features span{font-size:10px;color:#43536d;background:#f1f5fa;padding:7px 10px;border-radius:6px}
+.text-btn{border:0;background:none;color:var(--blue);font-size:12px;font-weight:800;cursor:pointer;padding:0}
+.text-btn:hover{text-decoration:underline}
+
+/* CATEGORIES */
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category-card{padding:25px;border:1px solid var(--line);border-radius:16px;transition:.25s}
+.category-card:hover{border-color:#b8d0ff;box-shadow:0 12px 35px #075bff0d;transform:translateY(-4px)}
+.category-icon{width:45px;height:45px;display:grid;place-items:center;background:#edf4ff;color:var(--blue);border-radius:12px;font-size:21px;margin-bottom:18px}
+.category-card h3{font-size:17px;margin-bottom:9px}
+.category-card p{font-size:12px;margin:0}
+
+/* JOURNEY */
+.journey{background:var(--navy);color:white}
+.journey .section-head p{color:#bdcce0}
+.journey .eyebrow{color:#7de3ff}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.journey-card{border:1px solid #ffffff20;background:#ffffff09;border-radius:17px;padding:25px}
+.journey-number{font-family:'Space Grotesk';font-size:32px;color:#55cfff;font-weight:700;margin-bottom:22px}
+.journey-card h3{font-size:18px;margin-bottom:10px}
+.journey-card p{font-size:12px;color:#bdcce0;margin:0}
+
+/* CUSTOM SOLUTIONS */
+.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.custom-image{height:390px;width:100%;object-fit:cover;border-radius:20px}
+.custom-copy h2{margin:14px 0}
+.custom-copy p{font-size:14px}
+.custom-list{display:grid;gap:12px;margin:22px 0}
+.custom-list div{font-size:13px;font-weight:700}
+.custom-list span{color:var(--blue);margin-right:9px}
+
+/* FAQ */
+.faq-section{background:var(--soft)}
+.faq-list{max-width:850px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{width:100%;padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:15px;border:0;background:none;text-align:left;font-size:15px;font-weight:800;color:var(--text);cursor:pointer}
+.faq-question span{font-size:22px;color:var(--blue);transition:.2s}
+.faq-answer{display:none;padding:0 35px 18px 0}
+.faq-answer p{font-size:13px;margin:0}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* CTA */
+.cta{padding:90px 0;background:var(--soft)}
+.cta-card{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:50px;padding:55px;border:1px solid #e1eaff;border-radius:24px;background:linear-gradient(120deg,#fff,#f0f6ff);box-shadow:0 20px 60px rgba(16,49,100,.07);overflow:hidden}
+.cta-content{max-width:580px}
+.cta .eyebrow{display:block;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:20px}
+.cta h2{color:var(--navy);font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-1.5px;margin:0 0 20px}
+.cta p{color:var(--body);font-size:14px;line-height:1.8;margin:0 0 28px}
+.cta-image{width:100%;height:340px;overflow:hidden;border-radius:18px}
+.cta-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.cta-image:hover img{transform:scale(1.04)}
+
+/* FOOTER */
+.footer{background:#041027;color:white;padding:60px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px;padding-bottom:40px}
+.footer-logo{width:175px;height:70px;display:flex;align-items:center;margin-bottom:15px}
+.footer-logo img{width:100%;height:100%;object-fit:contain;object-position:left}
+.footer-about p{font-size:12px;color:#aab8ce;max-width:280px}
+.footer-col h4{font-size:13px;margin-bottom:17px}
+.footer-col a{display:block;font-size:12px;color:#aab8ce;margin:11px 0}
+.footer-col a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff18;padding-top:19px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:#91a2bc}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;z-index:20000;background:#061632b8;backdrop-filter:blur(5px);padding:20px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-box{width:min(600px,100%);background:white;border-radius:20px;padding:32px;position:relative;max-height:85vh;overflow:auto}
+.modal-close{position:absolute;right:18px;top:14px;border:0;background:#edf3fb;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.modal-box h2{font-size:29px;margin:15px 0}
+.modal-box p{font-size:13px}
+.modal-meta{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px}
+
+/* REVEAL */
+.reveal{opacity:1;visibility:visible;transform:none}
+
+@media(max-width:1050px){
+ .anx-nav{width:calc(100% - 40px)}
+ .anx-menu-btn{display:block}
+ .anx-links{display:none;position:absolute;top:78px;left:0;right:0;padding:14px 24px 22px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(6,22,50,.10);flex-direction:column;align-items:stretch;gap:0}
+ .anx-links.anx-open{display:flex}
+ .anx-links a{font-size:14px;padding:12px 3px}
+ .anx-links a::after{display:none}
+ .anx-links .anx-cta{text-align:center;margin-top:8px}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 36px)}
+ .anx-header{height:72px}
+ .anx-nav{width:calc(100% - 36px)}
+ .anx-logo{width:145px;height:58px}
+ .anx-links{top:72px}
+ .hero{padding:60px 0}
+ .hero-grid,.intro,.custom-grid{grid-template-columns:1fr;gap:35px}
+ .hero-image{height:310px}
+ .float-card{left:0}
+ .section{padding:70px 0}
+ .intro-image,.custom-image{height:300px}
+ .product-grid{grid-template-columns:1fr}
+ .product-visual{height:220px}
+ .journey-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .footer-about{grid-column:1/-1}
+ .cta{padding:65px 0}
+ .cta-card{grid-template-columns:1fr;padding:30px 24px;gap:30px}
+ .cta-image{height:260px}
+}
+@media(max-width:460px){
+ h1{font-size:42px}
+ .hero-actions .btn{width:100%}
+ .category-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-about{grid-column:auto}
+ .product-content{padding:21px}
+ .product-top h3{font-size:21px}
+ .modal-box{padding:25px 20px}
+ .cta h2{font-size:32px}
+}
+
+.crumbs{font-size:12px;color:var(--body);margin-bottom:18px}.crumbs a{color:var(--blue);font-weight:700}.crumbs span{margin:0 6px;opacity:.6}
+.simple-box{margin-top:24px;padding:20px 22px;border-left:4px solid var(--blue);background:#fff;border-radius:0 14px 14px 0;box-shadow:0 10px 30px #06163210;max-width:560px}
+.simple-box b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}.simple-box p{margin:0;font-size:15px;color:var(--text)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.three .category-card p{font-size:14px;line-height:1.7}
+.chip-group{margin-bottom:26px}.chip-group h3{font-size:17px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);padding:10px 15px;border-radius:30px;color:var(--text)}
+.steps{grid-template-columns:repeat(4,1fr)}.get-list{display:grid;gap:14px;max-width:760px}.get-list div{display:flex;gap:12px;font-size:15px;color:var(--text);line-height:1.6}.get-list span{color:var(--blue);font-weight:800}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rel-card{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:.25s}.rel-card:hover{border-color:#b8d0ff;transform:translateY(-4px);box-shadow:0 12px 35px #075bff0d}.rel-card h3{font-size:17px;margin-bottom:8px}.rel-card p{font-size:13px;margin:0 0 10px}.rel-card span{font-size:12px;color:var(--blue);font-weight:800}
+.hero-plain{padding:70px 0 80px}.hero-plain .hero-copy{max-width:760px}.hero-plain .hero-image{height:360px}@media(max-width:760px){.hero-plain .hero-image{height:240px}}
+.article{max-width:760px;margin:auto}.article p{font-size:17px;line-height:1.9;color:#34445f;margin:0 0 22px}.article-hero-img{width:100%;height:380px;object-fit:cover;border-radius:20px;margin:30px 0 38px}
+.meta-line{font-size:12px;font-weight:700;color:var(--body);display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.status-pill{display:inline-block;font-size:11px;font-weight:800;color:var(--blue);background:#edf4ff;padding:7px 13px;border-radius:30px;margin-bottom:10px}
+.note-box{background:#fff8e6;border:1px solid #f1dfa8;color:#6b5513;border-radius:14px;padding:18px 20px;font-size:14px;line-height:1.7;margin-top:28px}
+.list-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.list-cards div{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;font-weight:600;color:var(--text)}
+@media(max-width:900px){.three,.rel-grid,.steps,.list-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.three,.rel-grid,.steps,.list-cards{grid-template-columns:1fr}.article-hero-img{height:240px}.hero-plain{padding:50px 0 55px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Industry-specific Solutions", "description": "We shape our marketing and technology services to the needs of specific sectors, such as healthcare, education and retail.", "provider": {"@type": "Organization", "name": "Astra Nexora"}}</script><link rel="stylesheet" href="/site/assets/nav.css">
+</head><body>
+<header class="anx-header"><div class="anx-nav"><a class="anx-logo" href="/" aria-label="Astra Nexora Home"><img src="/site/assets/astra-nexora-full-logo.png" alt="Astra Nexora"></a>
+<button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="anx-links" aria-label="Main navigation"><a href="/">Home</a><div class="anx-dd"><a href="/solutions" class="anx-active" aria-current="page">Solutions</a><div class="anx-dd-menu"><a href="/solutions/digital-marketing">Digital Marketing</a><a href="/solutions/social-media-marketing">Social Media</a><a href="/solutions/content-marketing">Content Marketing</a><a href="/solutions/graphic-design-branding">Design & Branding</a><a href="/solutions/video-production">Video</a><a href="/solutions/website-development">Website Development</a><a href="/solutions/e-commerce-solutions">E-commerce</a><a href="/solutions/ai-automation">AI & Automation</a><a href="/solutions/crm-lead-management">CRM & Leads</a><a href="/solutions/software-technology">Software</a><a href="/solutions/digital-products">Digital Products</a><a href="/solutions/seo-analytics">SEO & Reports</a><a href="/solutions/customer-engagement">Customer Engagement</a><a href="/solutions/digital-transformation">Digital Transformation</a><a href="/solutions/industry-solutions">Industry Solutions</a><a href="/solutions/emerging-technology">Emerging Technology</a><a class="anx-dd-all" href="/solutions">View all solutions →</a></div></div><a href="/products">Products</a><a href="/marketplace">Marketplace</a><a href="/digital-store">Digital Store</a><a href="/developers">Developers</a><a href="/insights">Insights</a><a href="/about">About</a><a class="anx-cta" href="/contact">Let's Talk ↗</a></nav></div></header><main><section class="hero hero-plain"><div class="container"><div class="hero-grid"><div class="hero-copy"><div class="crumbs"><a href="/">Home</a><span>›</span><a href="/solutions">Solutions</a><span>›</span>Industry-specific Solutions</div>
+<span class="eyebrow">SOLUTIONS BY INDUSTRY</span><h1 style="font-size:clamp(38px,5vw,60px)">Industry-specific Solutions</h1><p>Bring digital strategy and technology closer to the needs of different sectors and business models.</p>
+<div class="simple-box"><b>In simple words</b><p>We shape our marketing and technology services to the needs of specific sectors, such as healthcare, education and retail.</p></div>
+<div class="hero-actions"><a class="btn" href="/contact?service=industry-solutions">Talk to us about this ↗</a><a class="btn btn-light" href="/solutions">All solutions</a></div></div>
+<div class="hero-visual"><img class="hero-image" src="/site/img/photo-1556761175-b413da4baf72.jpg" alt="Industry-specific business solutions"><div class="hero-image-overlay"></div></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Is this for you?</span><h2>You may need this if…</h2></div>
+<div class="three"><div class="category-card"><div class="category-icon">✓</div><p>Your sector has its own customers, rules and ways of working.</p></div><div class="category-card"><div class="category-icon">✓</div><p>You want a partner who takes time to understand your field.</p></div><div class="category-card"><div class="category-icon">✓</div><p>You want solutions that fit, not generic ones.</p></div></div></div></section>
+<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">What we can do</span><h2>What this service can include</h2><p>These are the areas we can help with. We agree together which ones fit your business.</p></div><div class="chip-group"><div class="chips"><span>Healthcare Digital Marketing</span><span>Dental Clinic Digital Marketing</span><span>Healthcare Website Development</span><span>Clinic Appointment Automation</span><span>Dental Practice Management Solutions</span><span>Manufacturing Digital Marketing</span><span>Education Marketing Solutions</span><span>Professional Services Marketing</span><span>Retail &amp; E-commerce Growth Solutions</span></div></div></div></section>
+<section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>Four simple steps</h2><p>Every project follows the same clear path, so you always know what is happening.</p></div><div class="journey-grid steps"><div class="journey-card"><div class="journey-number">01</div><h3>Discover</h3><p>We listen to your goals, customers and challenges, and look at what you have today.</p></div><div class="journey-card"><div class="journey-number">02</div><h3>Strategize</h3><p>We suggest a clear plan with priorities, so you know what happens and in what order.</p></div><div class="journey-card"><div class="journey-number">03</div><h3>Build</h3><p>We create and set up what we agreed, sharing progress so you can review it.</p></div><div class="journey-card"><div class="journey-number">04</div><h3>Improve</h3><p>We check how it is working, fix what needs fixing and suggest what to do next.</p></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What you get</span><h2>What you receive</h2></div><div class="get-list"><div><span>✓</span>Services tailored to your sector&#x27;s audience</div><div><span>✓</span>Websites, marketing and workflows suited to how your industry works</div><div><span>✓</span>Honest advice on what is realistic for your business</div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Choose your sector</span><h2>Sectors we focus on</h2></div><div class="rel-grid"><a class="rel-card" href="/solutions/industries/healthcare"><h3>Healthcare</h3><p>Clear, trustworthy digital presence and simpler workflows for clinics and healthcare providers.</p><span>See how we help →</span></a><a class="rel-card" href="/solutions/industries/dental-clinics"><h3>Dental Clinics</h3><p>Help for dental clinics to be found locally, make booking easy and keep patients informed.</p><span>See how we help →</span></a><a class="rel-card" href="/solutions/industries/manufacturing"><h3>Manufacturing</h3><p>Help for manufacturers to present products clearly, reach business buyers and organise enquiries.</p><span>See how we help →</span></a><a class="rel-card" href="/solutions/industries/education"><h3>Education</h3><p>Help for schools, institutes and trainers to reach learners and families and explain what they offer.</p><span>See how we help →</span></a><a class="rel-card" href="/solutions/industries/professional-services"><h3>Professional Services</h3><p>Help for consultants, accountants, lawyers and agencies to show expertise and attract the right clients.</p><span>See how we help →</span></a><a class="rel-card" href="/solutions/industries/retail-ecommerce"><h3>Retail &amp; E-commerce</h3><p>Help for shops and online sellers to reach customers, sell online and keep them coming back.</p><span>See how we help →</span></a></div></div></section><section class="section faq-section"><div class="container"><div class="section-head"><span class="eyebrow">Common questions</span><h2>Questions people ask</h2></div><div class="faq-list"><div class="faq-item"><button class="faq-question" type="button">Which industries do you work with?<span>+</span></button><div class="faq-answer"><p>See the sectors listed on this page. If yours is not listed, contact us and we will tell you honestly whether we can help.</p></div></div><div class="faq-item"><button class="faq-question" type="button">Do you know my industry&#x27;s regulations?<span>+</span></button><div class="faq-answer"><p>We follow the guidance you provide and recommend you confirm legal or regulatory requirements with a qualified professional.</p></div></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Related</span><h2>You may also need</h2></div><div class="rel-grid"><a class="rel-card" href="/solutions/digital-marketing"><h3>Digital Marketing &amp; Growth</h3><p>We help more of the right people find your business online, and turn their interest into enquiries.</p><span>Learn more →</span></a><a class="rel-card" href="/solutions/website-development"><h3>Website Development</h3><p>We design and build your website so it looks professional, works on every device and makes it easy for customers to contact you.</p><span>Learn more →</span></a><a class="rel-card" href="/solutions/crm-lead-management"><h3>CRM &amp; Lead Management</h3><p>We set up a system that keeps all your enquiries and customers in one place, so no one is forgotten and follow-up is easy.</p><span>Learn more →</span></a></div></div></section>
+<section class="cta"><div class="container"><div class="cta-card" style="grid-template-columns:1fr"><div class="cta-content"><span class="eyebrow">LET'S TALK</span><h2>Ready to talk about Industry Solutions?</h2><p>Tell us about your business and what you want to achieve. We will reply with honest advice on how we can help.</p><a class="btn" href="/contact?service=industry-solutions">Talk to us about this <span>→</span></a></div></div></div></section></main><footer class="footer"><div class="container"><div class="footer-grid">
+<div class="footer-about"><a class="footer-logo" href="/"><img src="/site/assets/astra-nexora-white-logo.png" alt="Astra Nexora"></a><p>Bringing digital thinking, creative strategy and emerging technology together to help businesses move forward.</p></div>
+<div class="footer-col"><h4>Explore</h4><a href="/">Home</a><a href="/solutions">Solutions</a><a href="/products">Products</a><a href="/marketplace">Marketplace</a><a href="/digital-store">Digital Store</a></div>
+<div class="footer-col"><h4>Company</h4><a href="/about">About Us</a><a href="/developers">Developers</a><a href="/insights">Insights</a><a href="/academy">Academy</a><a href="/contact">Contact</a></div>
+<div class="footer-col"><h4>Get in Touch</h4><a href="/contact">Start a Conversation ↗</a><a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</div><div class="footer-bottom"><span>© <span id="year"></span> Astra Nexora. All rights reserved.</span><span>Strategy. Creativity. Technology.</span></div></div></footer><script>
+(function(){var h=document.querySelector('.anx-header'),b=h.querySelector('.anx-menu-btn'),n=h.querySelector('.anx-links');
+b.addEventListener('click',function(){var o=n.classList.toggle('anx-open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'×':'☰'});})();
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.faq-question').forEach(function(q){q.addEventListener('click',function(){q.closest('.faq-item').classList.toggle('open')})});
+</script></body></html>

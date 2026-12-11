@@ -31,3 +31,15 @@
       .then(function () { if (btn) { btn.disabled = false; btn.textContent = label; } });
   }, true);
 })();
+
+/* Pre-select the service when arriving from a service page: /contact?service=<slug> */
+(function () {
+  var f = document.getElementById("contactForm"), map = window.ANX_SERVICES;
+  if (!f || !map) return;
+  var v = map[new URLSearchParams(location.search).get("service")];
+  if (!v) return;
+  var sel = f.querySelector("select[name=service]");
+  if (sel) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === v.option) { sel.selectedIndex = i; break; }
+  var msg = f.querySelector("textarea[name=message]");
+  if (msg && !msg.value) msg.value = "I would like to talk about: " + v.title + ".\n\n";
+})();

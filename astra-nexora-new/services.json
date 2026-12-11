@@ -1,0 +1,457 @@
+[
+ {
+  "title": "Digital Marketing & Growth",
+  "label": "VISIBILITY & GROWTH",
+  "intro": "Build a stronger digital presence, reach the right audience and turn online visibility into measurable business opportunities.",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Digital marketing analytics and growth",
+  "groups": [
+   {
+    "title": "SEO & Organic Visibility",
+    "items": [
+     "Digital Marketing Strategy",
+     "SEO",
+     "Local SEO",
+     "Technical SEO",
+     "On-Page SEO",
+     "Off-Page SEO",
+     "E-commerce SEO",
+     "International SEO",
+     "Keyword Research"
+    ]
+   },
+   {
+    "title": "Paid Ads & Campaigns",
+    "items": [
+     "Google Ads Management",
+     "Search Ads",
+     "Display Advertising",
+     "YouTube Advertising",
+     "Meta Ads Management",
+     "Facebook Advertising",
+     "Instagram Advertising",
+     "LinkedIn Advertising"
+    ]
+   },
+   {
+    "title": "Growth & Performance",
+    "items": [
+     "Competitor Analysis",
+     "Google Business Profile Optimization",
+     "Performance Marketing",
+     "Lead Generation Campaigns",
+     "Conversion Rate Optimization",
+     "Marketing Funnel Development",
+     "Remarketing & Retargeting",
+     "Campaign Performance Analysis"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Social Media Marketing",
+  "label": "SOCIAL CONNECTIONS",
+  "intro": "Create a consistent social presence, build meaningful communities and connect your brand with the audiences that matter.",
+  "image": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Social media marketing with Instagram and social platforms",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Social Media Strategy",
+     "Social Media Account Management",
+     "Instagram Marketing",
+     "Facebook Marketing",
+     "LinkedIn Marketing",
+     "YouTube Channel Management",
+     "X Marketing",
+     "Social Media Content Planning",
+     "Social Media Calendar Management",
+     "Community Management",
+     "Audience Growth Strategy",
+     "Social Media Advertising",
+     "Influencer Marketing",
+     "Personal Branding",
+     "Social Media Analytics"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Content Marketing",
+  "label": "STORIES THAT CONNECT",
+  "intro": "Plan and create useful content that communicates your value, supports discovery and helps customers make informed decisions.",
+  "image": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Content marketing and creative content production",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Content Marketing Strategy",
+     "Website Content Writing",
+     "Blog Writing",
+     "SEO Content Writing",
+     "Social Media Copywriting",
+     "Product Descriptions",
+     "Website Copywriting",
+     "Email Marketing Content",
+     "Case Study Writing",
+     "Content Calendar Planning",
+     "Landing Page Content",
+     "Brand Storytelling",
+     "Content Repurposing",
+     "Script Writing",
+     "Content Optimization"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Graphic Design & Branding",
+  "label": "VISUAL IDENTITY",
+  "intro": "Create a consistent visual identity and polished creative assets that make your brand recognisable.",
+  "image": "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Graphic design and brand identity creative work",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Brand Identity Design",
+     "Logo Design",
+     "Brand Guidelines",
+     "Social Media Design",
+     "Marketing Collateral Design",
+     "Brochure Design",
+     "Flyer Design",
+     "Poster Design",
+     "Business Card Design",
+     "Presentation Design",
+     "Packaging Design",
+     "Infographic Design",
+     "Ad Creative Design",
+     "Website Graphics",
+     "UI Visual Design",
+     "Digital Banner Design",
+     "Creative Direction"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Video Production",
+  "label": "VISUAL STORYTELLING",
+  "intro": "Bring ideas to life through engaging video content designed for digital platforms and business communication.",
+  "image": "https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Video production and professional video editing",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Video Production",
+     "Reels Production",
+     "Short-form Video Editing",
+     "Promotional Videos",
+     "Product Videos",
+     "Corporate Videos",
+     "Explainer Videos",
+     "Motion Graphics",
+     "Video Ads",
+     "Social Media Video Content",
+     "Video Script Writing",
+     "Video Editing",
+     "AI-assisted Video Creation"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Website Development",
+  "label": "DIGITAL EXPERIENCES",
+  "intro": "Build responsive, user-friendly websites that communicate your brand and support your business goals.",
+  "image": "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Website development and responsive web design",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Business Website Development",
+     "WordPress Development",
+     "Custom Website Development",
+     "Landing Page Development",
+     "Corporate Website Design",
+     "Portfolio Website Development",
+     "Website Redesign",
+     "Website Maintenance",
+     "Website Speed Optimization",
+     "Website SEO Setup",
+     "Responsive Web Design",
+     "UI/UX Design",
+     "Web Application Development",
+     "Website Security Setup",
+     "Website Hosting Support",
+     "Website Migration",
+     "Website Analytics Integration"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "E-commerce Solutions",
+  "label": "ONLINE COMMERCE",
+  "intro": "Build and improve online stores with practical shopping experiences, product presentation and connected business tools.",
+  "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85",
+  "alt": "E-commerce store and online shopping experience",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "E-commerce Website Development",
+     "Shopify Store Development",
+     "WooCommerce Development",
+     "Online Store Setup",
+     "Product Catalogue Management",
+     "Product Page Optimization",
+     "Payment Gateway Integration",
+     "Shopping Cart Optimization",
+     "Order Management Integration",
+     "Inventory Management Integration",
+     "Marketplace Store Setup",
+     "E-commerce SEO",
+     "E-commerce Analytics"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "AI & Automation",
+  "label": "SMARTER WORKFLOWS",
+  "intro": "Reduce repetitive work and connect business processes through practical AI integrations and workflow automation.",
+  "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Artificial intelligence and business automation technology",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "AI Automation Solutions",
+     "Business Process Automation",
+     "Workflow Automation",
+     "n8n Workflow Development",
+     "Zapier Automation",
+     "Make.com Automation",
+     "AI Chatbot Development",
+     "Website Chatbot Integration",
+     "WhatsApp Automation",
+     "WhatsApp Business API Integration",
+     "AI-powered Lead Management",
+     "Automated Email Workflows",
+     "Automated Notifications",
+     "Appointment Booking Automation",
+     "Form & Data Automation",
+     "Google Sheets Automation",
+     "API Integration",
+     "Third-party Tool Integration",
+     "AI-powered Content Workflows",
+     "Custom Automation Systems"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "CRM & Lead Management",
+  "label": "CUSTOMER PIPELINES",
+  "intro": "Organise customer information, improve follow-ups and create more structured lead management workflows.",
+  "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85",
+  "alt": "CRM and lead management team collaboration",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "CRM Setup & Configuration",
+     "CRM Customization",
+     "Lead Management Systems",
+     "Lead Capture Integration",
+     "Lead Distribution Automation",
+     "Lead Tracking Systems",
+     "Sales Pipeline Setup",
+     "Customer Database Management",
+     "CRM Workflow Automation",
+     "CRM Reporting & Analytics"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Software & Technology",
+  "label": "SOFTWARE & SYSTEMS",
+  "intro": "Develop digital tools and connected systems that help businesses manage operations and deliver better experiences.",
+  "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Software technology hardware and digital systems",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Custom Software Development",
+     "Web Application Development",
+     "Business Software Development",
+     "Custom Dashboard Development",
+     "Admin Panel Development",
+     "API Development",
+     "API Integration",
+     "Database Design",
+     "Database Management",
+     "Cloud Application Development",
+     "SaaS Product Development",
+     "Software Maintenance",
+     "Software Testing",
+     "System Integration",
+     "Technology Support"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Digital Products",
+  "label": "PRODUCTS & RESOURCES",
+  "intro": "Create useful digital resources, templates and product experiences for online distribution.",
+  "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Digital products and online resources",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Digital Product Strategy",
+     "E-book Creation",
+     "Digital Template Development",
+     "Business Document Templates",
+     "Canva Template Development",
+     "Social Media Template Packs",
+     "Digital Guide Creation",
+     "Online Resource Development",
+     "Digital Product Store Setup",
+     "Digital Product Consulting"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "SEO Analytics & Reporting",
+  "label": "DATA & PERFORMANCE",
+  "intro": "Understand digital performance through useful reporting, measurement and actionable insights.",
+  "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
+  "alt": "SEO analytics reporting and performance dashboard",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "SEO Performance Reporting",
+     "Google Analytics 4 Setup",
+     "Google Search Console Setup",
+     "Website Traffic Analysis",
+     "Keyword Ranking Reports",
+     "Competitor SEO Analysis",
+     "Conversion Tracking",
+     "Campaign Analytics",
+     "Looker Studio Dashboards",
+     "Website Audit Reporting",
+     "Technical SEO Audits",
+     "Performance Recommendations"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Customer Engagement",
+  "label": "CUSTOMER EXPERIENCE",
+  "intro": "Improve customer communication, strengthen relationships and create more helpful digital experiences.",
+  "image": "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Customer engagement and customer support",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "WhatsApp Business Setup",
+     "Customer Communication Automation",
+     "Email Marketing Automation",
+     "Customer Feedback Systems",
+     "Review Management Strategy",
+     "Customer Journey Optimization",
+     "Customer Support Workflows",
+     "Customer Notification Systems",
+     "Online Reputation Management",
+     "Customer Retention Campaigns"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Digital Transformation",
+  "label": "BUSINESS EVOLUTION",
+  "intro": "Explore practical ways to modernise business processes, connect digital tools and plan technology-led improvements.",
+  "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Digital transformation and business strategy",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Digital Transformation Strategy",
+     "Business Digitalization Consulting",
+     "Digital Infrastructure Planning",
+     "Technology Consulting",
+     "Digital Business Strategy",
+     "Online Brand Positioning",
+     "Business Automation Consulting",
+     "Digital Growth Consulting",
+     "Marketing Technology Consulting",
+     "Digital Product Consulting"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Industry-specific Solutions",
+  "label": "SOLUTIONS BY INDUSTRY",
+  "intro": "Bring digital strategy and technology closer to the needs of different sectors and business models.",
+  "image": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Industry-specific business solutions",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "Healthcare Digital Marketing",
+     "Dental Clinic Digital Marketing",
+     "Healthcare Website Development",
+     "Clinic Appointment Automation",
+     "Dental Practice Management Solutions",
+     "Manufacturing Digital Marketing",
+     "Education Marketing Solutions",
+     "Professional Services Marketing",
+     "Retail & E-commerce Growth Solutions"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Emerging Technology",
+  "label": "WHAT'S NEXT",
+  "intro": "Explore emerging technologies and new digital approaches that can support evolving business ideas and opportunities.",
+  "image": "https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&w=1200&q=85",
+  "alt": "Emerging technology and artificial intelligence",
+  "groups": [
+   {
+    "title": "",
+    "items": [
+     "AI Agent Development",
+     "AI Business Assistant Integration",
+     "AI-powered Customer Support",
+     "AI Content Workflow Systems",
+     "AI Document Processing",
+     "AI Lead Qualification",
+     "No-code / Low-code Application Development",
+     "Cloud-based Business Solutions",
+     "Software Product Consulting",
+     "Digital Ecosystem Development"
+    ]
+   }
+  ]
+ }
+]
