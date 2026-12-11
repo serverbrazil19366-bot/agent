@@ -1,0 +1,1719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover digital products, software, tools and resources from independent creators and businesses at Astra Nexora Marketplace.">
+<meta name="theme-color" content="#061632">
+<title>Marketplace | Astra Nexora</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#061632;
+ --blue:#075BFF;
+ --cyan:#08B9EF;
+ --white:#fff;
+ --soft:#F5F8FD;
+ --text:#101D35;
+ --body:#526078;
+ --line:#E6ECF4;
+ --max:1200px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:white}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+img{max-width:100%;display:block}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+
+h1,h2,h3,h4{
+ font-family:'Space Grotesk',sans-serif;
+ line-height:1.15;
+ letter-spacing:-.035em;
+ margin:0;
+}
+h1{font-size:clamp(43px,6vw,70px)}
+h2{font-size:clamp(31px,4vw,45px)}
+p{color:var(--body);line-height:1.8}
+
+.eyebrow{
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ color:var(--blue);
+}
+
+.gradient{
+ background:linear-gradient(90deg,var(--blue),var(--cyan));
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:14px 22px;
+ border-radius:40px;
+ background:var(--blue);
+ color:white;
+ font-size:13px;
+ font-weight:700;
+ border:1px solid var(--blue);
+ transition:.25s;
+ cursor:pointer;
+}
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 28px #075bff30;
+}
+.btn-light{
+ background:white;
+ color:var(--navy);
+ border-color:var(--line);
+}
+.btn-light:hover{color:var(--blue);border-color:var(--blue)}
+.section{padding:90px 0}
+.section-head{max-width:730px;margin-bottom:40px}
+.section-head h2{margin:14px 0}
+.section-head p{font-size:14px}
+
+/* HEADER */
+
+.header{
+ height:78px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:#ffffffef;
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+.logo{
+ width:155px;
+ height:64px;
+ display:flex;
+ align-items:center;
+ flex-shrink:0;
+}
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:clamp(12px,1.7vw,23px);
+}
+.nav-links a{
+ font-size:12px;
+ font-weight:700;
+ color:#344158;
+ white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.nav-links .nav-cta{
+ background:var(--blue);
+ color:white;
+ padding:12px 19px;
+ border-radius:40px;
+}
+.menu-btn{
+ display:none;
+ border:1px solid var(--line);
+ background:white;
+ border-radius:9px;
+ padding:8px 12px;
+ font-size:21px;
+}
+
+/* HERO */
+
+.hero{
+ padding:80px 0 85px;
+ background:linear-gradient(120deg,#F6F9FF,#ECF5FF);
+ overflow:hidden;
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1fr .95fr;
+ align-items:center;
+ gap:55px;
+}
+.hero-copy h1{margin:18px 0}
+.hero-copy p{max-width:550px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-image{
+ width:100%;
+ height:410px;
+ object-fit:cover;
+ border-radius:22px;
+ box-shadow:0 25px 70px #06163220;
+}
+.hero-visual{position:relative}
+.hero-caption{
+ position:absolute;
+ left:22px;
+ right:22px;
+ bottom:22px;
+ padding:20px;
+ background:#061632bd;
+ backdrop-filter:blur(10px);
+ border-radius:14px;
+ color:white;
+}
+.hero-caption small{
+ color:#8ce8ff;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+.hero-caption h3{font-size:23px;margin-top:7px}
+
+/* TRUST STRIP */
+
+.trust-strip{
+ border-bottom:1px solid var(--line);
+ background:white;
+}
+.trust-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+}
+.trust-item{
+ padding:25px 15px;
+ text-align:center;
+ border-right:1px solid var(--line);
+}
+.trust-item:last-child{border:0}
+.trust-item strong{
+ display:block;
+ font-family:'Space Grotesk';
+ font-size:16px;
+}
+.trust-item span{
+ display:block;
+ color:var(--body);
+ font-size:11px;
+ margin-top:5px;
+}
+
+/* FEATURED */
+
+.featured-section{background:var(--soft)}
+.market-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+.market-card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:17px;
+ overflow:hidden;
+ transition:.3s;
+}
+.market-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 20px 50px #06163212;
+}
+.market-image{
+ height:210px;
+ overflow:hidden;
+ position:relative;
+ background:#eaf2ff;
+}
+.market-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+.market-card:hover .market-image img{transform:scale(1.05)}
+.market-badge{
+ position:absolute;
+ top:14px;
+ left:14px;
+ padding:7px 11px;
+ border-radius:30px;
+ background:white;
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+}
+.market-content{padding:22px}
+.market-category{
+ color:var(--blue);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+ text-transform:uppercase;
+}
+.market-content h3{font-size:21px;margin:9px 0}
+.market-content p{font-size:12px;margin:0 0 18px;min-height:65px}
+.market-meta{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding-top:15px;
+ border-top:1px solid var(--line);
+}
+.market-price{font-size:13px;font-weight:800;color:var(--navy)}
+.market-owner{font-size:10px;color:var(--body)}
+.market-link{
+ border:0;
+ background:none;
+ color:var(--blue);
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+}
+
+/* CATEGORY FILTER */
+
+.browse-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-bottom:28px;
+}
+.filter-list{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+}
+.filter-btn{
+ padding:10px 16px;
+ border:1px solid var(--line);
+ background:white;
+ color:var(--body);
+ border-radius:30px;
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+.filter-btn:hover,.filter-btn.active{
+ background:var(--blue);
+ color:white;
+ border-color:var(--blue);
+}
+.search-box{
+ width:min(300px,100%);
+ position:relative;
+}
+.search-box input{
+ width:100%;
+ padding:13px 17px;
+ border:1px solid var(--line);
+ border-radius:30px;
+ outline:none;
+ font-size:12px;
+}
+.search-box input:focus{border-color:var(--blue)}
+.empty-state{
+ display:none;
+ padding:45px;
+ text-align:center;
+ border:1px dashed #b8c9e3;
+ border-radius:15px;
+ color:var(--body);
+}
+
+/* LISTING PROCESS */
+
+.process-section{
+ background:var(--navy);
+ color:white;
+}
+.process-section .section-head p{color:#bdcce0}
+.process-section .eyebrow{color:#7de3ff}
+.process-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:17px;
+}
+.process-card{
+ border:1px solid #ffffff20;
+ background:#ffffff09;
+ padding:24px;
+ border-radius:16px;
+}
+.process-number{
+ font-family:'Space Grotesk';
+ font-size:31px;
+ color:#55cfff;
+ font-weight:700;
+ margin-bottom:20px;
+}
+.process-card h3{font-size:17px;margin-bottom:10px}
+.process-card p{font-size:12px;color:#bdcce0;margin:0}
+
+/* SELLER CTA */
+
+.seller-section{background:var(--soft)}
+.seller-card{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+ padding:45px;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:22px;
+}
+.seller-card img{
+ width:100%;
+ height:340px;
+ object-fit:cover;
+ border-radius:16px;
+}
+.seller-copy h2{margin:14px 0}
+.seller-copy p{font-size:14px}
+.seller-points{
+ display:grid;
+ gap:12px;
+ margin:23px 0;
+}
+.seller-points div{
+ font-size:13px;
+ font-weight:700;
+}
+.seller-points span{color:var(--blue);margin-right:9px}
+
+/* SUBMISSION FORM */
+
+.submit-section{background:#fff}
+.form-layout{
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:55px;
+ align-items:start;
+}
+.form-info{
+ position:sticky;
+ top:110px;
+}
+.form-info h2{margin:14px 0}
+.form-info p{font-size:14px}
+.form-note{
+ margin-top:25px;
+ padding:18px;
+ border-radius:12px;
+ background:#edf4ff;
+ color:#334b70;
+ font-size:12px;
+ line-height:1.7;
+}
+.form-card{
+ padding:35px;
+ border:1px solid var(--line);
+ border-radius:20px;
+ box-shadow:0 15px 45px #06163208;
+}
+.form-card h3{font-size:23px;margin-bottom:8px}
+.form-intro{font-size:12px;margin-bottom:27px}
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+.form-group{margin-bottom:18px}
+.form-group.full{grid-column:1/-1}
+.form-group label{
+ display:block;
+ font-size:12px;
+ font-weight:800;
+ margin-bottom:8px;
+ color:var(--text);
+}
+.form-group label small{
+ color:#8b96a9;
+ font-weight:500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+ width:100%;
+ padding:13px 14px;
+ border:1px solid #dce4ef;
+ border-radius:9px;
+ outline:none;
+ font-size:12px;
+ color:var(--text);
+ background:white;
+ transition:.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px #075bff12;
+}
+.form-group textarea{
+ min-height:115px;
+ resize:vertical;
+}
+.form-group input[type="file"]{
+ padding:11px;
+ background:#f8faff;
+}
+.form-help{
+ display:block;
+ color:#8994a7;
+ font-size:10px;
+ margin-top:6px;
+}
+.check-row{
+ display:flex;
+ gap:10px;
+ align-items:flex-start;
+ font-size:11px;
+ color:var(--body);
+ line-height:1.6;
+ margin:8px 0 20px;
+}
+.check-row input{margin-top:3px;accent-color:var(--blue)}
+.form-submit{width:100%;border:0}
+.form-status{
+ display:none;
+ margin-top:15px;
+ padding:14px;
+ border-radius:9px;
+ background:#edf4ff;
+ color:#164b9c;
+ font-size:12px;
+ line-height:1.6;
+}
+
+/* FAQ */
+
+.faq-section{background:var(--soft)}
+.faq-list{max-width:850px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{
+ width:100%;
+ padding:21px 0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ border:0;
+ background:none;
+ text-align:left;
+ font-size:14px;
+ font-weight:800;
+ color:var(--text);
+ cursor:pointer;
+}
+.faq-question span{
+ font-size:22px;
+ color:var(--blue);
+ transition:.2s;
+}
+.faq-answer{display:none;padding:0 35px 18px 0}
+.faq-answer p{font-size:13px;margin:0}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* CTA */
+
+.cta{padding:85px 0;background:white}
+.cta-card{
+ display:grid;
+ grid-template-columns:1fr .9fr;
+ align-items:center;
+ gap:45px;
+ padding:50px;
+ border:1px solid #e1eaff;
+ border-radius:23px;
+ background:linear-gradient(120deg,#fff,#f0f6ff);
+}
+.cta-copy h2{margin:15px 0}
+.cta-copy p{font-size:14px}
+.cta-image{
+ width:100%;
+ height:330px;
+ overflow:hidden;
+ border-radius:17px;
+}
+.cta-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+.cta-image:hover img{transform:scale(1.04)}
+
+/* FOOTER */
+
+.footer{
+ background:#041027;
+ color:white;
+ padding:60px 0 22px;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1fr;
+ gap:38px;
+ padding-bottom:40px;
+}
+.footer-logo{
+ width:175px;
+ height:70px;
+ display:flex;
+ align-items:center;
+ margin-bottom:15px;
+}
+.footer-logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.footer-about p{
+ font-size:12px;
+ color:#aab8ce;
+ max-width:280px;
+}
+.footer-col h4{font-size:13px;margin-bottom:17px}
+.footer-col a{
+ display:block;
+ font-size:12px;
+ color:#aab8ce;
+ margin:11px 0;
+}
+.footer-col a:hover{color:white}
+.footer-bottom{
+ border-top:1px solid #ffffff18;
+ padding-top:19px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ font-size:11px;
+ color:#91a2bc;
+}
+
+/* MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:2000;
+ background:#061632b8;
+ backdrop-filter:blur(5px);
+ padding:20px;
+ align-items:center;
+ justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(560px,100%);
+ background:white;
+ border-radius:20px;
+ padding:32px;
+ position:relative;
+ max-height:85vh;
+ overflow:auto;
+}
+.modal-close{
+ position:absolute;
+ right:18px;
+ top:14px;
+ border:0;
+ background:#edf3fb;
+ border-radius:50%;
+ width:34px;
+ height:34px;
+ font-size:20px;
+ cursor:pointer;
+}
+.modal-box h2{font-size:28px;margin:14px 0}
+.modal-box p{font-size:13px}
+
+/* REVEAL */
+
+.reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:.7s;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+@media(max-width:1000px){
+ .nav-links{gap:11px}
+ .nav-links a{font-size:10px}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 36px)}
+ .header{height:72px}
+ .logo{width:145px;height:58px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:72px;
+  left:0;
+  right:0;
+  background:white;
+  padding:15px 22px 22px;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 20px 30px #06163212;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:14px;padding:12px 3px}
+ .nav-links .nav-cta{text-align:center;margin-top:8px}
+ .hero{padding:60px 0}
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero-image{height:300px}
+ .section{padding:70px 0}
+ .trust-grid{grid-template-columns:1fr}
+ .trust-item{border-right:0;border-bottom:1px solid var(--line)}
+ .trust-item:last-child{border:0}
+ .market-grid{grid-template-columns:repeat(2,1fr)}
+ .seller-card{grid-template-columns:1fr;padding:27px;gap:28px}
+ .seller-card img{height:260px}
+ .form-layout{grid-template-columns:1fr;gap:30px}
+ .form-info{position:static}
+ .cta-card{grid-template-columns:1fr;padding:30px 24px}
+ .cta-image{height:250px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .footer-about{grid-column:1/-1}
+}
+@media(max-width:520px){
+ h1{font-size:42px}
+ .hero-actions .btn{width:100%}
+ .market-grid{grid-template-columns:1fr}
+ .process-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .form-group.full{grid-column:auto}
+ .form-card{padding:23px 18px}
+ .browse-top{align-items:stretch}
+ .search-box{width:100%}
+ .filter-list{gap:7px}
+ .filter-btn{padding:9px 12px}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-about{grid-column:auto}
+ .cta-card{padding:25px 20px}
+ .cta-copy h2{font-size:32px}
+}
+</style>
+
+<style>
+
+/* ASTRA NEXORA COMMON MASTER HEADER */
+.anx-header {
+  height: 78px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #E6ECF4;
+  box-shadow: 0 3px 18px rgba(6,22,50,.035);
+}
+.anx-nav {
+  width: min(1440px, calc(100% - 70px));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.anx-logo {
+  width: 155px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.anx-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.anx-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 23px);
+}
+.anx-links a {
+  position: relative;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #344158;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .25s ease, transform .25s ease;
+}
+.anx-links a:not(.anx-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: #075BFF;
+  border-radius: 4px;
+  transition: width .25s ease;
+}
+.anx-links a:hover,
+.anx-links a.anx-active {
+  color: #075BFF;
+}
+.anx-links a:not(.anx-cta):hover::after,
+.anx-links a:not(.anx-cta).anx-active::after {
+  width: 100%;
+}
+.anx-links .anx-cta {
+  background: #075BFF;
+  color: #fff;
+  padding: 12px 19px;
+  border-radius: 40px;
+  box-shadow: 0 6px 16px rgba(7,91,255,.16);
+}
+.anx-links .anx-cta:hover {
+  background: #0648D8;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.anx-menu-btn {
+  display: none;
+  width: 42px;
+  height: 40px;
+  border: 1px solid #E6ECF4;
+  border-radius: 9px;
+  background: #fff;
+  color: #061632;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media(max-width:1050px) {
+  .anx-nav { width: calc(100% - 40px); }
+  .anx-menu-btn { display: block; }
+  .anx-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 14px 24px 22px;
+    background: #fff;
+    border-bottom: 1px solid #E6ECF4;
+    box-shadow: 0 18px 30px rgba(6,22,50,.10);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .anx-links.anx-open { display: flex; }
+  .anx-links a { font-size: 14px; padding: 12px 3px; }
+  .anx-links a::after { display: none; }
+  .anx-links .anx-cta { text-align: center; margin-top: 8px; }
+}
+@media(max-width:700px) {
+  .anx-header { height: 72px; }
+  .anx-nav { width: calc(100% - 36px); }
+  .anx-logo { width: 145px; height: 58px; }
+  .anx-links { top: 72px; }
+}
+
+</style>
+
+<style id="anx-reveal-visibility-fix">
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="anx-header">
+  <div class="anx-nav">
+    <a class="anx-logo" href="../Home/index.html" aria-label="Astra Nexora Home">
+      <img src="../Home/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+    </a>
+    <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="anx-links" aria-label="Main navigation">
+      <a href="../Home/index.html">Home</a><a href="../Solutions/solutions.html">Solutions</a><a href="../Products/products.html">Products</a><a href="marketplace.html" class="anx-active" aria-current="page">Marketplace</a><a href="../Digital Store/digital-store.html">Digital Store</a><a href="../Developers/developers.html">Developers</a><a href="../Insights/insights.html">Insights</a><a href="../About/about.html">About</a>
+      <a class="anx-cta" href="../Home/index.html#contact">Let's Talk ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+ <div class="container hero-grid">
+
+  <div class="hero-copy reveal">
+   <span class="eyebrow">The Astra Nexora Marketplace</span>
+
+   <h1>Discover Ideas.<br><span class="gradient">Explore Possibilities.</span></h1>
+
+   <p>
+    Explore digital products, software, business tools and innovative
+    solutions created by independent developers, founders and businesses.
+    One marketplace for discovering useful digital ideas.
+   </p>
+
+   <div class="hero-actions">
+    <a href="#browse" class="btn">Explore Marketplace ↗</a>
+    <a href="#submit" class="btn btn-light">List Your Product</a>
+   </div>
+  </div>
+
+  <div class="hero-visual reveal">
+   <img
+    class="hero-image"
+    src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1400&q=85"
+    alt="Digital product creators working together"
+   >
+   <div class="hero-caption">
+    <small>DISCOVER. CONNECT. GROW.</small>
+    <h3>Where Digital Ideas Find Their Audience.</h3>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- TRUST STRIP -->
+
+<section class="trust-strip">
+ <div class="container trust-grid">
+  <div class="trust-item">
+   <strong>Discover</strong>
+   <span>Explore digital products and tools</span>
+  </div>
+  <div class="trust-item">
+   <strong>Connect</strong>
+   <span>Find creators and product owners</span>
+  </div>
+  <div class="trust-item">
+   <strong>Grow</strong>
+   <span>Give useful products more visibility</span>
+  </div>
+ </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="section featured-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Marketplace Highlights</span>
+   <h2>Discover Products Worth <span class="gradient">Exploring.</span></h2>
+   <p>
+    Explore selected digital tools, software and solutions.
+    Marketplace listings will be displayed after review and approval.
+   </p>
+  </div>
+
+  <div class="market-grid">
+
+   <article class="market-card reveal">
+    <div class="market-image">
+     <span class="market-badge">Featured</span>
+     <img
+      src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85"
+      alt="Business analytics software dashboard"
+      loading="lazy"
+     >
+    </div>
+    <div class="market-content">
+     <span class="market-category">Business & Productivity</span>
+     <h3>Business Tools</h3>
+     <p>Discover software and tools designed to support business operations and productivity.</p>
+     <div class="market-meta">
+      <span class="market-owner">Marketplace category</span>
+      <a href="#browse" class="market-link">Explore ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="market-card reveal">
+    <div class="market-image">
+     <span class="market-badge">Explore</span>
+     <img
+      src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85"
+      alt="CRM and data management interface"
+      loading="lazy"
+     >
+    </div>
+    <div class="market-content">
+     <span class="market-category">Software & SaaS</span>
+     <h3>Software Solutions</h3>
+     <p>Find software platforms and digital solutions created for different industries.</p>
+     <div class="market-meta">
+      <span class="market-owner">Marketplace category</span>
+      <a href="#browse" class="market-link">Explore ↗</a>
+     </div>
+    </div>
+   </article>
+
+   <article class="market-card reveal">
+    <div class="market-image">
+     <span class="market-badge">Discover</span>
+     <img
+      src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=85"
+      alt="Creative digital resources workspace"
+      loading="lazy"
+     >
+    </div>
+    <div class="market-content">
+     <span class="market-category">Design & Resources</span>
+     <h3>Digital Resources</h3>
+     <p>Explore useful digital assets, resources and creative tools from independent creators.</p>
+     <div class="market-meta">
+      <span class="market-owner">Marketplace category</span>
+      <a href="#browse" class="market-link">Explore ↗</a>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- BROWSE PRODUCTS -->
+
+<section class="section" id="browse">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Browse the Marketplace</span>
+   <h2>Find the Right <span class="gradient">Digital Solution.</span></h2>
+   <p>
+    Browse products by category or search for a product.
+    Approved third-party listings will appear here.
+   </p>
+  </div>
+
+  <div class="browse-top">
+   <div class="filter-list">
+    <button class="filter-btn active" data-filter="all">All Products</button>
+    <button class="filter-btn" data-filter="software">Software & SaaS</button>
+    <button class="filter-btn" data-filter="business">Business Tools</button>
+    <button class="filter-btn" data-filter="ai">AI & Automation</button>
+    <button class="filter-btn" data-filter="design">Design & Resources</button>
+    <button class="filter-btn" data-filter="healthcare">Healthcare</button>
+   </div>
+
+   <div class="search-box">
+    <input type="search" id="productSearch" placeholder="Search products...">
+   </div>
+  </div>
+
+  <!-- DEMONSTRATION CATEGORY CARDS
+       Replace these with approved marketplace listings from your database. -->
+
+  <div class="market-grid" id="browseGrid">
+
+   <article class="market-card browse-card" data-category="software" data-name="software platforms">
+    <div class="market-image">
+     <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="Software platform" loading="lazy">
+    </div>
+    <div class="market-content">
+     <span class="market-category">Software & SaaS</span>
+     <h3>Software Platforms</h3>
+     <p>Explore digital platforms and software products built for modern businesses.</p>
+     <div class="market-meta">
+      <span class="market-owner">Product category</span>
+      <span class="market-price">Explore</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="market-card browse-card" data-category="business" data-name="business productivity tools">
+    <div class="market-image">
+     <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Business productivity tools" loading="lazy">
+    </div>
+    <div class="market-content">
+     <span class="market-category">Business Tools</span>
+     <h3>Business & Productivity</h3>
+     <p>Tools and applications that support everyday business activities.</p>
+     <div class="market-meta">
+      <span class="market-owner">Product category</span>
+      <span class="market-price">Explore</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="market-card browse-card" data-category="ai" data-name="ai automation tools">
+    <div class="market-image">
+     <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=85" alt="Artificial intelligence technology" loading="lazy">
+    </div>
+    <div class="market-content">
+     <span class="market-category">AI & Automation</span>
+     <h3>AI & Automation Tools</h3>
+     <p>Discover AI-powered applications and automation products.</p>
+     <div class="market-meta">
+      <span class="market-owner">Product category</span>
+      <span class="market-price">Explore</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="market-card browse-card" data-category="design" data-name="design creative resources">
+    <div class="market-image">
+     <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85" alt="Creative design resources" loading="lazy">
+    </div>
+    <div class="market-content">
+     <span class="market-category">Design & Resources</span>
+     <h3>Creative Resources</h3>
+     <p>Explore digital design resources and creative assets from creators.</p>
+     <div class="market-meta">
+      <span class="market-owner">Product category</span>
+      <span class="market-price">Explore</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="market-card browse-card" data-category="healthcare" data-name="healthcare technology">
+    <div class="market-image">
+     <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85" alt="Healthcare technology" loading="lazy">
+    </div>
+    <div class="market-content">
+     <span class="market-category">Healthcare</span>
+     <h3>Healthcare Technology</h3>
+     <p>Explore digital tools and software developed for healthcare businesses.</p>
+     <div class="market-meta">
+      <span class="market-owner">Product category</span>
+      <span class="market-price">Explore</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="market-card browse-card" data-category="business" data-name="marketing growth tools">
+    <div class="market-image">
+     <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85" alt="Marketing and growth analytics" loading="lazy">
+    </div>
+    <div class="market-content">
+     <span class="market-category">Marketing & Growth</span>
+     <h3>Marketing Tools</h3>
+     <p>Discover resources and products designed to support digital marketing.</p>
+     <div class="market-meta">
+      <span class="market-owner">Product category</span>
+      <span class="market-price">Explore</span>
+     </div>
+    </div>
+   </article>
+
+  </div>
+
+  <div class="empty-state" id="emptyState">
+   <strong>No matching products found.</strong>
+   <p>Try another search term or select a different category.</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section process-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">For Product Creators</span>
+   <h2>From Your Product to the Marketplace.</h2>
+   <p>
+    A clear listing process helps maintain quality and gives visitors
+    a better experience when discovering products.
+   </p>
+  </div>
+
+  <div class="process-grid">
+
+   <article class="process-card reveal">
+    <div class="process-number">01</div>
+    <h3>Submit Your Product</h3>
+    <p>Share your product details, images, features, category and relevant links.</p>
+   </article>
+
+   <article class="process-card reveal">
+    <div class="process-number">02</div>
+    <h3>Admin Review</h3>
+    <p>The Astra Nexora team reviews the submitted information and listing quality.</p>
+   </article>
+
+   <article class="process-card reveal">
+    <div class="process-number">03</div>
+    <h3>Approval</h3>
+    <p>Eligible submissions are approved for public marketplace listing.</p>
+   </article>
+
+   <article class="process-card reveal">
+    <div class="process-number">04</div>
+    <h3>Published Listing</h3>
+    <p>Approved products become discoverable to marketplace visitors.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- SELLER SECTION -->
+
+<section class="section seller-section">
+ <div class="container">
+
+  <div class="seller-card reveal">
+   <div>
+    <img
+     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85"
+     alt="Independent creators collaborating on products"
+     loading="lazy"
+    >
+   </div>
+
+   <div class="seller-copy">
+    <span class="eyebrow">For Founders, Developers & Businesses</span>
+    <h2>Built Something Useful? <span class="gradient">Show It to the World.</span></h2>
+    <p>
+     Have you developed a software product, digital tool, business
+     application or useful resource? Submit your product to the
+     Astra Nexora Marketplace for review.
+    </p>
+
+    <div class="seller-points">
+     <div><span>✓</span>Submit your own digital product</div>
+     <div><span>✓</span>Showcase product images and features</div>
+     <div><span>✓</span>Share your website or demo link</div>
+     <div><span>✓</span>Get listed after admin approval</div>
+    </div>
+
+    <a href="#submit" class="btn">Submit Your Product ↗</a>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- SUBMISSION FORM -->
+
+<section class="section submit-section" id="submit">
+ <div class="container">
+
+  <div class="form-layout">
+
+   <div class="form-info reveal">
+    <span class="eyebrow">Product Submission</span>
+    <h2>Bring Your Product to <span class="gradient">Our Marketplace.</span></h2>
+
+    <p>
+     Submit your product details through the form. Our team can
+     review the information and decide whether the listing is
+     suitable for the Astra Nexora Marketplace.
+    </p>
+
+    <p>
+     Please provide accurate product information, working links
+     and clear product images.
+    </p>
+
+    <div class="form-note">
+     <strong>Important:</strong><br>
+     Submitting a product does not guarantee publication.
+     All submissions are subject to review and approval.
+    </div>
+   </div>
+
+   <div class="form-card reveal">
+    <h3>Submit Your Product</h3>
+    <p class="form-intro">Fill in the details below to submit your product for review.</p>
+
+    <form id="productForm">
+
+     <div class="form-grid">
+
+      <div class="form-group">
+       <label for="ownerName">Your Name *</label>
+       <input type="text" id="ownerName" name="ownerName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+       <label for="ownerEmail">Email Address *</label>
+       <input type="email" id="ownerEmail" name="ownerEmail" placeholder="you@example.com" required>
+      </div>
+
+      <div class="form-group">
+       <label for="companyName">Company / Brand Name</label>
+       <input type="text" id="companyName" name="companyName" placeholder="Your company or brand">
+      </div>
+
+      <div class="form-group">
+       <label for="productName">Product Name *</label>
+       <input type="text" id="productName" name="productName" placeholder="Enter product name" required>
+      </div>
+
+      <div class="form-group">
+       <label for="productCategory">Product Category *</label>
+       <select id="productCategory" name="productCategory" required>
+        <option value="">Select a category</option>
+        <option>Software & SaaS</option>
+        <option>Business & Productivity</option>
+        <option>CRM & Lead Management</option>
+        <option>AI & Automation</option>
+        <option>Healthcare Technology</option>
+        <option>Marketing & Growth</option>
+        <option>Design & Creative Resources</option>
+        <option>Education & Learning</option>
+        <option>Other</option>
+       </select>
+      </div>
+
+      <div class="form-group">
+       <label for="productPrice">Pricing *</label>
+       <select id="productPrice" name="productPrice" required>
+        <option value="">Select pricing type</option>
+        <option>Free</option>
+        <option>Freemium</option>
+        <option>One-time Payment</option>
+        <option>Subscription</option>
+        <option>Contact for Pricing</option>
+       </select>
+      </div>
+
+      <div class="form-group full">
+       <label for="productDescription">Product Description *</label>
+       <textarea id="productDescription" name="productDescription" placeholder="Explain what your product does, who it is for and what problem it solves..." required></textarea>
+      </div>
+
+      <div class="form-group full">
+       <label for="productFeatures">Key Features *</label>
+       <textarea id="productFeatures" name="productFeatures" placeholder="List the main features of your product..." required></textarea>
+      </div>
+
+      <div class="form-group">
+       <label for="websiteLink">Website / Product Link *</label>
+       <input type="url" id="websiteLink" name="websiteLink" placeholder="https://example.com" required>
+      </div>
+
+      <div class="form-group">
+       <label for="demoLink">Demo Link <small>(Optional)</small></label>
+       <input type="url" id="demoLink" name="demoLink" placeholder="https://demo.example.com">
+      </div>
+
+      <div class="form-group full">
+       <label for="productLogo">Product Logo *</label>
+       <input type="file" id="productLogo" name="productLogo" accept="image/png,image/jpeg,image/webp" required>
+       <span class="form-help">Accepted formats: PNG, JPG, WEBP.</span>
+      </div>
+
+      <div class="form-group full">
+       <label for="productScreenshots">Product Screenshots *</label>
+       <input type="file" id="productScreenshots" name="productScreenshots" accept="image/png,image/jpeg,image/webp" multiple required>
+       <span class="form-help">You can select multiple product screenshots.</span>
+      </div>
+
+      <div class="form-group full">
+       <label for="additionalInfo">Additional Information <small>(Optional)</small></label>
+       <textarea id="additionalInfo" name="additionalInfo" placeholder="Any other information you want us to know..."></textarea>
+      </div>
+
+     </div>
+
+     <label class="check-row">
+      <input type="checkbox" id="permission" required>
+      <span>
+       I confirm that the submitted information is accurate and
+       that I have the rights to submit this product and its images.
+      </span>
+     </label>
+
+     <button type="submit" class="btn form-submit">Submit Product for Review ↗</button>
+
+     <div class="form-status" id="formStatus" role="status"></div>
+
+    </form>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section faq-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Frequently Asked Questions</span>
+   <h2>Marketplace Questions.</h2>
+   <p>Some useful information before submitting or exploring products.</p>
+  </div>
+
+  <div class="faq-list reveal">
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Who can submit a product?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Founders, independent developers, startups and established businesses can submit eligible digital products for review.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Is every submitted product published automatically?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>No. Every submission is subject to admin review. Only approved products can be published in the public marketplace.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     What information is required?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>You should provide your name, email, product name, category, description, key features, pricing information, product logo, screenshots and website or product link.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Can I submit a free product?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Yes. You can submit free, freemium, subscription-based and paid products, subject to marketplace review.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Is Marketplace the same as Digital Store?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>No. Marketplace is intended for discovering products submitted by founders, developers and businesses. Digital Store is a separate destination for downloadable digital resources and assets.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     How will I know if my product is approved?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>After the submission workflow and notification system are connected, product owners can be informed about review decisions through their registered contact details.</p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+ <div class="container">
+  <div class="cta-card">
+
+   <div class="cta-copy">
+    <span class="eyebrow">DISCOVER WHAT'S POSSIBLE</span>
+    <h2>Have a Product Idea? Let's Put It Out There.</h2>
+    <p>
+     Whether you're building your first digital product or growing
+     an established business, Astra Nexora Marketplace is a place
+     to explore new opportunities.
+    </p>
+    <a href="#submit" class="btn">Submit Your Product ↗</a>
+   </div>
+
+   <div class="cta-image">
+    <img
+     src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=90"
+     alt="Digital product team collaborating"
+     loading="lazy"
+    >
+   </div>
+
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div class="footer-about">
+    <a class="footer-logo" href="../Home/index.html">
+     <img src="../Home/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+    </a>
+    <p>
+     Bringing digital thinking, creative strategy and emerging
+     technology together to help businesses move forward.
+    </p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="../Home/index.html">Home</a>
+    <a href="../Solutions/solutions.html">Solutions</a>
+    <a href="../Products/products.html">Products</a>
+    <a href="./marketplace.html">Marketplace</a>
+    <a href="../Digital Store/digital-store.html">Digital Store</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Company</h4>
+    <a href="../About/about.html">About Us</a>
+    <a href="../Developers/developers.html">Developers</a>
+    <a href="../Insights/insights.html">Insights</a>
+    <a href="../Home/index.html#contact">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Get in Touch</h4>
+    <a href="../Home/index.html#contact">Start a Conversation ↗</a>
+    <a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
+   <span>Strategy. Creativity. Technology.</span>
+  </div>
+
+ </div>
+</footer>
+
+<!-- PRODUCT DETAILS MODAL -->
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true">
+ <div class="modal-box">
+  <button class="modal-close" aria-label="Close dialog">×</button>
+  <h2 id="modalTitle">Product</h2>
+  <p id="modalDescription"></p>
+ </div>
+</div>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuButton=document.querySelector('.menu-btn');
+const nav=document.querySelector('.nav-links');
+
+menuButton.addEventListener('click',()=>{
+ const open=nav.classList.toggle('open');
+ menuButton.textContent=open?'✕':'☰';
+ menuButton.setAttribute('aria-expanded',String(open));
+});
+
+nav.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
+ });
+});
+
+/* FOOTER YEAR */
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* CATEGORY FILTER AND SEARCH */
+
+const filterButtons=document.querySelectorAll('.filter-btn');
+const browseCards=document.querySelectorAll('.browse-card');
+const searchInput=document.getElementById('productSearch');
+const emptyState=document.getElementById('emptyState');
+
+let activeCategory='all';
+
+function filterProducts(){
+ const search=searchInput.value.trim().toLowerCase();
+ let visibleCount=0;
+
+ browseCards.forEach(card=>{
+  const category=card.dataset.category;
+  const name=card.dataset.name.toLowerCase();
+  const text=card.textContent.toLowerCase();
+
+  const categoryMatch=activeCategory==='all'||category===activeCategory;
+  const searchMatch=!search||name.includes(search)||text.includes(search);
+
+  const show=categoryMatch&&searchMatch;
+
+  card.style.display=show?'block':'none';
+
+  if(show)visibleCount++;
+ });
+
+ emptyState.style.display=visibleCount===0?'block':'none';
+}
+
+filterButtons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  filterButtons.forEach(btn=>btn.classList.remove('active'));
+  button.classList.add('active');
+  activeCategory=button.dataset.filter;
+  filterProducts();
+ });
+});
+
+searchInput.addEventListener('input',filterProducts);
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll('.faq-question').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const item=button.closest('.faq-item');
+  item.classList.toggle('open');
+ });
+});
+
+/* SUBMISSION FORM - FRONTEND DEMO */
+
+const productForm=document.getElementById('productForm');
+const formStatus=document.getElementById('formStatus');
+
+productForm.addEventListener('submit',event=>{
+ event.preventDefault();
+
+ if(!productForm.reportValidity())return;
+
+ const logo=document.getElementById('productLogo').files[0];
+ const screenshots=document.getElementById('productScreenshots').files;
+
+ const allowedTypes=['image/png','image/jpeg','image/webp'];
+ const maxSize=5*1024*1024;
+
+ if(!logo||!allowedTypes.includes(logo.type)){
+  formStatus.style.display='block';
+  formStatus.textContent='Please upload a valid PNG, JPG or WEBP product logo.';
+  return;
+ }
+
+ if(logo.size>maxSize){
+  formStatus.style.display='block';
+  formStatus.textContent='Product logo must be smaller than 5 MB.';
+  return;
+ }
+
+ if(!screenshots.length){
+  formStatus.style.display='block';
+  formStatus.textContent='Please upload at least one product screenshot.';
+  return;
+ }
+
+ for(const file of screenshots){
+  if(!allowedTypes.includes(file.type)||file.size>maxSize){
+   formStatus.style.display='block';
+   formStatus.textContent='Every screenshot must be PNG, JPG or WEBP and smaller than 5 MB.';
+   return;
+  }
+ }
+
+ formStatus.style.display='block';
+ formStatus.textContent=
+  'Form validation successful. This is currently a frontend demonstration. Your submission has NOT been sent or saved. Connect a backend submission endpoint to receive and review products.';
+
+});
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+
+</script>
+
+
+<script>
+(function () {
+  const header = document.querySelector('.anx-header');
+  if (!header || header.dataset.menuReady) return;
+  header.dataset.menuReady = 'true';
+
+  const button = header.querySelector('.anx-menu-btn');
+  const nav = header.querySelector('.anx-links');
+
+  button.addEventListener('click', function () {
+    const open = nav.classList.toggle('anx-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '×' : '☰';
+  });
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('anx-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

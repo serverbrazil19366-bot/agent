@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061632">
+<meta name="description" content="The page you're looking for could not be found. Explore Astra Nexora's website and discover our digital solutions.">
+<title>404 – Page Not Found | Astra Nexora</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#061632;
+ --deep:#041027;
+ --blue:#075BFF;
+ --cyan:#08B9EF;
+ --white:#FFFFFF;
+ --soft:#F5F8FD;
+ --text:#101D35;
+ --body:#526078;
+ --line:#E6ECF4;
+ --max:1200px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:'DM Sans',sans-serif;
+ background:var(--white);
+ color:var(--text);
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+
+h1,h2,h3,h4{
+ font-family:'Space Grotesk',sans-serif;
+ line-height:1.2;
+ letter-spacing:-.035em;
+ margin:0;
+}
+
+/* HEADER */
+
+.header{
+ height:78px;
+ position:relative;
+ z-index:10;
+ background:#ffffff;
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+.logo{
+ width:155px;
+ height:64px;
+ display:flex;
+ align-items:center;
+ flex-shrink:0;
+}
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:clamp(12px,1.7vw,23px);
+}
+.nav-links a{
+ font-size:12px;
+ font-weight:700;
+ color:#344158;
+ white-space:nowrap;
+ transition:.2s;
+}
+.nav-links a:hover{color:var(--blue)}
+.nav-links .nav-cta{
+ background:var(--blue);
+ color:white;
+ padding:12px 19px;
+ border-radius:40px;
+}
+.menu-btn{
+ display:none;
+ border:1px solid var(--line);
+ background:white;
+ border-radius:9px;
+ padding:8px 12px;
+ font-size:21px;
+ cursor:pointer;
+}
+
+/* MAIN 404 */
+
+.error-section{
+ min-height:calc(100vh - 78px);
+ background:
+ radial-gradient(ellipse at 50% 42%,#103d8229 0%,transparent 43%),
+ linear-gradient(145deg,#061632,#041027 70%,#061b3b);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ padding:65px 0 80px;
+ isolation:isolate;
+}
+
+.error-section:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ opacity:.16;
+ background-image:
+ linear-gradient(#ffffff12 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff12 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent);
+}
+
+.orbit{
+ position:absolute;
+ width:520px;
+ height:520px;
+ border:1px solid #08b9ef23;
+ border-radius:50%;
+ left:50%;
+ top:43%;
+ transform:translate(-50%,-50%);
+ pointer-events:none;
+}
+.orbit:before,.orbit:after{
+ content:"";
+ position:absolute;
+ border:1px solid #075bff35;
+ border-radius:50%;
+ inset:45px;
+}
+.orbit:after{inset:100px;border-color:#08b9ef25}
+
+.error-content{
+ width:100%;
+ max-width:900px;
+ margin:auto;
+ position:relative;
+ z-index:2;
+}
+
+.error-label{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ padding:9px 16px;
+ border:1px solid #ffffff26;
+ background:#ffffff0c;
+ border-radius:40px;
+ color:#a8dfff;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+.status-dot{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:var(--cyan);
+ box-shadow:0 0 13px var(--cyan);
+ animation:pulse 1.7s infinite;
+}
+
+.error-number{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(130px,23vw,250px);
+ line-height:.95;
+ font-weight:700;
+ letter-spacing:-.105em;
+ margin:32px 0 22px;
+ background:linear-gradient(180deg,#ffffff 10%,#8bbcff 55%,#075bff 100%);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 15px 45px #075bff30);
+ animation:float 5s ease-in-out infinite;
+}
+
+.error-title{
+ font-size:clamp(28px,4vw,43px);
+ font-weight:700;
+ margin-bottom:15px;
+}
+.error-title span{
+ background:linear-gradient(90deg,#54a4ff,#08b9ef);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.error-description{
+ max-width:550px;
+ margin:0 auto;
+ font-size:14px;
+ line-height:1.9;
+ color:#aabbd4;
+}
+
+.error-actions{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:13px;
+ margin-top:32px;
+}
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ min-width:165px;
+ padding:15px 23px;
+ border-radius:40px;
+ font-size:12px;
+ font-weight:800;
+ transition:.25s;
+ cursor:pointer;
+}
+.btn-primary{
+ background:linear-gradient(100deg,var(--blue),#087ffb);
+ color:white;
+ box-shadow:0 10px 30px #075bff35;
+ border:1px solid transparent;
+}
+.btn-primary:hover{
+ transform:translateY(-4px);
+ box-shadow:0 15px 35px #075bff55;
+}
+.btn-secondary{
+ background:#ffffff0a;
+ color:white;
+ border:1px solid #ffffff35;
+}
+.btn-secondary:hover{
+ background:#ffffff16;
+ transform:translateY(-4px);
+}
+.btn svg{width:15px;height:15px}
+
+.error-divider{
+ width:55px;
+ height:2px;
+ background:linear-gradient(90deg,var(--blue),var(--cyan));
+ margin:38px auto 23px;
+}
+.quick-links{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:11px 25px;
+}
+.quick-links a{
+ color:#a9bad1;
+ font-size:11px;
+ font-weight:600;
+ transition:.2s;
+}
+.quick-links a:hover{color:#fff}
+
+/* DECORATIVE DETAILS */
+
+.decor{
+ position:absolute;
+ border:1px solid #08b9ef38;
+ width:9px;
+ height:9px;
+ transform:rotate(45deg);
+}
+.decor.one{top:19%;left:15%;animation:float 4s infinite}
+.decor.two{top:32%;right:16%;width:13px;height:13px;animation:float 5s infinite}
+.decor.three{bottom:20%;left:21%;width:7px;height:7px;animation:float 4.5s infinite}
+.decor.four{bottom:17%;right:19%;width:11px;height:11px;animation:float 6s infinite}
+
+/* FOOTER */
+
+.footer{
+ background:#020b1b;
+ color:white;
+ padding:30px 0 22px;
+}
+.footer-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+ padding-bottom:25px;
+}
+.footer-logo{
+ width:165px;
+ height:65px;
+ display:flex;
+ align-items:center;
+}
+.footer-logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.footer-message{
+ color:#91a2bc;
+ font-size:11px;
+ max-width:340px;
+ line-height:1.8;
+}
+.footer-links{
+ display:flex;
+ gap:20px;
+ flex-wrap:wrap;
+}
+.footer-links a{
+ color:#aab8ce;
+ font-size:11px;
+}
+.footer-links a:hover{color:white}
+.footer-bottom{
+ border-top:1px solid #ffffff18;
+ padding-top:18px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ font-size:10px;
+ color:#91a2bc;
+}
+
+/* ANIMATIONS */
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
+@keyframes pulse{
+ 0%,100%{opacity:1;box-shadow:0 0 12px var(--cyan)}
+ 50%{opacity:.45;box-shadow:0 0 3px var(--cyan)}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+ .nav-links{gap:11px}
+ .nav-links a{font-size:10px}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 36px)}
+ .header{height:72px}
+ .logo{width:145px;height:58px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:72px;
+  left:0;
+  right:0;
+  background:white;
+  padding:15px 22px 22px;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 20px 30px #06163212;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:14px;padding:12px 3px}
+ .nav-links .nav-cta{text-align:center;margin-top:8px}
+ .error-section{
+  min-height:calc(100vh - 72px);
+  padding:60px 0 65px;
+ }
+ .orbit{width:360px;height:360px}
+ .footer-top{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+ .error-number{font-size:135px}
+ .error-title{font-size:29px}
+ .error-description{font-size:12px}
+ .error-actions{flex-direction:column}
+ .btn{width:100%;max-width:260px}
+ .orbit{width:290px;height:290px}
+ .decor.one{left:7%}
+ .decor.two{right:7%}
+ .decor.three{left:9%}
+ .decor.four{right:9%}
+ .footer-links{gap:15px}
+ .footer-bottom{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+
+<style>
+
+/* ASTRA NEXORA COMMON MASTER HEADER */
+.anx-header {
+  height: 78px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #E6ECF4;
+  box-shadow: 0 3px 18px rgba(6,22,50,.035);
+}
+.anx-nav {
+  width: min(1440px, calc(100% - 70px));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.anx-logo {
+  width: 155px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.anx-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.anx-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 23px);
+}
+.anx-links a {
+  position: relative;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #344158;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .25s ease, transform .25s ease;
+}
+.anx-links a:not(.anx-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: #075BFF;
+  border-radius: 4px;
+  transition: width .25s ease;
+}
+.anx-links a:hover,
+.anx-links a.anx-active {
+  color: #075BFF;
+}
+.anx-links a:not(.anx-cta):hover::after,
+.anx-links a:not(.anx-cta).anx-active::after {
+  width: 100%;
+}
+.anx-links .anx-cta {
+  background: #075BFF;
+  color: #fff;
+  padding: 12px 19px;
+  border-radius: 40px;
+  box-shadow: 0 6px 16px rgba(7,91,255,.16);
+}
+.anx-links .anx-cta:hover {
+  background: #0648D8;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.anx-menu-btn {
+  display: none;
+  width: 42px;
+  height: 40px;
+  border: 1px solid #E6ECF4;
+  border-radius: 9px;
+  background: #fff;
+  color: #061632;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media(max-width:1050px) {
+  .anx-nav { width: calc(100% - 40px); }
+  .anx-menu-btn { display: block; }
+  .anx-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 14px 24px 22px;
+    background: #fff;
+    border-bottom: 1px solid #E6ECF4;
+    box-shadow: 0 18px 30px rgba(6,22,50,.10);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .anx-links.anx-open { display: flex; }
+  .anx-links a { font-size: 14px; padding: 12px 3px; }
+  .anx-links a::after { display: none; }
+  .anx-links .anx-cta { text-align: center; margin-top: 8px; }
+}
+@media(max-width:700px) {
+  .anx-header { height: 72px; }
+  .anx-nav { width: calc(100% - 36px); }
+  .anx-logo { width: 145px; height: 58px; }
+  .anx-links { top: 72px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="anx-header">
+  <div class="anx-nav">
+    <a class="anx-logo" href="../Home/index.html" aria-label="Astra Nexora Home">
+      <img src="../Home/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+    </a>
+    <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="anx-links" aria-label="Main navigation">
+      <a href="../Home/index.html">Home</a><a href="../Solutions/solutions.html">Solutions</a><a href="../Products/products.html">Products</a><a href="../Marketplace/marketplace.html">Marketplace</a><a href="../Digital Store/digital-store.html">Digital Store</a><a href="../Developers/developers.html">Developers</a><a href="../Insights/insights.html">Insights</a><a href="../About/about.html">About</a>
+      <a class="anx-cta" href="../Home/index.html#contact">Let's Talk ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 404 MAIN -->
+
+<main>
+ <section class="error-section">
+
+  <div class="orbit"></div>
+
+  <span class="decor one"></span>
+  <span class="decor two"></span>
+  <span class="decor three"></span>
+  <span class="decor four"></span>
+
+  <div class="container">
+   <div class="error-content">
+
+    <div class="error-label">
+     <span class="status-dot"></span>
+     ERROR 404 · PAGE NOT FOUND
+    </div>
+
+    <div class="error-number" aria-label="404">404</div>
+
+    <h1 class="error-title">
+     Oops! <span>Lost in Space?</span>
+    </h1>
+
+    <p class="error-description">
+     Looks like this page has moved, disappeared or never existed.
+     Don't worry — the digital world is still right where you left it.
+     Let's get you back on track.
+    </p>
+
+    <div class="error-actions">
+
+     <a href="../Home/index.html" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+       <path d="m3 10 9-7 9 7"/>
+       <path d="M5 9v12h14V9"/>
+       <path d="M9 21v-8h6v8"/>
+      </svg>
+      Back to Homepage
+     </a>
+
+     <button class="btn btn-secondary" id="goBack">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M19 12H5"/>
+       <path d="m12 19-7-7 7-7"/>
+      </svg>
+      Go Back
+     </button>
+
+    </div>
+
+    <div class="error-divider"></div>
+
+    <p style="font-size:10px;color:#8295b2;margin-bottom:15px">
+     OR EXPLORE THESE PAGES
+    </p>
+
+    <nav class="quick-links">
+     <a href="../Solutions/solutions.html">Solutions</a>
+     <a href="../Products/products.html">Products</a>
+     <a href="../Marketplace/marketplace.html">Marketplace</a>
+     <a href="../Digital Store/digital-store.html">Digital Store</a>
+     <a href="../About/about.html">About Us</a>
+     <a href="../Contact Us/contact.html">Contact</a>
+    </nav>
+
+   </div>
+  </div>
+
+ </section>
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+ <div class="container">
+
+  <div class="footer-top">
+
+   <a class="footer-logo" href="../Home/index.html">
+    <img src="../Home/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+   </a>
+
+   <p class="footer-message">
+    Bringing digital thinking, creative strategy and emerging
+    technology together to help businesses move forward.
+   </p>
+
+   <nav class="footer-links">
+    <a href="../Privacy Policy/privacy.html">Privacy Policy</a>
+    <a href="../Terms & Conditions/terms.html">Terms & Conditions</a>
+    <a href="../Contact Us/contact.html">Contact</a>
+   </nav>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
+   <span>Strategy. Creativity. Technology.</span>
+  </div>
+
+ </div>
+</footer>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuButton=document.querySelector('.menu-btn');
+const nav=document.querySelector('.nav-links');
+
+menuButton.addEventListener('click',()=>{
+ const open=nav.classList.toggle('open');
+ menuButton.textContent=open?'✕':'☰';
+ menuButton.setAttribute('aria-expanded',String(open));
+});
+
+nav.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
+ });
+});
+
+/* GO BACK */
+
+document.getElementById('goBack').addEventListener('click',()=>{
+ if(window.history.length>1){
+  window.history.back();
+ }else{
+  window.location.href='../Home/index.html';
+ }
+});
+
+/* FOOTER YEAR */
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ESCAPE KEY */
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+  nav.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
+ }
+});
+
+</script>
+
+
+<script>
+(function () {
+  const header = document.querySelector('.anx-header');
+  if (!header || header.dataset.menuReady) return;
+  header.dataset.menuReady = 'true';
+
+  const button = header.querySelector('.anx-menu-btn');
+  const nav = header.querySelector('.anx-links');
+
+  button.addEventListener('click', function () {
+    const open = nav.classList.toggle('anx-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '×' : '☰';
+  });
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('anx-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

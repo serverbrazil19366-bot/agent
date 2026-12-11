@@ -1,26 +1,16 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 – Page Not Found | Astra Nexora</title>
-<meta name="description" content="The page you&#x27;re looking for could not be found. Explore Astra Nexora&#x27;s website and discover our digital solutions.">
-<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061632">
-<link rel="canonical" href="https://www.astranexora.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Astra Nexora">
-<meta property="og:title" content="404 – Page Not Found | Astra Nexora">
-<meta property="og:description" content="The page you&#x27;re looking for could not be found. Explore Astra Nexora&#x27;s website and discover our digital solutions.">
-<meta property="og:url" content="https://www.astranexora.com/">
-<meta property="og:image" content="https://www.astranexora.com/img/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
-<link rel="apple-touch-icon" href="/img/brand/favicon-180.png">
+<meta name="description" content="The page you're looking for could not be found. Explore Astra Nexora's website and discover our digital solutions.">
+<title>404 – Page Not Found | Astra Nexora</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="form-endpoint" content="/api/forms">
 
 <style>
 :root{
@@ -426,8 +416,9 @@ h1,h2,h3,h4{
   scroll-behavior:auto!important;
  }
 }
+</style>
 
-
+<style>
 
 /* ASTRA NEXORA COMMON MASTER HEADER */
 .anx-header {
@@ -551,28 +542,28 @@ h1,h2,h3,h4{
 }
 
 </style>
-<link rel="stylesheet" href="/css/upgrade.css">
-
 </head>
-<body class="pg-404">
-<a class="skip" href="#main">Skip to content</a>
-<div class="nx-progress" aria-hidden="true"></div>
-<header class="nx-header" id="top">
- <div class="nx-bar">
-  <a class="nx-brand" href="/" aria-label="Astra Nexora, home"><img src="/img/brand/an-logo.webp" width="150" height="62" alt="Astra Nexora, the next era in digital marketing"></a>
-  <button class="nx-toggle" type="button" aria-expanded="false" aria-controls="nx-nav" aria-label="Open menu">Menu</button>
-  <nav class="nx-nav" id="nx-nav" aria-label="Main navigation">
-   <a href="/">Home</a><a href="/solutions/">Solutions</a><a href="/products/">Products</a><a href="/marketplace/">Marketplace</a><a href="/digital-store/">Digital Store</a><a href="/developers/">Developers</a><a href="/insights/">Insights</a><a href="/about/">About</a>
-   <a class="nx-login" href="/login" data-account>Sign in</a>
-   <a class="nx-cta" href="/contact/">Let&rsquo;s Talk</a>
-  </nav>
- </div>
-</header>
 
+<body>
+
+<!-- HEADER -->
+
+<header class="anx-header">
+  <div class="anx-nav">
+    <a class="anx-logo" href="/" aria-label="Astra Nexora Home">
+      <img src="/site/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+    </a>
+    <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="anx-links" aria-label="Main navigation">
+      <a href="/">Home</a><a href="/solutions">Solutions</a><a href="/products">Products</a><a href="/marketplace">Marketplace</a><a href="/digital-store">Digital Store</a><a href="/developers">Developers</a><a href="/insights">Insights</a><a href="/about">About</a>
+      <a class="anx-cta" href="/#contact">Let's Talk ↗</a>
+    </nav>
+  </div>
+</header>
 
 <!-- 404 MAIN -->
 
-<main id="main">
+<main>
  <section class="error-section">
 
   <div class="orbit"></div>
@@ -605,10 +596,19 @@ h1,h2,h3,h4{
     <div class="error-actions">
 
      <a href="/" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+       <path d="m3 10 9-7 9 7"/>
+       <path d="M5 9v12h14V9"/>
+       <path d="M9 21v-8h6v8"/>
+      </svg>
       Back to Homepage
      </a>
 
      <button class="btn btn-secondary" id="goBack">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M19 12H5"/>
+       <path d="m12 19-7-7 7-7"/>
+      </svg>
       Go Back
      </button>
 
@@ -621,12 +621,12 @@ h1,h2,h3,h4{
     </p>
 
     <nav class="quick-links">
-     <a href="/solutions/">Solutions</a>
-     <a href="/products/">Products</a>
-     <a href="/marketplace/">Marketplace</a>
-     <a href="/digital-store/">Digital Store</a>
-     <a href="/about/">About Us</a>
-     <a href="/contact/">Contact</a>
+     <a href="/solutions">Solutions</a>
+     <a href="/products">Products</a>
+     <a href="/marketplace">Marketplace</a>
+     <a href="/digital-store">Digital Store</a>
+     <a href="/about">About Us</a>
+     <a href="/contact">Contact</a>
     </nav>
 
    </div>
@@ -637,44 +637,109 @@ h1,h2,h3,h4{
 
 <!-- FOOTER -->
 
+<footer class="footer">
+ <div class="container">
 
+  <div class="footer-top">
 
+   <a class="footer-logo" href="/">
+    <img src="/site/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+   </a>
 
-<footer class="nx-footer">
- <div class="nx-fwrap">
-  <div class="nx-fgrid">
-   <div class="nx-fbrand">
-    <a href="/" aria-label="Astra Nexora, home"><img src="/img/brand/an-logo-white.webp" width="190" height="60" alt="Astra Nexora" loading="lazy"></a>
-    <p>Digital marketing, websites, automation and software, built from Ramanathapuram, Tamil Nadu.</p>
-    <div class="nx-social">
-     <a href="https://wa.me/918838417707" target="_blank" rel="noopener">WhatsApp</a>
-     <a href="mailto:info.astranexora@gmail.com">Email</a>
-     <a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-   </div>
-   <div class="nx-fcol"><h4>Explore</h4>
-    <a href="/">Home</a><a href="/solutions/">Solutions</a><a href="/products/">Products</a><a href="/marketplace/">Marketplace</a><a href="/digital-store/">Digital Store</a></div>
-   <div class="nx-fcol"><h4>Company</h4>
-    <a href="/about/">About</a><a href="/developers/">Developers</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a></div>
-   <div class="nx-fcol"><h4>Services</h4>
-    <a href="/services/web-development">Web Development</a><a href="/services/digital-marketing">Digital Marketing</a><a href="/services/automation">Automation</a><a href="/services/portfolio-websites">Portfolio Websites</a><a href="/services/hosting-domain">Hosting &amp; Domain</a></div>
-   <div class="nx-fcol"><h4>Platform</h4>
-    <a href="/projects/submit">Submit a project</a><a href="/freelancers">Find freelancers</a><a href="/become-a-freelancer">Become a freelancer</a><a href="/login">Sign in</a></div>
-   <div class="nx-fcol"><h4>Legal</h4>
-    <a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a><a href="/policies/refund-policy">Refund Policy</a><a href="/policies/seller-policy">Seller Policy</a><a href="/policies/freelancer-policy">Freelancer Policy</a></div>
-   <div class="nx-fcol"><h4>Contact</h4>
-    <a href="mailto:info.astranexora@gmail.com">info.astranexora@gmail.com</a>
-    <a href="https://wa.me/918838417707" target="_blank" rel="noopener">WhatsApp: +91 88384 17707</a>
-    <span>Ramanathapuram, Tamil Nadu, India</span></div>
+   <p class="footer-message">
+    Bringing digital thinking, creative strategy and emerging
+    technology together to help businesses move forward.
+   </p>
+
+   <nav class="footer-links">
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms & Conditions</a>
+    <a href="/contact">Contact</a>
+   </nav>
+
   </div>
-  <div class="nx-fbottom">
-   <span>&copy; <span id="year">2026</span> Astra Nexora. All rights reserved.</span>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
    <span>Strategy. Creativity. Technology.</span>
   </div>
+
  </div>
 </footer>
-<a class="nx-wa" href="https://wa.me/918838417707?text=Hi%20Astra%20Nexora%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 
-<script src="/js/app.js" defer></script>
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuButton=document.querySelector('.anx-menu-btn');
+const nav=document.querySelector('.anx-links');
+
+menuButton.addEventListener('click',()=>{
+ const open=nav.classList.toggle('open');
+ menuButton.textContent=open?'✕':'☰';
+ menuButton.setAttribute('aria-expanded',String(open));
+});
+
+nav.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
+ });
+});
+
+/* GO BACK */
+
+document.getElementById('goBack').addEventListener('click',()=>{
+ if(window.history.length>1){
+  window.history.back();
+ }else{
+  window.location.href='/';
+ }
+});
+
+/* FOOTER YEAR */
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ESCAPE KEY */
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+  nav.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
+ }
+});
+
+</script>
+
+
+<script>
+(function () {
+  const header = document.querySelector('.anx-header');
+  if (!header || header.dataset.menuReady) return;
+  header.dataset.menuReady = 'true';
+
+  const button = header.querySelector('.anx-menu-btn');
+  const nav = header.querySelector('.anx-links');
+
+  button.addEventListener('click', function () {
+    const open = nav.classList.toggle('anx-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '×' : '☰';
+  });
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('anx-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+<script src="/site/assets/forms.js" defer></script>
 </body>
 </html>

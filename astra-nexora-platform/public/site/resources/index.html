@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061632">
+<meta name="description" content="Explore practical business, digital marketing and technology resources from Astra Nexora.">
+<title>Resources | Astra Nexora</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#061632;
+ --blue:#075BFF;
+ --cyan:#08B9EF;
+ --white:#fff;
+ --soft:#F5F8FD;
+ --text:#101D35;
+ --body:#526078;
+ --line:#E6ECF4;
+ --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.14;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(42px,5.5vw,68px)}
+h2{font-size:clamp(30px,4vw,44px)}
+p{color:var(--body);line-height:1.8}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+.section{padding:90px 0}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue)}
+.gradient{background:linear-gradient(90deg,var(--blue),var(--cyan));background-clip:text;-webkit-background-clip:text;color:transparent}
+.section-head{max-width:700px;margin-bottom:40px}
+.section-head h2{margin:14px 0}
+.section-head p{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:40px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;border:1px solid var(--blue);transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #075bff30}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn-outline:hover{color:var(--blue);border-color:var(--blue)}
+
+/* HEADER */
+.anx-header{height:78px;position:sticky;top:0;z-index:9999;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 3px 18px rgba(6,22,50,.035)}
+.anx-nav{width:min(1440px,calc(100% - 70px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.anx-logo{width:155px;height:64px;display:flex;align-items:center;flex-shrink:0}
+.anx-logo img{width:100%;height:100%;object-fit:contain;object-position:left center}
+.anx-links{display:flex;align-items:center;gap:clamp(12px,1.7vw,23px)}
+.anx-links a{position:relative;font-size:12px;font-weight:700;color:#344158;white-space:nowrap;transition:.25s}
+.anx-links a:not(.anx-cta):after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:var(--blue);border-radius:4px;transition:width .25s}
+.anx-links a:hover,.anx-links a.anx-active{color:var(--blue)}
+.anx-links a:not(.anx-cta):hover:after{width:100%}
+.anx-links .anx-cta{background:var(--blue);color:#fff;padding:12px 19px;border-radius:40px}
+.anx-links .anx-cta:hover{background:#0648d8}
+.anx-menu-btn{display:none;width:42px;height:40px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
+
+/* HERO */
+.hero{background:linear-gradient(115deg,#F5F8FF 0%,#ECF4FF 58%,#F8FBFF 100%);padding:78px 0 85px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:55px;align-items:center}
+.hero-copy h1{margin:18px 0}
+.hero-copy p{max-width:520px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-note{margin-top:27px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#64738a}
+.hero-image{height:430px;width:100%;object-fit:cover;border-radius:18px}
+
+/* INTRO */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro-image{width:100%;height:390px;object-fit:cover;border-radius:17px}
+.intro-copy h2{margin:14px 0}
+.intro-copy p{font-size:14px}
+.intro-points{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;margin-top:25px}
+.intro-point{border-left:2px solid var(--blue);padding-left:12px;font-size:12px;font-weight:700;color:#344158}
+
+/* RESOURCE CATEGORIES */
+.categories{background:var(--soft)}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.category-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.25s}
+.category-card:hover{transform:translateY(-5px);border-color:#b8d0ff;box-shadow:0 15px 35px #06163210}
+.category-card img{width:100%;height:195px;object-fit:cover}
+.category-content{padding:23px}
+.category-content h3{font-size:20px;margin-bottom:10px}
+.category-content p{font-size:13px;margin:0}
+.category-content a{display:inline-block;margin-top:16px;font-size:11px;font-weight:800;color:var(--blue)}
+
+/* RESOURCE FORMAT */
+.formats-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.formats-image{width:100%;height:390px;object-fit:cover;border-radius:17px}
+.formats-copy h2{margin:14px 0}
+.formats-copy p{font-size:14px}
+.format-list{margin-top:25px;display:grid;gap:18px}
+.format-item{border-bottom:1px solid var(--line);padding-bottom:15px}
+.format-item h3{font-size:16px;margin-bottom:6px}
+.format-item p{font-size:12px;margin:0}
+
+/* RESOURCE PRINCIPLES */
+.principles{background:#f5f8fd}
+.principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.principle-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:27px;min-height:190px}
+.principle-card h3{font-size:19px;margin:15px 0 10px}
+.principle-card p{font-size:12px;margin:0}
+.principle-number{font-family:'Space Grotesk';font-size:12px;color:var(--blue);font-weight:700;letter-spacing:1px}
+
+/* REQUEST */
+.request{background:var(--navy);color:#fff;padding:75px 0}
+.request-grid{display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center}
+.request h2{color:#fff;margin:13px 0}
+.request p{color:#afbdd2;font-size:14px;max-width:650px;margin:0}
+.request .eyebrow{color:#54bfff}
+
+/* FAQ */
+.faq{background:#fff}
+.faq-list{max-width:850px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;background:none;border:0;text-align:left;font-family:'Space Grotesk';font-size:16px;font-weight:600;color:var(--text);cursor:pointer}
+.faq-question span{font-size:21px;color:var(--blue);transition:transform .2s}
+.faq-answer{display:none;padding:0 35px 20px 0}
+.faq-answer p{font-size:13px;margin:0}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* FOOTER */
+.footer{background:#061632;color:#fff;padding:65px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:45px;padding-bottom:45px}
+.footer-logo{display:inline-block;width:190px}
+.footer-logo img{width:100%;height:auto;object-fit:contain}
+.footer-about p{max-width:300px;color:#aebbd0;font-size:12px;line-height:1.8;margin-top:18px}
+.footer-col{display:flex;flex-direction:column;gap:13px}
+.footer-col h4{font-size:13px;color:#fff;margin:4px 0 7px}
+.footer-col a{font-size:12px;color:#aebbd0;transition:.2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #ffffff20;padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#9eacc1;font-size:11px}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+ .anx-nav{width:calc(100% - 40px)}
+ .anx-links{gap:12px}
+ .anx-links a{font-size:11px}
+ .anx-logo{width:130px}
+ .hero-grid{gap:30px}
+ .footer-grid{gap:25px}
+}
+@media(max-width:820px){
+ .anx-menu-btn{display:block}
+ .anx-links{display:none;position:absolute;top:78px;left:0;right:0;padding:20px 25px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 15px 25px #06163210;flex-direction:column;align-items:stretch;gap:0}
+ .anx-links.anx-open{display:flex}
+ .anx-links a{padding:13px 5px;font-size:13px}
+ .anx-links a:after{display:none}
+ .anx-links .anx-cta{text-align:center;margin-top:10px}
+ .hero-grid,.intro-grid,.formats-grid{grid-template-columns:1fr;gap:32px}
+ .hero-image{height:360px}
+ .category-grid{grid-template-columns:1fr 1fr}
+ .principle-grid{grid-template-columns:1fr 1fr}
+ .request-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .container{width:calc(100% - 34px)}
+ .section{padding:65px 0}
+ .anx-nav{width:calc(100% - 30px)}
+ .anx-logo{width:125px}
+ .hero{padding:55px 0}
+ .hero-copy h1{font-size:42px}
+ .hero-copy p{font-size:14px}
+ .hero-actions{flex-direction:column}
+ .hero-actions .btn{width:100%}
+ .hero-image{height:270px}
+ .intro-image,.formats-image{height:270px}
+ .intro-points{grid-template-columns:1fr}
+ .category-grid,.principle-grid{grid-template-columns:1fr}
+ .category-card img{height:205px}
+ .request{padding:60px 0}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
+ .footer-about{grid-column:1/-1}
+ .footer-logo{width:165px}
+ .footer-bottom{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="anx-header">
+ <div class="anx-nav">
+  <a class="anx-logo" href="/" aria-label="Astra Nexora Home">
+   <img src="/site/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+  </a>
+
+  <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="anx-links" aria-label="Main navigation">
+   <a href="/">Home</a>
+   <a href="/solutions">Solutions</a>
+   <a href="/products">Products</a>
+   <a href="/marketplace">Marketplace</a>
+   <a href="/digital-store">Digital Store</a>
+   <a href="/developers">Developers</a>
+   <a href="/insights">Insights</a>
+   <a href="/about">About</a>
+   <a class="anx-cta" href="/#contact">Let's Talk ↗</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <span class="eyebrow">ASTRA NEXORA · RESOURCES</span>
+
+   <h1>
+    Knowledge that<br>
+    <span class="gradient">moves you forward.</span>
+   </h1>
+
+   <p>
+    Explore practical knowledge, useful guides and learning
+    materials designed to help businesses and professionals
+    navigate the digital world with greater clarity.
+   </p>
+
+   <div class="hero-actions">
+    <a class="btn" href="#resource-categories">Explore Resources ↗</a>
+    <a class="btn btn-outline" href="/insights">Read Insights</a>
+   </div>
+
+   <div class="hero-note">LEARN · EXPLORE · APPLY</div>
+  </div>
+
+  <img class="hero-image"
+   src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1500&q=85"
+   alt="Professional exploring learning materials and business resources"
+   fetchpriority="high">
+ </div>
+</section>
+
+<!-- INTRO -->
+<section class="section">
+ <div class="container intro-grid">
+  <img class="intro-image"
+   src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+   alt="Modern workspace for learning and planning"
+   loading="lazy">
+
+  <div class="intro-copy">
+   <span class="eyebrow">THE RESOURCE HUB</span>
+
+   <h2>
+    Useful knowledge.<br>
+    <span class="gradient">Practical application.</span>
+   </h2>
+
+   <p>
+    The digital landscape keeps evolving. Having access to
+    relevant information and practical learning materials
+    can help people make better decisions.
+   </p>
+
+   <p>
+    The Astra Nexora Resources hub is designed to bring
+    together educational materials, practical guides,
+    templates and useful references in one place.
+   </p>
+
+   <div class="intro-points">
+    <div class="intro-point">Practical learning materials</div>
+    <div class="intro-point">Business-focused guides</div>
+    <div class="intro-point">Digital knowledge</div>
+    <div class="intro-point">Useful references</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- RESOURCE CATEGORIES -->
+<section class="section categories" id="resource-categories">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">EXPLORE BY CATEGORY</span>
+   <h2>
+    Find resources for<br>
+    <span class="gradient">what you're building.</span>
+   </h2>
+   <p>
+    Explore the resource areas planned for the Astra Nexora
+    knowledge hub. Each category can grow as new materials
+    are published.
+   </p>
+  </div>
+
+  <div class="category-grid">
+
+   <article class="category-card">
+    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85"
+     alt="Business planning documents and workspace" loading="lazy">
+    <div class="category-content">
+     <h3>Business Resources</h3>
+     <p>Practical references for business planning, operations, growth and decision-making.</p>
+     <a href="#resource-request">Explore this category ↗</a>
+    </div>
+   </article>
+
+   <article class="category-card">
+    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85"
+     alt="Digital marketing analytics on a laptop" loading="lazy">
+    <div class="category-content">
+     <h3>Digital Marketing</h3>
+     <p>Learning materials covering digital marketing, online visibility and marketing strategy.</p>
+     <a href="#resource-request">Explore this category ↗</a>
+    </div>
+   </article>
+
+   <article class="category-card">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85"
+     alt="Technology hardware and electronics" loading="lazy">
+    <div class="category-content">
+     <h3>Technology Guides</h3>
+     <p>Technology explainers, digital tools and practical technical references.</p>
+     <a href="#resource-request">Explore this category ↗</a>
+    </div>
+   </article>
+
+   <article class="category-card">
+    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=85"
+     alt="Notebook and planning materials" loading="lazy">
+    <div class="category-content">
+     <h3>Templates & Checklists</h3>
+     <p>Organised formats and planning resources for everyday business workflows.</p>
+     <a href="#resource-request">Explore this category ↗</a>
+    </div>
+   </article>
+
+   <article class="category-card">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+     alt="Online learning and digital education" loading="lazy">
+    <div class="category-content">
+     <h3>Learning Materials</h3>
+     <p>Educational content and tutorials for developing useful digital skills.</p>
+     <a href="#resource-request">Explore this category ↗</a>
+    </div>
+   </article>
+
+   <article class="category-card">
+    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=85"
+     alt="Team collaborating on a project" loading="lazy">
+    <div class="category-content">
+     <h3>Business Toolkits</h3>
+     <p>Curated resources to support workflows, project organisation and business activities.</p>
+     <a href="#resource-request">Explore this category ↗</a>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- FORMATS -->
+<section class="section">
+ <div class="container formats-grid">
+
+  <img class="formats-image"
+   src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1200&q=85"
+   alt="Learning and research materials on a desk"
+   loading="lazy">
+
+  <div class="formats-copy">
+   <span class="eyebrow">HOW YOU CAN LEARN</span>
+   <h2>
+    Different formats.<br>
+    <span class="gradient">One learning destination.</span>
+   </h2>
+
+   <p>
+    Resources can be organised in different formats so visitors
+    can access information in a way that suits their needs.
+   </p>
+
+   <div class="format-list">
+    <div class="format-item">
+     <h3>Guides & eBooks</h3>
+     <p>Detailed reference materials covering useful business and digital topics.</p>
+    </div>
+
+    <div class="format-item">
+     <h3>Templates & Worksheets</h3>
+     <p>Structured documents designed to support planning and execution.</p>
+    </div>
+
+    <div class="format-item">
+     <h3>Tutorials & Learning</h3>
+     <p>Step-by-step educational material for understanding tools and processes.</p>
+    </div>
+
+    <div class="format-item">
+     <h3>Checklists & Reference Sheets</h3>
+     <p>Quick-reference materials for everyday tasks and workflows.</p>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="section principles">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">OUR APPROACH</span>
+   <h2>
+    Resources with<br>
+    <span class="gradient">a clear purpose.</span>
+   </h2>
+   <p>
+    The goal is to make the resource hub useful, organised
+    and relevant to the people who visit it.
+   </p>
+  </div>
+
+  <div class="principle-grid">
+   <article class="principle-card">
+    <span class="principle-number">01 / RELEVANCE</span>
+    <h3>Useful Information</h3>
+    <p>Keep materials focused on real topics, practical needs and relevant learning.</p>
+   </article>
+
+   <article class="principle-card">
+    <span class="principle-number">02 / CLARITY</span>
+    <h3>Easy to Understand</h3>
+    <p>Present information in a clear format that visitors can follow and apply.</p>
+   </article>
+
+   <article class="principle-card">
+    <span class="principle-number">03 / ACCESSIBILITY</span>
+    <h3>Organised Access</h3>
+    <p>Arrange materials by category and format so useful information is easier to find.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- REQUEST RESOURCE -->
+<section class="request" id="resource-request">
+ <div class="container request-grid">
+  <div>
+   <span class="eyebrow">LOOKING FOR SOMETHING SPECIFIC?</span>
+   <h2>Have a resource in mind?</h2>
+   <p>
+    Looking for a particular guide, template or learning material?
+    Get in touch with Astra Nexora and tell us what would be useful
+    for your work.
+   </p>
+  </div>
+
+  <a class="btn" href="/#contact">Contact Us ↗</a>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+   <h2>Resources <span class="gradient">FAQs.</span></h2>
+   <p>Quick answers about the Astra Nexora resource hub.</p>
+  </div>
+
+  <div class="faq-list">
+
+   <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+     What can I find in the Resources section?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      The resource hub is intended for business guides,
+      digital marketing materials, technology references,
+      templates, checklists and learning content.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+     Is the Resources page the same as Insights?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      No. Insights focuses on articles and perspectives.
+      Resources is intended for practical materials such as
+      guides, templates, tutorials and reference documents.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+     Can I request a specific resource?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      Yes. You can contact Astra Nexora and describe the
+      guide, template or learning material you are looking for.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+     Are downloadable resources available now?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      Downloadable materials will be added as they are prepared
+      and published. This page currently introduces the resource
+      categories rather than advertising unpublished downloads.
+     </p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+
+   <div class="footer-about">
+    <a class="footer-logo" href="/">
+     <img src="/site/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+    </a>
+    <p>
+     Bringing digital thinking, creative strategy and emerging
+     technology together to help businesses move forward.
+    </p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="/">Home</a>
+    <a href="/solutions">Solutions</a>
+    <a href="/products">Products</a>
+    <a href="/marketplace">Marketplace</a>
+    <a href="/digital-store">Digital Store</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Company</h4>
+    <a href="/about">About Us</a>
+    <a href="/developers">Developers</a>
+    <a href="/insights">Insights</a>
+    <a href="/#contact">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Connect</h4>
+    <a href="/#contact">Contact Astra Nexora ↗</a>
+    <a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
+   <span>Strategy. Creativity. Technology.</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+(function(){
+ const header=document.querySelector('.anx-header');
+ const button=header.querySelector('.anx-menu-btn');
+ const nav=header.querySelector('.anx-links');
+
+ button.addEventListener('click',function(){
+  const open=nav.classList.toggle('anx-open');
+  button.setAttribute('aria-expanded',String(open));
+  button.textContent=open?'×':'☰';
+ });
+
+ nav.querySelectorAll('a').forEach(function(link){
+  link.addEventListener('click',function(){
+   nav.classList.remove('anx-open');
+   button.setAttribute('aria-expanded','false');
+   button.textContent='☰';
+  });
+ });
+})();
+
+/* FAQ ACCORDION */
+document.querySelectorAll('.faq-question').forEach(function(button){
+ button.addEventListener('click',function(){
+  const item=button.closest('.faq-item');
+  const open=item.classList.toggle('open');
+  button.setAttribute('aria-expanded',String(open));
+ });
+});
+
+/* FOOTER YEAR */
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+<script src="/site/assets/forms.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Join the Astra Nexora developer ecosystem. Showcase your skills, connect with professionals and explore technology collaboration opportunities.">
+<meta name="theme-color" content="#061632">
+<title>Developers | Astra Nexora</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#061632;
+ --blue:#075BFF;
+ --cyan:#08B9EF;
+ --white:#fff;
+ --soft:#F5F8FD;
+ --text:#101D35;
+ --body:#526078;
+ --line:#E6ECF4;
+ --max:1200px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:white}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+img{max-width:100%;display:block}
+
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+
+h1,h2,h3,h4{
+ font-family:'Space Grotesk',sans-serif;
+ line-height:1.15;
+ letter-spacing:-.035em;
+ margin:0;
+}
+h1{font-size:clamp(43px,6vw,70px)}
+h2{font-size:clamp(31px,4vw,45px)}
+p{color:var(--body);line-height:1.8}
+
+.gradient{
+ background:linear-gradient(90deg,var(--blue),var(--cyan));
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.eyebrow{
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ text-transform:uppercase;
+ color:var(--blue);
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:14px 22px;
+ border-radius:40px;
+ background:var(--blue);
+ color:white;
+ font-size:13px;
+ font-weight:700;
+ border:1px solid var(--blue);
+ transition:.25s;
+ cursor:pointer;
+}
+.btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 28px #075bff30;
+}
+.btn-light{
+ background:white;
+ color:var(--navy);
+ border-color:var(--line);
+}
+.btn-light:hover{color:var(--blue);border-color:var(--blue)}
+.section{padding:90px 0}
+.section-head{max-width:730px;margin-bottom:40px}
+.section-head h2{margin:14px 0}
+.section-head p{font-size:14px}
+
+/* HEADER */
+
+.header{
+ height:78px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:#ffffffef;
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+.logo{
+ width:155px;
+ height:64px;
+ display:flex;
+ align-items:center;
+ flex-shrink:0;
+}
+.logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:clamp(12px,1.7vw,23px);
+}
+.nav-links a{
+ font-size:12px;
+ font-weight:700;
+ color:#344158;
+ white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.nav-links .nav-cta{
+ background:var(--blue);
+ color:white;
+ padding:12px 19px;
+ border-radius:40px;
+}
+.menu-btn{
+ display:none;
+ border:1px solid var(--line);
+ background:white;
+ border-radius:9px;
+ padding:8px 12px;
+ font-size:21px;
+}
+
+/* HERO */
+
+.hero{
+ padding:80px 0;
+ background:linear-gradient(120deg,#F6F9FF,#ECF5FF);
+ overflow:hidden;
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1fr .95fr;
+ align-items:center;
+ gap:55px;
+}
+.hero-copy h1{margin:18px 0}
+.hero-copy p{max-width:560px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-visual{position:relative}
+.hero-image{
+ width:100%;
+ height:420px;
+ object-fit:cover;
+ border-radius:22px;
+ box-shadow:0 25px 70px #06163220;
+}
+.hero-caption{
+ position:absolute;
+ left:22px;
+ right:22px;
+ bottom:22px;
+ padding:20px;
+ background:#061632bd;
+ backdrop-filter:blur(10px);
+ border-radius:14px;
+ color:white;
+}
+.hero-caption small{
+ color:#8ce8ff;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+.hero-caption h3{font-size:23px;margin-top:7px}
+
+/* TRUST STRIP */
+
+.trust-strip{border-bottom:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.trust-item{
+ padding:25px 15px;
+ text-align:center;
+ border-right:1px solid var(--line);
+}
+.trust-item:last-child{border:0}
+.trust-item strong{
+ display:block;
+ font-family:'Space Grotesk';
+ font-size:16px;
+}
+.trust-item span{
+ display:block;
+ font-size:11px;
+ color:var(--body);
+ margin-top:5px;
+}
+
+/* INTRO */
+
+.intro-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:60px;
+ align-items:center;
+}
+.intro-image{
+ width:100%;
+ height:410px;
+ object-fit:cover;
+ border-radius:20px;
+}
+.intro-copy h2{margin:14px 0}
+.intro-copy p{font-size:14px}
+.intro-points{display:grid;gap:14px;margin-top:25px}
+.intro-point{
+ border-left:3px solid var(--blue);
+ padding:4px 0 4px 15px;
+}
+.intro-point strong{font-size:13px}
+.intro-point p{font-size:12px;margin:5px 0 0}
+
+/* CATEGORIES */
+
+.category-section{background:var(--soft)}
+.category-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.category-card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:16px;
+ overflow:hidden;
+ transition:.3s;
+}
+.category-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 18px 45px #06163212;
+ border-color:#c8d9ff;
+}
+.category-card img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+}
+.category-content{padding:22px}
+.category-content h3{font-size:19px;margin-bottom:9px}
+.category-content p{font-size:12px;margin:0}
+
+/* BENEFITS */
+
+.benefit-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.benefit-card{
+ padding:27px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:white;
+ transition:.25s;
+}
+.benefit-card:hover{
+ border-color:var(--blue);
+ transform:translateY(-4px);
+}
+.benefit-number{
+ font-family:'Space Grotesk';
+ font-size:28px;
+ color:var(--blue);
+ font-weight:700;
+ margin-bottom:18px;
+}
+.benefit-card h3{font-size:18px;margin-bottom:9px}
+.benefit-card p{font-size:12px;margin:0}
+
+/* PROCESS */
+
+.process-section{
+ background:var(--navy);
+ color:white;
+}
+.process-section .section-head p{color:#bdcce0}
+.process-section .eyebrow{color:#7de3ff}
+.process-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+.process-card{
+ border:1px solid #ffffff20;
+ background:#ffffff09;
+ padding:25px;
+ border-radius:15px;
+}
+.process-number{
+ font-family:'Space Grotesk';
+ font-size:30px;
+ color:#55cfff;
+ font-weight:700;
+ margin-bottom:20px;
+}
+.process-card h3{font-size:17px;margin-bottom:10px}
+.process-card p{font-size:12px;color:#bdcce0;margin:0}
+
+/* COLLABORATION */
+
+.collab-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+.collab-image{
+ height:390px;
+ width:100%;
+ object-fit:cover;
+ border-radius:20px;
+}
+.collab-copy h2{margin:14px 0}
+.collab-copy p{font-size:14px}
+.collab-list{display:grid;gap:14px;margin:25px 0}
+.collab-list div{
+ font-size:13px;
+ font-weight:700;
+}
+.collab-list span{color:var(--blue);margin-right:10px}
+
+/* REGISTRATION */
+
+.join-section{
+ background:linear-gradient(120deg,#F6F9FF,#EDF5FF);
+}
+.join-layout{
+ display:grid;
+ grid-template-columns:.85fr 1.15fr;
+ gap:55px;
+ align-items:start;
+}
+.join-copy{position:sticky;top:110px}
+.join-copy h2{margin:14px 0}
+.join-copy p{font-size:14px}
+.join-image{
+ width:100%;
+ height:250px;
+ object-fit:cover;
+ border-radius:16px;
+ margin-top:25px;
+}
+.join-form{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:32px;
+ box-shadow:0 15px 45px #06163208;
+}
+.form-heading{margin-bottom:25px}
+.form-heading h3{font-size:24px;margin-bottom:8px}
+.form-heading p{font-size:12px;margin:0}
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+.form-group{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ margin-bottom:17px;
+}
+.form-group.full{grid-column:1/-1}
+.form-group label{
+ font-size:11px;
+ font-weight:800;
+ color:#344158;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+ width:100%;
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:13px 14px;
+ outline:none;
+ font-size:12px;
+ color:var(--text);
+ background:white;
+ transition:.2s;
+}
+.form-group textarea{min-height:110px;resize:vertical}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--blue)}
+.form-note{
+ font-size:10px;
+ color:var(--body);
+ line-height:1.6;
+ margin:13px 0 18px;
+}
+.form-submit{width:100%;border:0}
+.form-status{
+ display:none;
+ padding:13px;
+ border-radius:9px;
+ background:#edf8ff;
+ color:#075BFF;
+ font-size:12px;
+ margin-top:15px;
+ line-height:1.6;
+}
+
+/* FAQ */
+
+.faq-section{background:white}
+.faq-list{max-width:850px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{
+ width:100%;
+ padding:21px 0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ border:0;
+ background:none;
+ text-align:left;
+ font-size:14px;
+ font-weight:800;
+ color:var(--text);
+ cursor:pointer;
+}
+.faq-question span{
+ font-size:22px;
+ color:var(--blue);
+ transition:.2s;
+}
+.faq-answer{display:none;padding:0 35px 18px 0}
+.faq-answer p{font-size:13px;margin:0}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* CTA */
+
+.cta{padding:85px 0}
+.cta-card{
+ display:grid;
+ grid-template-columns:1fr .9fr;
+ align-items:center;
+ gap:45px;
+ padding:50px;
+ border:1px solid #e1eaff;
+ border-radius:23px;
+ background:linear-gradient(120deg,#fff,#f0f6ff);
+}
+.cta-copy h2{margin:15px 0}
+.cta-copy p{font-size:14px}
+.cta-image{
+ width:100%;
+ height:320px;
+ overflow:hidden;
+ border-radius:17px;
+}
+.cta-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+/* FOOTER */
+
+.footer{
+ background:#041027;
+ color:white;
+ padding:60px 0 22px;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1fr;
+ gap:38px;
+ padding-bottom:40px;
+}
+.footer-logo{
+ width:175px;
+ height:70px;
+ display:flex;
+ align-items:center;
+ margin-bottom:15px;
+}
+.footer-logo img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:left;
+}
+.footer-about p{
+ font-size:12px;
+ color:#aab8ce;
+ max-width:280px;
+}
+.footer-col h4{font-size:13px;margin-bottom:17px}
+.footer-col a{
+ display:block;
+ font-size:12px;
+ color:#aab8ce;
+ margin:11px 0;
+}
+.footer-col a:hover{color:white}
+.footer-bottom{
+ border-top:1px solid #ffffff18;
+ padding-top:19px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ font-size:11px;
+ color:#91a2bc;
+}
+
+/* REVEAL */
+
+.reveal{
+ opacity:0;
+ transform:translateY(22px);
+ transition:.7s;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+ .nav-links{gap:11px}
+ .nav-links a{font-size:10px}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 36px)}
+ .header{height:72px}
+ .logo{width:145px;height:58px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:72px;
+  left:0;
+  right:0;
+  background:white;
+  padding:15px 22px 22px;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 20px 30px #06163212;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:14px;padding:12px 3px}
+ .nav-links .nav-cta{text-align:center;margin-top:8px}
+ .hero{padding:60px 0}
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero-image{height:300px}
+ .section{padding:70px 0}
+ .trust-grid{grid-template-columns:1fr}
+ .trust-item{border-right:0;border-bottom:1px solid var(--line)}
+ .trust-item:last-child{border:0}
+ .intro-grid,.collab-grid{grid-template-columns:1fr;gap:30px}
+ .intro-image,.collab-image{height:280px}
+ .benefit-grid{grid-template-columns:repeat(2,1fr)}
+ .join-layout{grid-template-columns:1fr;gap:30px}
+ .join-copy{position:static}
+ .cta-card{grid-template-columns:1fr;padding:30px 24px}
+ .cta-image{height:250px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .footer-about{grid-column:1/-1}
+}
+@media(max-width:520px){
+ h1{font-size:42px}
+ .hero-actions .btn{width:100%}
+ .category-grid,.benefit-grid,.process-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .form-group.full{grid-column:auto}
+ .join-form{padding:23px 18px}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-about{grid-column:auto}
+ .cta-card{padding:25px 20px}
+ .cta-copy h2{font-size:32px}
+}
+</style>
+
+<style>
+
+/* ASTRA NEXORA COMMON MASTER HEADER */
+.anx-header {
+  height: 78px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #E6ECF4;
+  box-shadow: 0 3px 18px rgba(6,22,50,.035);
+}
+.anx-nav {
+  width: min(1440px, calc(100% - 70px));
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.anx-logo {
+  width: 155px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.anx-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.anx-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 23px);
+}
+.anx-links a {
+  position: relative;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #344158;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .25s ease, transform .25s ease;
+}
+.anx-links a:not(.anx-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: #075BFF;
+  border-radius: 4px;
+  transition: width .25s ease;
+}
+.anx-links a:hover,
+.anx-links a.anx-active {
+  color: #075BFF;
+}
+.anx-links a:not(.anx-cta):hover::after,
+.anx-links a:not(.anx-cta).anx-active::after {
+  width: 100%;
+}
+.anx-links .anx-cta {
+  background: #075BFF;
+  color: #fff;
+  padding: 12px 19px;
+  border-radius: 40px;
+  box-shadow: 0 6px 16px rgba(7,91,255,.16);
+}
+.anx-links .anx-cta:hover {
+  background: #0648D8;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.anx-menu-btn {
+  display: none;
+  width: 42px;
+  height: 40px;
+  border: 1px solid #E6ECF4;
+  border-radius: 9px;
+  background: #fff;
+  color: #061632;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media(max-width:1050px) {
+  .anx-nav { width: calc(100% - 40px); }
+  .anx-menu-btn { display: block; }
+  .anx-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    padding: 14px 24px 22px;
+    background: #fff;
+    border-bottom: 1px solid #E6ECF4;
+    box-shadow: 0 18px 30px rgba(6,22,50,.10);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .anx-links.anx-open { display: flex; }
+  .anx-links a { font-size: 14px; padding: 12px 3px; }
+  .anx-links a::after { display: none; }
+  .anx-links .anx-cta { text-align: center; margin-top: 8px; }
+}
+@media(max-width:700px) {
+  .anx-header { height: 72px; }
+  .anx-nav { width: calc(100% - 36px); }
+  .anx-logo { width: 145px; height: 58px; }
+  .anx-links { top: 72px; }
+}
+
+</style>
+
+<style id="anx-reveal-visibility-fix">
+.reveal,
+.reveal.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="anx-header">
+  <div class="anx-nav">
+    <a class="anx-logo" href="../Home/index.html" aria-label="Astra Nexora Home">
+      <img src="../Home/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+    </a>
+    <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="anx-links" aria-label="Main navigation">
+      <a href="../Home/index.html">Home</a><a href="../Solutions/solutions.html">Solutions</a><a href="../Products/products.html">Products</a><a href="../Marketplace/marketplace.html">Marketplace</a><a href="../Digital Store/digital-store.html">Digital Store</a><a href="developers.html" class="anx-active" aria-current="page">Developers</a><a href="../Insights/insights.html">Insights</a><a href="../About/about.html">About</a>
+      <a class="anx-cta" href="../Home/index.html#contact">Let's Talk ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+ <div class="container hero-grid">
+
+  <div class="hero-copy reveal">
+   <span class="eyebrow">Astra Nexora Developer Network</span>
+
+   <h1>Build Together.<br><span class="gradient">Grow Together.</span></h1>
+
+   <p>
+    A space for developers, designers and technology professionals
+    to connect, showcase their capabilities and explore meaningful
+    collaboration opportunities.
+   </p>
+
+   <div class="hero-actions">
+    <a href="#join" class="btn">Join Developer Network ↗</a>
+    <a href="#categories" class="btn btn-light">Explore Specialisations</a>
+   </div>
+  </div>
+
+  <div class="hero-visual reveal">
+   <img
+    class="hero-image"
+    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85"
+    alt="Technology professionals collaborating"
+   >
+   <div class="hero-caption">
+    <small>CONNECT • CREATE • COLLABORATE</small>
+    <h3>Where Technology Talent Meets Opportunity.</h3>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- TRUST STRIP -->
+
+<section class="trust-strip">
+ <div class="container trust-grid">
+
+  <div class="trust-item">
+   <strong>Connect</strong>
+   <span>Meet technology professionals</span>
+  </div>
+
+  <div class="trust-item">
+   <strong>Showcase</strong>
+   <span>Present your skills and projects</span>
+  </div>
+
+  <div class="trust-item">
+   <strong>Collaborate</strong>
+   <span>Explore potential project opportunities</span>
+  </div>
+
+ </div>
+</section>
+
+<!-- INTRO -->
+
+<section class="section">
+ <div class="container intro-grid">
+
+  <div class="reveal">
+   <img
+    class="intro-image"
+    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85"
+    alt="Developers working together"
+    loading="lazy"
+   >
+  </div>
+
+  <div class="intro-copy reveal">
+   <span class="eyebrow">A Connected Ecosystem</span>
+   <h2>More Than a Developer Directory.</h2>
+
+   <p>
+    Astra Nexora aims to bring technology talent and innovative
+    thinking together. The developer network is designed as a
+    starting point for professionals who want to present their
+    work, connect with others and explore collaboration.
+   </p>
+
+   <p>
+    Whether you build websites, develop applications, create
+    intelligent systems or design digital experiences, your
+    expertise can contribute to meaningful projects.
+   </p>
+
+   <div class="intro-points">
+    <div class="intro-point">
+     <strong>Show Your Expertise</strong>
+     <p>Present your technical skills, experience and portfolio.</p>
+    </div>
+
+    <div class="intro-point">
+     <strong>Connect With Professionals</strong>
+     <p>Build connections across different technology specialisations.</p>
+    </div>
+
+    <div class="intro-point">
+     <strong>Explore Collaboration</strong>
+     <p>Express your interest in relevant project opportunities.</p>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- DEVELOPER CATEGORIES -->
+
+<section class="section category-section" id="categories">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Technology Specialisations</span>
+   <h2>Where Does Your <span class="gradient">Expertise Fit?</span></h2>
+   <p>
+    Connect through your area of expertise and discover different
+    technology disciplines within the ecosystem.
+   </p>
+  </div>
+
+  <div class="category-grid">
+
+   <article class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85" alt="Web development" loading="lazy">
+    <div class="category-content">
+     <h3>Web Development</h3>
+     <p>Frontend, backend, full-stack development, CMS and web applications.</p>
+    </div>
+   </article>
+
+   <article class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=85" alt="Mobile application development" loading="lazy">
+    <div class="category-content">
+     <h3>App Development</h3>
+     <p>Mobile applications, cross-platform development and app experiences.</p>
+    </div>
+   </article>
+
+   <article class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=85" alt="Artificial intelligence technology" loading="lazy">
+    <div class="category-content">
+     <h3>AI & Machine Learning</h3>
+     <p>AI applications, machine learning, intelligent systems and AI integrations.</p>
+    </div>
+   </article>
+
+   <article class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1559028006-448665bd7c7f?auto=format&fit=crop&w=1000&q=85" alt="UI UX design" loading="lazy">
+    <div class="category-content">
+     <h3>UI/UX Design</h3>
+     <p>User interface design, user experience, prototyping and product design.</p>
+    </div>
+   </article>
+
+   <article class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Automation and technology" loading="lazy">
+    <div class="category-content">
+     <h3>Automation & Integrations</h3>
+     <p>Workflow automation, APIs, integrations and process optimisation.</p>
+    </div>
+   </article>
+
+   <article class="category-card reveal">
+    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85" alt="Cloud and DevOps" loading="lazy">
+    <div class="category-content">
+     <h3>Cloud & DevOps</h3>
+     <p>Cloud infrastructure, deployment, server management and DevOps workflows.</p>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- BENEFITS -->
+
+<section class="section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Why Join Astra Nexora</span>
+   <h2>Build Your Presence in the <span class="gradient">Tech Ecosystem.</span></h2>
+   <p>
+    A professional space to make your work visible and open doors
+    to potential technology collaborations.
+   </p>
+  </div>
+
+  <div class="benefit-grid">
+
+   <article class="benefit-card reveal">
+    <div class="benefit-number">01</div>
+    <h3>Portfolio Visibility</h3>
+    <p>Showcase your skills, previous work, projects and technical capabilities through your developer profile.</p>
+   </article>
+
+   <article class="benefit-card reveal">
+    <div class="benefit-number">02</div>
+    <h3>Professional Connections</h3>
+    <p>Build connections with developers, designers, founders and technology professionals.</p>
+   </article>
+
+   <article class="benefit-card reveal">
+    <div class="benefit-number">03</div>
+    <h3>Project Collaboration</h3>
+    <p>Express your interest in relevant project opportunities and potential collaborations.</p>
+   </article>
+
+   <article class="benefit-card reveal">
+    <div class="benefit-number">04</div>
+    <h3>Cross-Disciplinary Work</h3>
+    <p>Explore opportunities to work alongside professionals with different technical skill sets.</p>
+   </article>
+
+   <article class="benefit-card reveal">
+    <div class="benefit-number">05</div>
+    <h3>Professional Growth</h3>
+    <p>Expand your experience by engaging with new ideas, projects and technology discussions.</p>
+   </article>
+
+   <article class="benefit-card reveal">
+    <div class="benefit-number">06</div>
+    <h3>Showcase Your Ideas</h3>
+    <p>Present your own concepts, experiments and technology projects to the ecosystem.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="section process-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Getting Started</span>
+   <h2>How the Developer Network Works.</h2>
+   <p>
+    A simple process to introduce your expertise and explore
+    opportunities within the Astra Nexora ecosystem.
+   </p>
+  </div>
+
+  <div class="process-grid">
+
+   <article class="process-card reveal">
+    <div class="process-number">01</div>
+    <h3>Register</h3>
+    <p>Submit your basic information, technical specialisation and professional details.</p>
+   </article>
+
+   <article class="process-card reveal">
+    <div class="process-number">02</div>
+    <h3>Profile Review</h3>
+    <p>Your submitted information can be reviewed before profile activation or further communication.</p>
+   </article>
+
+   <article class="process-card reveal">
+    <div class="process-number">03</div>
+    <h3>Connect</h3>
+    <p>Explore relevant connections and share your interest in potential collaborations.</p>
+   </article>
+
+   <article class="process-card reveal">
+    <div class="process-number">04</div>
+    <h3>Collaborate</h3>
+    <p>Discuss suitable opportunities and determine project requirements and next steps.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- COLLABORATION -->
+
+<section class="section">
+ <div class="container collab-grid">
+
+  <div class="collab-copy reveal">
+   <span class="eyebrow">Built Around Collaboration</span>
+   <h2>Great Technology Is Built by People Who Work Together.</h2>
+
+   <p>
+    Different ideas and skill sets can create better digital
+    experiences. Astra Nexora encourages collaboration across
+    technology, design, automation and digital product development.
+   </p>
+
+   <p>
+    Developers can introduce their expertise, share portfolio
+    links and indicate the types of projects they are interested in.
+   </p>
+
+   <div class="collab-list">
+    <div><span>✓</span>Websites and digital platforms</div>
+    <div><span>✓</span>Software and application development</div>
+    <div><span>✓</span>AI and automation solutions</div>
+    <div><span>✓</span>Product design and technology projects</div>
+   </div>
+
+   <a href="#join" class="btn">Introduce Yourself ↗</a>
+  </div>
+
+  <div class="reveal">
+   <img
+    class="collab-image"
+    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+    alt="Technology team collaboration"
+    loading="lazy"
+   >
+  </div>
+
+ </div>
+</section>
+
+<!-- REGISTRATION -->
+
+<section class="section join-section" id="join">
+ <div class="container join-layout">
+
+  <div class="join-copy reveal">
+   <span class="eyebrow">Become a Developer Network Member</span>
+   <h2>Let's Build Something <span class="gradient">Meaningful.</span></h2>
+
+   <p>
+    Tell us about yourself, your technical expertise and the kind
+    of work you are interested in. Submit your details to express
+    interest in joining the Astra Nexora developer network.
+   </p>
+
+   <img
+    class="join-image"
+    src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85"
+    alt="Developers working together"
+    loading="lazy"
+   >
+  </div>
+
+  <form class="join-form reveal" id="developerForm">
+
+   <div class="form-heading">
+    <h3>Developer Registration</h3>
+    <p>Share your details to introduce yourself to Astra Nexora.</p>
+   </div>
+
+   <div class="form-grid">
+
+    <div class="form-group">
+     <label for="fullName">Full Name *</label>
+     <input type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+    </div>
+
+    <div class="form-group">
+     <label for="email">Email Address *</label>
+     <input type="email" id="email" name="email" placeholder="you@example.com" required>
+    </div>
+
+    <div class="form-group">
+     <label for="phone">Phone Number *</label>
+     <input type="tel" id="phone" name="phone" placeholder="Your contact number" required>
+    </div>
+
+    <div class="form-group">
+     <label for="location">Location *</label>
+     <input type="text" id="location" name="location" placeholder="City, Country" required>
+    </div>
+
+    <div class="form-group">
+     <label for="role">Professional Role *</label>
+     <select id="role" name="role" required>
+      <option value="">Select your role</option>
+      <option>Frontend Developer</option>
+      <option>Backend Developer</option>
+      <option>Full Stack Developer</option>
+      <option>Mobile App Developer</option>
+      <option>AI / ML Developer</option>
+      <option>UI/UX Designer</option>
+      <option>Automation Specialist</option>
+      <option>Cloud / DevOps Engineer</option>
+      <option>Other</option>
+     </select>
+    </div>
+
+    <div class="form-group">
+     <label for="experience">Experience Level *</label>
+     <select id="experience" name="experience" required>
+      <option value="">Select experience</option>
+      <option>Student / Learning</option>
+      <option>Fresher</option>
+      <option>Less than 2 years</option>
+      <option>2–5 years</option>
+      <option>5–8 years</option>
+      <option>8+ years</option>
+     </select>
+    </div>
+
+    <div class="form-group full">
+     <label for="skills">Technical Skills *</label>
+     <input type="text" id="skills" name="skills" placeholder="e.g. React, Node.js, Python, WordPress" required>
+    </div>
+
+    <div class="form-group full">
+     <label for="portfolio">Portfolio / Website URL</label>
+     <input type="url" id="portfolio" name="portfolio" placeholder="https://yourportfolio.com">
+    </div>
+
+    <div class="form-group full">
+     <label for="github">GitHub / LinkedIn URL</label>
+     <input type="url" id="github" name="github" placeholder="https://github.com/yourprofile">
+    </div>
+
+    <div class="form-group full">
+     <label for="interest">What type of collaboration interests you? *</label>
+     <select id="interest" name="interest" required>
+      <option value="">Select an interest</option>
+      <option>Freelance Projects</option>
+      <option>Project-Based Collaboration</option>
+      <option>Long-Term Collaboration</option>
+      <option>Technology Partnerships</option>
+      <option>Learning and Networking</option>
+      <option>Open to Opportunities</option>
+     </select>
+    </div>
+
+    <div class="form-group full">
+     <label for="message">Tell Us About Yourself *</label>
+     <textarea id="message" name="message" placeholder="Introduce yourself, your experience and the projects you enjoy working on..." required></textarea>
+    </div>
+
+   </div>
+
+   <p class="form-note">
+    By submitting this form, you agree that Astra Nexora may use
+    the information provided to review your developer network
+    registration and contact you about relevant opportunities.
+   </p>
+
+   <button type="submit" class="btn form-submit">Submit Registration ↗</button>
+
+   <div class="form-status" id="formStatus" role="status"></div>
+
+  </form>
+
+ </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section faq-section">
+ <div class="container">
+
+  <div class="section-head reveal">
+   <span class="eyebrow">Frequently Asked Questions</span>
+   <h2>Developer Network FAQs.</h2>
+   <p>Some common questions about joining and collaborating.</p>
+  </div>
+
+  <div class="faq-list reveal">
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Who can join the developer network?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Developers, designers, students, technology professionals and independent specialists interested in digital and technology projects can express their interest.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Do I need professional experience to register?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>No. Students, freshers and experienced professionals can submit their profiles. Please provide accurate details about your skills and experience.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Is registration a guarantee of paid projects?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>No. Registration expresses your interest in the developer network. Project availability, selection, commercial terms and collaboration arrangements will be discussed separately.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Can I join as a freelancer?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Yes. Independent developers and freelancers can submit their information and indicate their preferred collaboration model.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     Can I showcase my own projects?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Yes. You can include your portfolio, website, GitHub or professional profile links when submitting your registration.</p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     How will Astra Nexora contact me?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>Contact will be made using the email address or phone number you provide, subject to the registration and communication process.</p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="section" style="padding-top:0">
+ <div class="container">
+
+  <div class="cta-card reveal">
+
+   <div class="cta-copy">
+    <span class="eyebrow">YOUR NEXT CONNECTION STARTS HERE</span>
+    <h2>Have the Skills? Let's Put Them to Work.</h2>
+    <p>
+     Join the Astra Nexora developer network, introduce your
+     expertise and explore opportunities to create something
+     meaningful.
+    </p>
+    <a href="#join" class="btn">Join the Network ↗</a>
+   </div>
+
+   <div class="cta-image">
+    <img
+     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85"
+     alt="Professional team collaborating"
+     loading="lazy"
+    >
+   </div>
+
+  </div>
+
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div class="footer-about">
+    <a class="footer-logo" href="../Home/index.html">
+     <img src="../Home/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+    </a>
+    <p>
+     Bringing digital thinking, creative strategy and emerging
+     technology together to help businesses move forward.
+    </p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="../Home/index.html">Home</a>
+    <a href="../Solutions/solutions.html">Solutions</a>
+    <a href="../Products/products.html">Products</a>
+    <a href="../Marketplace/marketplace.html">Marketplace</a>
+    <a href="../Digital Store/digital-store.html">Digital Store</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Company</h4>
+    <a href="../About/about.html">About Us</a>
+    <a href="./developers.html">Developers</a>
+    <a href="../Insights/insights.html">Insights</a>
+    <a href="../Home/index.html#contact">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Connect</h4>
+    <a href="#join">Join Developer Network</a>
+    <a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="../Home/index.html#contact">Contact Us ↗</a>
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
+   <span>Strategy. Creativity. Technology.</span>
+  </div>
+
+ </div>
+</footer>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuButton=document.querySelector('.menu-btn');
+const nav=document.querySelector('.nav-links');
+
+menuButton.addEventListener('click',()=>{
+ const open=nav.classList.toggle('open');
+ menuButton.textContent=open?'✕':'☰';
+ menuButton.setAttribute('aria-expanded',String(open));
+});
+
+nav.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton.textContent='☰';
+  menuButton.setAttribute('aria-expanded','false');
+ });
+});
+
+/* FOOTER YEAR */
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll('.faq-question').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const item=button.closest('.faq-item');
+  item.classList.toggle('open');
+ });
+});
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+
+/* REGISTRATION FORM FRONTEND VALIDATION */
+
+const developerForm=document.getElementById('developerForm');
+const formStatus=document.getElementById('formStatus');
+
+developerForm.addEventListener('submit',event=>{
+ event.preventDefault();
+
+ if(!developerForm.checkValidity()){
+  developerForm.reportValidity();
+  return;
+ }
+
+ formStatus.style.display='block';
+ formStatus.textContent=
+  'Your form details are ready. Connect this form to your backend, database or CRM to receive and store developer registrations.';
+
+ formStatus.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+</script>
+
+
+<script>
+(function () {
+  const header = document.querySelector('.anx-header');
+  if (!header || header.dataset.menuReady) return;
+  header.dataset.menuReady = 'true';
+
+  const button = header.querySelector('.anx-menu-btn');
+  const nav = header.querySelector('.anx-links');
+
+  button.addEventListener('click', function () {
+    const open = nav.classList.toggle('anx-open');
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '×' : '☰';
+  });
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('anx-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

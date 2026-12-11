@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061632">
+<meta name="description" content="Partner with Astra Nexora. Explore technology, business, agency and strategic collaboration opportunities.">
+<title>Partnerships | Astra Nexora</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#061632;
+ --blue:#075BFF;
+ --cyan:#08B9EF;
+ --white:#fff;
+ --soft:#F5F8FD;
+ --text:#101D35;
+ --body:#526078;
+ --line:#E6ECF4;
+ --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.13;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(42px,5.5vw,68px)}
+h2{font-size:clamp(30px,4vw,44px)}
+p{color:var(--body);line-height:1.8}
+.gradient{background:linear-gradient(90deg,var(--blue),var(--cyan));background-clip:text;-webkit-background-clip:text;color:transparent}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue)}
+.section{padding:95px 0}
+.section-head{max-width:720px;margin-bottom:42px}
+.section-head h2{margin:14px 0}
+.section-head p{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:40px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;border:1px solid var(--blue);transition:.25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #075bff30}
+.btn-light{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn-light:hover{color:var(--blue);border-color:var(--blue)}
+
+/* COMMON ASTRA NEXORA HEADER */
+.anx-header{
+ height:78px;position:sticky;top:0;z-index:9999;
+ background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+ box-shadow:0 3px 18px rgba(6,22,50,.035)
+}
+.anx-nav{
+ width:min(1440px,calc(100% - 70px));height:100%;margin:auto;
+ display:flex;align-items:center;justify-content:space-between;gap:25px
+}
+.anx-logo{width:155px;height:64px;display:flex;align-items:center;flex-shrink:0}
+.anx-logo img{width:100%;height:100%;object-fit:contain;object-position:left center}
+.anx-links{display:flex;align-items:center;gap:clamp(12px,1.7vw,23px)}
+.anx-links a{position:relative;font-size:12px;font-weight:700;color:#344158;white-space:nowrap;transition:.25s}
+.anx-links a:not(.anx-cta):after{
+ content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;
+ background:var(--blue);border-radius:4px;transition:width .25s
+}
+.anx-links a:hover,.anx-links a.anx-active{color:var(--blue)}
+.anx-links a:not(.anx-cta):hover:after{width:100%}
+.anx-links .anx-cta{
+ background:var(--blue);color:#fff;padding:12px 19px;border-radius:40px;
+ box-shadow:0 6px 16px #075bff29
+}
+.anx-links .anx-cta:hover{background:#0648d8}
+.anx-menu-btn{
+ display:none;width:42px;height:40px;border:1px solid var(--line);
+ border-radius:9px;background:#fff;color:var(--navy);font-size:22px;cursor:pointer
+}
+
+/* HERO */
+.hero{
+ position:relative;overflow:hidden;
+ padding:78px 0 85px;
+ background:linear-gradient(115deg,#F5F8FF 0%,#ECF4FF 58%,#F8FBFF 100%)
+}
+.hero-grid{
+ display:grid;grid-template-columns:1fr 1.05fr;
+ align-items:center;gap:55px
+}
+.hero-copy h1{margin:18px 0}
+.hero-copy p{max-width:520px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-caption{margin-top:29px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#64738a}
+.hero-image-wrap{
+ height:430px;position:relative;overflow:hidden;border-radius:18px;background:#dce9f8
+}
+.hero-image-wrap img{width:100%;height:100%;object-fit:cover}
+.hero-image-wrap:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,rgba(6,22,50,.48),transparent 55%)
+}
+.hero-image-label{position:absolute;z-index:2;bottom:25px;left:25px;color:#fff}
+.hero-image-label span{font-size:10px;font-weight:800;letter-spacing:2px}
+.hero-image-label h3{font-size:25px;margin-top:8px;max-width:360px}
+
+/* INTRO */
+.intro-grid{
+ display:grid;grid-template-columns:.95fr 1.05fr;
+ gap:65px;align-items:center
+}
+.intro-image{width:100%;height:390px;object-fit:cover;border-radius:17px}
+.intro-copy h2{margin:14px 0}
+.intro-copy p{font-size:14px}
+.intro-points{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;margin-top:24px
+}
+.intro-point{
+ border-left:2px solid var(--blue);padding-left:12px;
+ font-size:12px;font-weight:700;color:#344158
+}
+
+/* PARTNERSHIP TYPES */
+.types{background:var(--soft)}
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.type-card{
+ background:#fff;border:1px solid var(--line);
+ border-radius:16px;overflow:hidden;transition:.25s
+}
+.type-card:hover{
+ transform:translateY(-5px);border-color:#b8d0ff;
+ box-shadow:0 15px 35px #06163210
+}
+.type-card img{width:100%;height:220px;object-fit:cover}
+.type-content{padding:25px}
+.type-content h3{font-size:21px;margin-bottom:10px}
+.type-content p{font-size:13px;margin:0}
+.type-content span{
+ display:inline-block;margin-top:16px;color:var(--blue);
+ font-size:11px;font-weight:800
+}
+
+/* VALUE */
+.value-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center
+}
+.value-image{height:420px;width:100%;object-fit:cover;border-radius:17px}
+.value-copy h2{margin:14px 0}
+.value-copy p{font-size:14px}
+.value-list{margin-top:24px;display:grid;gap:19px}
+.value-item{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.value-item h3{font-size:16px;margin-bottom:6px}
+.value-item p{font-size:12px;margin:0}
+
+/* PROCESS */
+.process{background:#f5f8fd}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.process-card{
+ background:#fff;border:1px solid var(--line);
+ border-radius:14px;padding:25px 22px;min-height:205px
+}
+.process-number{
+ font-family:'Space Grotesk';font-size:12px;font-weight:700;
+ letter-spacing:1.5px;color:var(--blue)
+}
+.process-card h3{font-size:19px;margin:23px 0 10px}
+.process-card p{font-size:12px;margin:0}
+
+/* COLLABORATION */
+.collab-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center
+}
+.collab-image{width:100%;height:390px;object-fit:cover;border-radius:17px}
+.collab-copy h2{margin:14px 0}
+.collab-copy p{font-size:14px}
+.collab-copy .btn{margin-top:15px}
+
+/* FAQ */
+.faq{background:var(--soft)}
+.faq-list{max-width:850px}
+.faq-item{border-bottom:1px solid #dfe6f0}
+.faq-question{
+ width:100%;display:flex;justify-content:space-between;align-items:center;
+ gap:20px;padding:22px 0;background:none;border:0;text-align:left;
+ font-family:'Space Grotesk';font-size:16px;font-weight:600;color:var(--text);cursor:pointer
+}
+.faq-question span{font-size:21px;color:var(--blue);transition:transform .2s}
+.faq-answer{display:none;padding:0 35px 20px 0}
+.faq-answer p{font-size:13px;margin:0}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* CONTACT */
+.contact{background:#fff}
+.contact-grid{
+ display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:start
+}
+.contact-copy h2{margin:14px 0}
+.contact-copy p{font-size:14px}
+.contact-note{
+ margin-top:28px;padding:20px;border-left:3px solid var(--blue);
+ background:#f5f8fd;border-radius:0 10px 10px 0
+}
+.contact-note strong{font-size:13px}
+.contact-note p{font-size:12px;margin:6px 0 0}
+.contact-form{
+ padding:30px;border:1px solid var(--line);
+ border-radius:16px;box-shadow:0 12px 35px #06163208
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:18px}
+.form-group label{
+ display:block;font-size:11px;font-weight:700;color:#344158;margin-bottom:8px
+}
+.form-group input,.form-group select,.form-group textarea{
+ width:100%;border:1px solid #dfe6f0;border-radius:8px;
+ padding:13px 14px;font-size:12px;color:var(--text);
+ background:#fff;outline:none;transition:.2s
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+ border-color:var(--blue);box-shadow:0 0 0 3px #075bff12
+}
+.form-group textarea{min-height:120px;resize:vertical}
+.form-submit{width:100%;border:0}
+.form-disclaimer{font-size:10px;color:#7b879a;margin:12px 0 0;line-height:1.6}
+
+/* CTA */
+.final-cta{padding:85px 0;text-align:center;background:#f5f8fd}
+.final-cta .container{max-width:780px}
+.final-cta h2{margin:15px 0}
+.final-cta p{font-size:14px;max-width:620px;margin:0 auto 25px}
+
+/* COMMON ASTRA NEXORA FOOTER */
+.footer{background:#061632;color:#fff;padding:65px 0 22px}
+.footer-grid{
+ display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
+ gap:45px;padding-bottom:45px
+}
+.footer-logo{display:inline-block;width:190px}
+.footer-logo img{width:100%;height:auto;object-fit:contain}
+.footer-about p{max-width:300px;color:#aebbd0;font-size:12px;line-height:1.8;margin-top:18px}
+.footer-col{display:flex;flex-direction:column;gap:13px}
+.footer-col h4{font-size:13px;color:#fff;margin:4px 0 7px}
+.footer-col a{font-size:12px;color:#aebbd0;transition:.2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{
+ border-top:1px solid #ffffff20;padding-top:20px;
+ display:flex;justify-content:space-between;gap:20px;
+ color:#9eacc1;font-size:11px
+}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+ .anx-nav{width:calc(100% - 40px)}
+ .anx-links{gap:12px}
+ .anx-links a{font-size:11px}
+ .anx-logo{width:130px}
+ .hero-grid{gap:30px}
+ .footer-grid{gap:25px}
+}
+@media(max-width:820px){
+ .anx-menu-btn{display:block}
+ .anx-links{
+  display:none;position:absolute;top:78px;left:0;right:0;
+  padding:20px 25px;background:#fff;border-bottom:1px solid var(--line);
+  box-shadow:0 15px 25px #06163210;flex-direction:column;align-items:stretch;gap:0
+ }
+ .anx-links.anx-open{display:flex}
+ .anx-links a{padding:13px 5px;font-size:13px}
+ .anx-links a:after{display:none}
+ .anx-links .anx-cta{text-align:center;margin-top:10px}
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero-image-wrap{height:370px}
+ .intro-grid,.value-grid,.collab-grid{grid-template-columns:1fr;gap:32px}
+ .type-grid{grid-template-columns:1fr 1fr}
+ .process-grid{grid-template-columns:1fr 1fr}
+ .contact-grid{grid-template-columns:1fr;gap:35px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .container{width:calc(100% - 34px)}
+ .section{padding:65px 0}
+ .anx-nav{width:calc(100% - 30px)}
+ .anx-logo{width:125px}
+ .hero{padding:55px 0}
+ .hero-copy h1{font-size:42px}
+ .hero-copy p{font-size:14px}
+ .hero-actions{flex-direction:column}
+ .hero-actions .btn{width:100%}
+ .hero-image-wrap{height:270px}
+ .hero-image-label h3{font-size:20px}
+ .intro-image,.value-image,.collab-image{height:270px}
+ .intro-points{grid-template-columns:1fr}
+ .type-grid{grid-template-columns:1fr}
+ .type-card img{height:200px}
+ .process-grid{grid-template-columns:1fr}
+ .process-card{min-height:unset}
+ .form-row{grid-template-columns:1fr;gap:0}
+ .contact-form{padding:21px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
+ .footer-about{grid-column:1/-1}
+ .footer-logo{width:165px}
+ .footer-bottom{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- COMMON ASTRA NEXORA HEADER -->
+<header class="anx-header">
+ <div class="anx-nav">
+
+  <a class="anx-logo" href="../Home/index.html" aria-label="Astra Nexora Home">
+   <img src="../Home/assets/astra-nexora-full-logo.png" alt="Astra Nexora">
+  </a>
+
+  <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="anx-links" aria-label="Main navigation">
+   <a href="../Home/index.html">Home</a>
+   <a href="../Solutions/solutions.html">Solutions</a>
+   <a href="../Products/products.html">Products</a>
+   <a href="../Marketplace/marketplace.html">Marketplace</a>
+   <a href="../Digital Store/digital-store.html">Digital Store</a>
+   <a href="../Developers/developers.html">Developers</a>
+   <a href="../Insights/insights.html">Insights</a>
+   <a href="../About/about.html">About</a>
+   <a class="anx-cta" href="../Home/index.html#contact">Let's Talk ↗</a>
+  </nav>
+
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="container hero-grid">
+
+  <div class="hero-copy">
+   <span class="eyebrow">ASTRA NEXORA · PARTNERSHIPS</span>
+
+   <h1>
+    Build together.<br>
+    <span class="gradient">Grow beyond limits.</span>
+   </h1>
+
+   <p>
+    Strong partnerships create new possibilities. Connect with Astra
+    Nexora to explore business collaborations, technology alliances
+    and opportunities to create meaningful digital progress together.
+   </p>
+
+   <div class="hero-actions">
+    <a class="btn" href="#partnership-types">Explore Partnerships ↗</a>
+    <a class="btn btn-light" href="#partnership-enquiry">Become a Partner</a>
+   </div>
+
+   <div class="hero-caption">
+    CONNECTIONS THAT CREATE NEW POSSIBILITIES
+   </div>
+  </div>
+
+  <div class="hero-image-wrap">
+   <img
+    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=85"
+    alt="Business professionals working together on a collaboration"
+    fetchpriority="high"
+   >
+   <div class="hero-image-label">
+    <span>COLLABORATION · INNOVATION · GROWTH</span>
+    <h3>Better possibilities begin when we work together.</h3>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="section" id="about-partnerships">
+ <div class="container intro-grid">
+
+  <div>
+   <img
+    class="intro-image"
+    src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85"
+    alt="Business team discussing a collaborative strategy"
+    loading="lazy"
+   >
+  </div>
+
+  <div class="intro-copy">
+   <span class="eyebrow">THE POWER OF COLLABORATION</span>
+
+   <h2>
+    Different strengths.<br>
+    <span class="gradient">One shared direction.</span>
+   </h2>
+
+   <p>
+    Astra Nexora believes meaningful progress comes from bringing
+    the right people, ideas and capabilities together.
+   </p>
+
+   <p>
+    Our partnership approach is built around identifying shared
+    opportunities, combining complementary strengths and exploring
+    ways to create value for businesses and their customers.
+   </p>
+
+   <div class="intro-points">
+    <div class="intro-point">Shared business opportunities</div>
+    <div class="intro-point">Technology collaboration</div>
+    <div class="intro-point">Complementary capabilities</div>
+    <div class="intro-point">Long-term relationships</div>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- PARTNERSHIP TYPES -->
+<section class="section types" id="partnership-types">
+ <div class="container">
+
+  <div class="section-head">
+   <span class="eyebrow">PARTNERSHIP OPPORTUNITIES</span>
+   <h2>
+    Find the right way<br>
+    <span class="gradient">to collaborate.</span>
+   </h2>
+   <p>
+    We welcome conversations with organisations and professionals
+    whose capabilities, experience and goals align with potential
+    opportunities across the Astra Nexora ecosystem.
+   </p>
+  </div>
+
+  <div class="type-grid">
+
+   <article class="type-card">
+    <img
+     src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85"
+     alt="Technology professionals collaborating on a project"
+     loading="lazy"
+    >
+    <div class="type-content">
+     <h3>Technology Partnerships</h3>
+     <p>
+      Explore collaboration with technology companies, software
+      providers and digital solution specialists to develop
+      connected capabilities and opportunities.
+     </p>
+     <span>Technology collaboration ↗</span>
+    </div>
+   </article>
+
+   <article class="type-card">
+    <img
+     src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=85"
+     alt="Modern agency and business workspace"
+     loading="lazy"
+    >
+    <div class="type-content">
+     <h3>Agency Partnerships</h3>
+     <p>
+      Connect with marketing agencies, creative studios and
+      professional service providers to explore complementary
+      services and shared business opportunities.
+     </p>
+     <span>Agency collaboration ↗</span>
+    </div>
+   </article>
+
+   <article class="type-card">
+    <img
+     src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=85"
+     alt="Business professionals discussing a partnership"
+     loading="lazy"
+    >
+    <div class="type-content">
+     <h3>Business Partnerships</h3>
+     <p>
+      Explore opportunities with businesses, service providers
+      and organisations interested in creating mutual value
+      through collaboration.
+     </p>
+     <span>Business opportunities ↗</span>
+    </div>
+   </article>
+
+   <article class="type-card">
+    <img
+     src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85"
+     alt="Strategic planning and business discussion"
+     loading="lazy"
+    >
+    <div class="type-content">
+     <h3>Strategic Alliances</h3>
+     <p>
+      Build conversations around long-term collaboration,
+      shared objectives, market opportunities and strategic
+      business initiatives.
+     </p>
+     <span>Strategic collaboration ↗</span>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- WHY PARTNER -->
+<section class="section">
+ <div class="container value-grid">
+
+  <div class="value-copy">
+   <span class="eyebrow">WHY PARTNER WITH ASTRA NEXORA</span>
+
+   <h2>
+    Collaboration with<br>
+    <span class="gradient">a bigger perspective.</span>
+   </h2>
+
+   <p>
+    Partnership is not just about connecting organisations.
+    It is about understanding what each side brings to the table
+    and identifying where those strengths can work together.
+   </p>
+
+   <div class="value-list">
+
+    <div class="value-item">
+     <h3>Access to an evolving digital ecosystem</h3>
+     <p>Explore opportunities across digital solutions, products, services and technology.</p>
+    </div>
+
+    <div class="value-item">
+     <h3>Complementary expertise</h3>
+     <p>Bring different capabilities together to explore new possibilities.</p>
+    </div>
+
+    <div class="value-item">
+     <h3>Shared growth opportunities</h3>
+     <p>Identify areas where collaboration can create meaningful business value.</p>
+    </div>
+
+    <div class="value-item">
+     <h3>Relationship-led approach</h3>
+     <p>Build conversations around alignment, transparency and shared objectives.</p>
+    </div>
+
+   </div>
+  </div>
+
+  <div>
+   <img
+    class="value-image"
+    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85"
+    alt="Professional team collaborating on shared business goals"
+    loading="lazy"
+   >
+  </div>
+
+ </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process" id="how-it-works">
+ <div class="container">
+
+  <div class="section-head">
+   <span class="eyebrow">HOW IT WORKS</span>
+   <h2>
+    From first conversation<br>
+    <span class="gradient">to collaboration.</span>
+   </h2>
+   <p>
+    A straightforward approach to understanding partnership
+    opportunities and identifying the right next steps.
+   </p>
+  </div>
+
+  <div class="process-grid">
+
+   <article class="process-card">
+    <span class="process-number">01 / CONNECT</span>
+    <h3>Start a Conversation</h3>
+    <p>Tell us about your organisation, capabilities and the kind of partnership you are exploring.</p>
+   </article>
+
+   <article class="process-card">
+    <span class="process-number">02 / DISCUSS</span>
+    <h3>Explore Alignment</h3>
+    <p>Understand shared interests, complementary strengths and potential areas of collaboration.</p>
+   </article>
+
+   <article class="process-card">
+    <span class="process-number">03 / PLAN</span>
+    <h3>Identify Opportunities</h3>
+    <p>Discuss possible approaches, objectives and practical next steps together.</p>
+   </article>
+
+   <article class="process-card">
+    <span class="process-number">04 / COLLABORATE</span>
+    <h3>Move Forward</h3>
+    <p>Where there is a mutual fit, work towards defining a suitable collaboration.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- COLLABORATION IMAGE SECTION -->
+<section class="section">
+ <div class="container collab-grid">
+
+  <div>
+   <img
+    class="collab-image"
+    src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85"
+    alt="Business professionals sharing ideas in a meeting"
+    loading="lazy"
+   >
+  </div>
+
+  <div class="collab-copy">
+   <span class="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</span>
+
+   <h2>
+    Your expertise could be<br>
+    <span class="gradient">the next connection.</span>
+   </h2>
+
+   <p>
+    Whether you represent a technology company, digital agency,
+    service provider or growing business, we are open to
+    understanding your ideas and exploring potential synergies.
+   </p>
+
+   <p>
+    Tell us what you do, what you are looking to achieve and
+    how you think we could work together.
+   </p>
+
+   <a class="btn" href="#partnership-enquiry">Discuss a Partnership ↗</a>
+  </div>
+
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+ <div class="container">
+
+  <div class="section-head">
+   <span class="eyebrow">COMMON QUESTIONS</span>
+   <h2>
+    Partnership <span class="gradient">FAQs.</span>
+   </h2>
+   <p>Some useful information before starting a partnership conversation.</p>
+  </div>
+
+  <div class="faq-list">
+
+   <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+     Who can become an Astra Nexora partner?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      Technology companies, agencies, professional service providers,
+      businesses and other organisations can reach out to explore
+      potential partnership opportunities.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+     What types of partnerships are available?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      Potential areas include technology partnerships, agency
+      collaborations, business partnerships and strategic alliances.
+      The suitable approach depends on the organisations involved.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+     How do I express interest in a partnership?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      Use the enquiry section below to share your organisation's
+      details, partnership category and a brief introduction.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question" type="button" aria-expanded="false">
+     Does submitting an enquiry confirm a partnership?
+     <span>+</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      No. An enquiry starts a conversation. Any partnership would
+      depend on mutual discussions, suitability and agreed terms.
+     </p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- PARTNERSHIP ENQUIRY -->
+<section class="section contact" id="partnership-enquiry">
+ <div class="container contact-grid">
+
+  <div class="contact-copy">
+   <span class="eyebrow">PARTNERSHIP ENQUIRY</span>
+
+   <h2>
+    Let's explore<br>
+    <span class="gradient">what we can build together.</span>
+   </h2>
+
+   <p>
+    Share a little about your organisation and the collaboration
+    you have in mind. Our team can review your enquiry and
+    continue the conversation.
+   </p>
+
+   <div class="contact-note">
+    <strong>Start with an introduction.</strong>
+    <p>
+     You don't need a complete proposal. A brief introduction
+     about your organisation and partnership idea is enough
+     to start the conversation.
+    </p>
+   </div>
+  </div>
+
+  <form class="contact-form" id="partnerForm">
+
+   <div class="form-row">
+    <div class="form-group">
+     <label for="partnerName">Full Name *</label>
+     <input id="partnerName" name="name" type="text" placeholder="Your name" required>
+    </div>
+
+    <div class="form-group">
+     <label for="partnerEmail">Business Email *</label>
+     <input id="partnerEmail" name="email" type="email" placeholder="name@company.com" required>
+    </div>
+   </div>
+
+   <div class="form-row">
+    <div class="form-group">
+     <label for="partnerCompany">Company / Organisation *</label>
+     <input id="partnerCompany" name="company" type="text" placeholder="Organisation name" required>
+    </div>
+
+    <div class="form-group">
+     <label for="partnerWebsite">Website</label>
+     <input id="partnerWebsite" name="website" type="url" placeholder="https://yourwebsite.com">
+    </div>
+   </div>
+
+   <div class="form-row">
+    <div class="form-group">
+     <label for="partnerType">Partnership Interest *</label>
+     <select id="partnerType" name="partnership" required>
+      <option value="">Select a category</option>
+      <option>Technology Partnership</option>
+      <option>Agency Partnership</option>
+      <option>Business Partnership</option>
+      <option>Strategic Alliance</option>
+      <option>Other Collaboration</option>
+     </select>
+    </div>
+
+    <div class="form-group">
+     <label for="partnerPhone">Contact Number</label>
+     <input id="partnerPhone" name="phone" type="tel" placeholder="Your contact number">
+    </div>
+   </div>
+
+   <div class="form-group">
+    <label for="partnerMessage">Tell us about your idea *</label>
+    <textarea id="partnerMessage" name="message" placeholder="Introduce your organisation and describe the collaboration you have in mind..." required></textarea>
+   </div>
+
+   <button class="btn form-submit" type="submit">Prepare Partnership Enquiry ↗</button>
+
+   <p class="form-disclaimer">
+    This form prepares an email enquiry in your default email application.
+    It does not submit or store information on a server.
+   </p>
+
+  </form>
+
+ </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+ <div class="container">
+  <span class="eyebrow">THE NEXT CONNECTION STARTS HERE</span>
+
+  <h2>
+   Let's build possibilities<br>
+   <span class="gradient">through collaboration.</span>
+  </h2>
+
+  <p>
+   Great partnerships begin with a conversation.
+   Connect with Astra Nexora and explore what we could create together.
+  </p>
+
+  <a class="btn" href="#partnership-enquiry">Start a Partnership Conversation ↗</a>
+ </div>
+</section>
+
+</main>
+
+<!-- COMMON ASTRA NEXORA FOOTER -->
+<footer class="footer">
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div class="footer-about">
+    <a class="footer-logo" href="../Home/index.html">
+     <img src="../Home/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+    </a>
+
+    <p>
+     Bringing digital thinking, creative strategy and emerging
+     technology together to help businesses move forward.
+    </p>
+   </div>
+
+   <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="../Home/index.html">Home</a>
+    <a href="../Solutions/solutions.html">Solutions</a>
+    <a href="../Products/products.html">Products</a>
+    <a href="../Marketplace/marketplace.html">Marketplace</a>
+    <a href="../Digital Store/digital-store.html">Digital Store</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Company</h4>
+    <a href="../About/about.html">About Us</a>
+    <a href="../Developers/developers.html">Developers</a>
+    <a href="../Insights/insights.html">Insights</a>
+    <a href="../Home/index.html#contact">Contact</a>
+   </div>
+
+   <div class="footer-col">
+    <h4>Connect</h4>
+    <a href="../Home/index.html#contact">Contact Astra Nexora ↗</a>
+    <a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+   <span>© <span id="year"></span> Astra Nexora. All rights reserved.</span>
+   <span>Strategy. Creativity. Technology.</span>
+  </div>
+
+ </div>
+</footer>
+
+<script>
+/* COMMON MOBILE NAVIGATION */
+(function(){
+ const header=document.querySelector('.anx-header');
+ if(!header)return;
+
+ const button=header.querySelector('.anx-menu-btn');
+ const nav=header.querySelector('.anx-links');
+
+ if(!button||!nav)return;
+
+ button.addEventListener('click',function(){
+  const open=nav.classList.toggle('anx-open');
+  button.setAttribute('aria-expanded',String(open));
+  button.textContent=open?'×':'☰';
+ });
+
+ nav.querySelectorAll('a').forEach(function(link){
+  link.addEventListener('click',function(){
+   nav.classList.remove('anx-open');
+   button.setAttribute('aria-expanded','false');
+   button.textContent='☰';
+  });
+ });
+})();
+
+/* FAQ ACCORDION */
+document.querySelectorAll('.faq-question').forEach(function(button){
+ button.addEventListener('click',function(){
+  const item=button.closest('.faq-item');
+  const open=item.classList.toggle('open');
+  button.setAttribute('aria-expanded',String(open));
+ });
+});
+
+/* PARTNERSHIP EMAIL ENQUIRY
+   Frontend email preparation only. No backend submission. */
+document.getElementById('partnerForm').addEventListener('submit',function(event){
+ event.preventDefault();
+
+ const form=this;
+ if(!form.reportValidity())return;
+
+ const data=new FormData(form);
+
+ const subject=encodeURIComponent(
+  'Astra Nexora Partnership Enquiry - '+data.get('company')
+ );
+
+ const body=encodeURIComponent(
+  'PARTNERSHIP ENQUIRY\n\n'+
+  'Name: '+data.get('name')+'\n'+
+  'Email: '+data.get('email')+'\n'+
+  'Company: '+data.get('company')+'\n'+
+  'Website: '+(data.get('website')||'Not provided')+'\n'+
+  'Partnership Type: '+data.get('partnership')+'\n'+
+  'Contact Number: '+(data.get('phone')||'Not provided')+'\n\n'+
+  'Message:\n'+data.get('message')
+ );
+
+ window.location.href='mailto:hello@astranexora.com?subject='+subject+'&body='+body;
+});
+
+/* FOOTER YEAR */
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
