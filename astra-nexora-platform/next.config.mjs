@@ -5,6 +5,20 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   webpack(config) { config.resolve.alias["@"] = path.join(root, "src"); return config; },
   poweredByHeader: false,
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    const pages = ["solutions", "products", "marketplace", "digital-store", "developers", "insights", "about", "contact", "privacy", "terms"];
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/site/index.html" },
+        ...pages.flatMap((p) => [
+          { source: `/${p}`, destination: `/site/${p}/index.html` },
+          { source: `/${p}/`, destination: `/site/${p}/index.html` },
+        ]),
+        { source: "/404.html", destination: "/site/404.html" },
+      ],
+    };
+  },
   serverExternalPackages: ["@prisma/client", "bcryptjs"],
   async headers() {
     return [{

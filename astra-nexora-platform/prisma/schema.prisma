@@ -465,6 +465,7 @@ model ServiceEnquiry {
   phone     String?
   message   String
   handled   Boolean  @default(false)
+  source    String?
   createdAt DateTime @default(now())
 }
 
@@ -521,6 +522,7 @@ model ContactMessage {
   topic     String?
   message   String
   handled   Boolean  @default(false)
+  source    String?
   createdAt DateTime @default(now())
 }
 
@@ -541,4 +543,10 @@ model PlatformSetting {
   key       String   @id
   value     Json
   updatedAt DateTime @updatedAt
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
 }

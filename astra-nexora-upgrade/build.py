@@ -21,6 +21,7 @@ SRC = os.path.join(ROOT, "source")
 OUT = os.path.join(ROOT, "site")
 
 SITE_URL = "https://www.astranexora.com"      # placeholder: change when the domain is final
+FORM_ENDPOINT = os.environ.get("FORM_ENDPOINT", "")
 EMAIL = "info.astranexora@gmail.com"
 WHATSAPP = "918838417707"
 LINKEDIN = "https://www.linkedin.com/company/astra-nexora/"
@@ -125,6 +126,7 @@ def header(active):
   <button class="nx-toggle" type="button" aria-expanded="false" aria-controls="nx-nav" aria-label="Open menu">Menu</button>
   <nav class="nx-nav" id="nx-nav" aria-label="Main navigation">
    {"".join(links)}
+   <a class="nx-login" href="/login" data-account>Sign in</a>
    <a class="nx-cta" href="/contact/">Let&rsquo;s Talk</a>
   </nav>
  </div>
@@ -148,6 +150,8 @@ def footer():
     <a href="/">Home</a><a href="/solutions/">Solutions</a><a href="/products/">Products</a><a href="/marketplace/">Marketplace</a><a href="/digital-store/">Digital Store</a></div>
    <div class="nx-fcol"><h4>Company</h4>
     <a href="/about/">About</a><a href="/developers/">Developers</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a></div>
+   <div class="nx-fcol"><h4>Platform</h4>
+    <a href="/projects/submit">Submit a project</a><a href="/freelancers">Find freelancers</a><a href="/become-a-freelancer">Become a freelancer</a><a href="/login">Sign in</a></div>
    <div class="nx-fcol"><h4>Legal</h4>
     <a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a></div>
    <div class="nx-fcol"><h4>Contact</h4>
@@ -195,7 +199,7 @@ def head(old, url, title, desc, key):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="form-endpoint" content="">'''
+<meta name="form-endpoint" content="{FORM_ENDPOINT}">'''
 
 
 def faq_ld(body):
@@ -344,6 +348,7 @@ def build():
         if key == "marketplace":
             body = patch_marketplace(body)
         # honest newsletter / forms get a data hook
+        body = re.sub(r'(id="newsletterForm"[^>]*>\s*<input )(?![^>]*name=)', r'\1name="email" ', body)
         body = body.replace('<form id="productForm">', '<form id="productForm" novalidate>')
         body = body.replace('class="newsletter-form" id="newsletterForm"', 'class="newsletter-form" id="newsletterForm" novalidate')
         css = "\n".join(sub_css(fix_unsplash(x)) for x in styles)
@@ -393,6 +398,33 @@ def build():
           "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
           "/img/*\n  Cache-Control: public, max-age=31536000, immutable\n")
     print("Built %d pages" % len(urls))
+    pd = os.environ.get("PLATFORM_DIR")
+    if pd:
+        export_platform(pd)
+
+
+def export_platform(pd):
+    """Copy the static site into the Next.js app so one server serves everything."""
+    pub = os.path.join(pd, "public")
+    for n in ("css", "js", "img"):
+        shutil.copytree(os.path.join(OUT, n), os.path.join(pub, n), dirs_exist_ok=True)
+    sd = os.path.join(pub, "site")
+    shutil.rmtree(sd, ignore_errors=True)
+    for r, _, fs in os.walk(OUT):
+        rel = os.path.relpath(r, OUT)
+        if rel.split(os.sep)[0] in ("css", "js", "img"):
+            continue
+        for f in fs:
+            if f in ("robots.txt", "sitemap.xml", "_headers"):
+                continue
+            dst = os.path.join(sd, rel, f) if rel != "." else os.path.join(sd, f)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy(os.path.join(r, f), dst)
+    pp = os.path.join(pd, "src", "partials")
+    os.makedirs(pp, exist_ok=True)
+    write(os.path.join(pp, "header.html"), header(None))
+    write(os.path.join(pp, "footer.html"), footer())
+    print("Exported to platform:", pd)
 
 
 if __name__ == "__main__":

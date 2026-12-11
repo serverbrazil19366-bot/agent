@@ -1,7 +1,16 @@
 import "server-only";
+import nodemailer from "nodemailer";
 
-// Placeholder transport: wire a provider (Resend, SES, SMTP) here before launch.
-// It is deliberate that this does not pretend to send: it reports delivered:false until configured.
-export default async function smtp(_to: string, _subject: string, _text: string) {
-  return { delivered: false as const, reason: "smtp-not-implemented" };
+let transport: ReturnType<typeof nodemailer.createTransport> | null = null;
+
+/** Real SMTP delivery. Set SMTP_URL (smtp://user:pass@host:587) and MAIL_FROM. */
+export default async function smtpSend(to: string, subject: string, text: string) {
+  try {
+    transport ??= nodemailer.createTransport(process.env.SMTP_URL!);
+    await transport.sendMail({ from: process.env.MAIL_FROM || "Astra Nexora <info.astranexora@gmail.com>", to, subject, text });
+    return { delivered: true as const };
+  } catch (e) {
+    console.error("smtp failed", (e as Error).message);
+    return { delivered: false as const, reason: "smtp-error" };
+  }
 }
