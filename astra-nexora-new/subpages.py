@@ -176,7 +176,7 @@ def generate(out: Path):
         x = DX.X[sv["slug"]]
         groups = "".join(f'<div class="chip-group">{"<div class=group-title><h3>"+esc(g["title"])+"</h3><i></i></div>" if g["title"] else ""}<div class="check-cols">{"".join(f'<div><a class="item-link" href="/solutions/{sv["slug"]}/{slugify(i)}">{esc(i)}<em>→</em></a></div>' for i in g["items"])}</div></div>' for g in sv["groups"])
         do = {"Discover": "You share your goals and context.", "Strategize": "You review and approve the plan.", "Build": "You give feedback along the way.", "Improve": "You tell us what to adjust next."}
-        steps = "".join(f'<div class="journey-card"><div class="journey-number">0{i}</div><h3>{n}</h3><p>{esc(t)}</p><div class="step-do">You: {do[n]}</div></div>' for i, (n, t) in enumerate(DS.STEPS, 1))
+        steps = "".join(f'<div class="path-card"><div class="path-number">0{i}</div><h3>{n}</h3><p>{esc(t)}</p><div class="step-do">You: {do[n]}</div></div>' for i, (n, t) in enumerate(DS.STEPS, 1))
         rel = "".join(f'<a class="rel-card" href="/solutions/{r}"><h3>{esc(by_slug[r]["title"])}</h3><p>{esc(by_slug[r]["plain"])}</p><span>Learn more →</span></a>' for r in sv["related"])
         pairs = "".join(f'<div class="pair"><div class="p"><small>The problem</small>{esc(a)}</div><div class="s"><small>How we help</small>{esc(b)}</div></div>' for a, b in x["problems"])
         hero_pid = re.search(r"photo-[\w-]+", sv["image"]).group(0)
@@ -202,7 +202,7 @@ def generate(out: Path):
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">In detail</span><h2>How we approach {esc(sv["short"])}</h2><p>Here is what actually happens when we work on this together.</p></div>
 <div class="detail-grid"><div><div class="detail-list">{appr}</div><div class="example"><small>Illustrative example, not a real client</small><p>{esc(dd["example"])}</p></div></div>
 <aside class="side-box"><h3>Mistakes we help you avoid</h3><ul>{mist}</ul></aside></div></div></section>
-<section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>Four simple steps</h2><p>Every project follows the same clear path, so you always know what is happening and what we need from you.</p></div><div class="journey-grid steps">{steps}</div></div></section>
+<section class="section path"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>Four simple steps</h2><p>Every project follows the same clear path, so you always know what is happening and what we need from you.</p></div><div class="path-grid steps">{steps}</div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What you get</span><h2>What you receive</h2></div><div class="recv">{recv}</div></div></section>
 {sectors(sv)}{faq(faqs)}
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Related</span><h2>You may also need</h2></div><div class="rel-grid">{rel}</div></div></section>
@@ -219,7 +219,7 @@ def generate(out: Path):
                 pos = [i for gg in sv["groups"] for i in gg["items"]].index(it); allit = [i for gg in sv["groups"] for i in gg["items"]]
                 near = [allit[(pos + d) % len(allit)] for d in (1, 2, 3, 4) if allit[(pos + d) % len(allit)] != it][:4]
                 sib = "".join(f'<a class="sib" href="/solutions/{sv["slug"]}/{slugify(n)}"><span>{esc(n)}</span><em>→</em></a>' for n in near)
-                istp = "".join(f'<div class="journey-card"><div class="journey-number">0{i}</div><h3>{n}</h3><p>{esc(t)}</p></div>' for i, (n, t) in enumerate(DS.STEPS, 1))
+                istp = "".join(f'<div class="path-card"><div class="path-number">0{i}</div><h3>{n}</h3><p>{esc(t)}</p></div>' for i, (n, t) in enumerate(DS.STEPS, 1))
                 ifaq = [(f"Do I need to know technical details about {it}?", "No. We explain things in plain language and make the choices with you. You only need to know your business and your goals."),
                         (f"How do I get started with {it}?", "Send an enquiry using the form on this page. We reply by email, ask a few questions and suggest a sensible first step."),
                         ("Is there any obligation in sending an enquiry?", "No. An enquiry is just a conversation. You decide whether to go ahead after you hear our advice.")]
@@ -229,7 +229,7 @@ def generate(out: Path):
 <div class="benefit"><b>What it does for you</b><p>{esc(benefit)}</p></div>
 <div class="hero-actions"><a class="btn" href="#enquiry">Book a consultation ↗</a><a class="btn btn-light" href="/solutions/{sv["slug"]}">Back to {esc(sv["short"])}</a></div></div>
 <div class="hero-visual"><img class="item-hero-art" src="{sv["image"]}" alt="{esc(sv["alt"])}" width="1200" height="800"></div></div></div></section>
-<section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>How we would work on {esc(it)}</h2><p>The same four clear steps for every project, so you always know what is happening.</p></div><div class="journey-grid steps">{istp}</div></div></section>
+<section class="section path"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>How we would work on {esc(it)}</h2><p>The same four clear steps for every project, so you always know what is happening.</p></div><div class="path-grid steps">{istp}</div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Part of {esc(sv["title"])}</span><h2>Related in this service</h2></div><div class="sib-grid">{sib}</div></div></section>
 {faq(ifaq)}{enquiry(sv["title"] + " › " + it, iroute, heading="Enquire about " + it)}'''
                 write(out, iroute, page(f"{it} | {sv['title']}", what, ibody, "Solutions", iroute, jsonld={"@context": "https://schema.org", "@type": "Service", "name": it, "description": what, "provider": {"@type": "Organization", "name": "Astra Nexora"}}))
@@ -252,7 +252,7 @@ def generate(out: Path):
 <div class="hero-visual"><img class="hero-image" src="{img}" alt="{esc(ind["name"])} solutions"><div class="hero-image-overlay"></div></div></div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What this sector needs</span><h2>Common challenges</h2></div><div class="three">{"".join(f'<div class="category-card"><div class="category-icon">•</div><p>{esc(t)}</p></div>' for t in ind["needs"])}</div></div></section>
 <section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">How we can help</span><h2>Where we can help</h2></div><div class="list-cards">{"".join(f"<div>{esc(t)}</div>" for t in ind["help"])}</div></div></section>
-<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>A typical journey</h2></div><div class="detail-list" style="max-width:820px">{st}</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>A typical path</h2></div><div class="detail-list" style="max-width:820px">{st}</div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Services</span><h2>Services we use for this sector</h2></div><div class="rel-grid">{rel}</div></div></section>
 {faq(fq)}{enquiry(ind["name"] + " solutions", route, heading="Tell us about your " + n + " business")}'''
         write(out, route, page(ind["name"] + " Solutions", ind["plain"], body, "Solutions", route))

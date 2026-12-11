@@ -11,7 +11,7 @@ TOOL_HINT = {"qr-code-generator": "mobile application interface digital product"
  "invoice-generator": "business documents planning notebook", "ad-roi-calculator": "analytics dashboard business analytics", "word-counter": "content marketing creative content production",
  "password-generator": "technology hardware digital systems software", "whatsapp-link-generator": "customer engagement customer support", "gst-calculator": "business planning documents workspace",
  "colour-contrast-checker": "creative design work ui ux design", "ai-prompt-builder": "artificial intelligence business automation", "appointment-reminder-builder": "healthcare technology",
- "json-formatter": "software development code"}
+ "json-formatter": "software development code", "emi-calculator": "finance calculator loan documents", "business-name-ideas": "startup brainstorming creative team", "proposal-generator": "business meeting proposal handshake"}
 STORE_HINT = {"content-calendar-30-day": "social media planning", "lead-tracker-sheet": "crm data management lead management dashboard", "expense-tracker": "business planner documents",
  "invoice-template-sheet": "business documents notebook planning materials", "campaign-report-sheet": "analytics dashboard digital marketing", "okr-goal-planner": "business planning strategy",
  "seo-checklist-small-business": "seo website audit search", "website-launch-checklist": "web development website", "social-media-posting-guide": "social media marketing instagram",
@@ -192,7 +192,7 @@ def tool_pages(out: Path):
         rel += [x for x in MK.TOOLS if x["slug"] != t["slug"] and x not in rel][: 3 - len(rel)]
         relh = "".join(f'<a class="sib" href="/marketplace/{x["slug"]}"><img src="{tool_img(x)}" alt="" loading="lazy" width="54" height="54"><span>{esc(x["name"])}</span></a>' for x in rel)
         uses = "".join(f'<div class="category-card"><div class="category-icon">✓</div><p>{esc(u)}</p></div>' for u in t["uses"])
-        steps = "".join(f'<div class="journey-card"><div class="journey-number">0{i}</div><h3>Step {i}</h3><p>{esc(s)}</p></div>' for i, s in enumerate(t["steps"], 1))
+        steps = "".join(f'<div class="path-card"><div class="path-number">0{i}</div><h3>Step {i}</h3><p>{esc(s)}</p></div>' for i, s in enumerate(t["steps"], 1))
         qr = '<script src="/site/assets/qrcode.js" defer></script>' if t["slug"] == "qr-code-generator" else ""
         body = f'''<link rel="stylesheet" href="/site/assets/tools.css">
 <section class="hero hero-plain"><div class="container"><div class="hero-grid"><div class="hero-copy">{crumbs(("Marketplace","/marketplace"),(t["name"],""))}
@@ -205,7 +205,7 @@ def tool_pages(out: Path):
 <section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">In plain words</span><h2>What is this, and why use it?</h2></div><p style="font-size:17px;line-height:1.85;max-width:820px;color:#34445f">{esc(TX.T[t["slug"]][0])}</p><div class="eg" style="margin-top:22px"><small>Worked example</small><p>{esc(TX.T[t["slug"]][1])}</p></div><div class="privacy-strip" style="margin-top:20px">🔒 Private by design: everything happens inside your browser. We do not receive what you type.</div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Tips</span><h2>Get better results</h2></div><div class="tips">{"".join(f"<div><b>Tip {i}</b>{esc(x)}</div>" for i, x in enumerate(TX.T[t["slug"]][2], 1))}</div></div></section>
 <section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">What it helps with</span><h2>When is this useful?</h2></div><div class="three">{uses}</div></div></section>
-<section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How to use it</span><h2>Four quick steps</h2></div><div class="journey-grid steps">{steps}</div></div></section>
+<section class="section path"><div class="container"><div class="section-head"><span class="eyebrow">How to use it</span><h2>Four quick steps</h2></div><div class="path-grid steps">{steps}</div></div></section>
 {faq(t["faq"])}
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">More tools</span><h2>You may also like</h2></div><div class="sib-grid" style="grid-template-columns:repeat(3,1fr)">{relh}</div><p style="margin-top:22px"><a class="btn btn-light" href="/marketplace#browse">Browse all marketplace tools</a></p></div></section>
 {enquiry(t["name"], route, eyebrow="NEED MORE?", heading="Want a custom version of this?", text="We can build this into your website, brand it with your logo, or connect it to your other tools. Tell us what you need and we will reply with honest advice.")}
@@ -222,7 +222,7 @@ def store_pages(out: Path):
         rel = [x for x in ST.RES if x["slug"] != r["slug"] and x["cat"] == r["cat"]][:3]; rel += [x for x in ST.RES if x["slug"] != r["slug"] and x not in rel][: 3 - len(rel)]
         relh = "".join(f'<a class="sib" href="/digital-store/{x["slug"]}"><img src="{store_img(x)}" alt="" loading="lazy" width="54" height="54"><span>{esc(x["name"])}</span></a>' for x in rel)
         inside = "".join(f'<div class="get-row"><span>✓</span>{esc(i)}</div>' for i in r["inside"])
-        how = "".join(f'<div class="journey-card"><div class="journey-number">0{i}</div><h3>Step {i}</h3><p>{esc(s)}</p></div>' for i, s in enumerate(r["how"], 1))
+        how = "".join(f'<div class="path-card"><div class="path-number">0{i}</div><h3>Step {i}</h3><p>{esc(s)}</p></div>' for i, s in enumerate(r["how"], 1))
         fq = [("Is it really free?", "Yes. You can download and use it without paying or signing up. Please keep the Astra Nexora credit if you share it."),
               ("Which software do I need?", {"xlsx": "Microsoft Excel, or upload it to Google Sheets (File → Import).", "pdf": "Any PDF reader, which is built into most browsers and phones.", "docx": "Microsoft Word, or open it in Google Docs."}[r["fmt"]]),
               ("Can I change it for my business?", "Yes. Edit it freely for your own use. If you would like a version designed with your branding, send us an enquiry.")]
@@ -233,7 +233,7 @@ def store_pages(out: Path):
 <div class="hero-visual"><img class="item-hero-art" src="{store_img(r)}" alt="{esc(r["name"])}" width="1200" height="750"></div></div></div></section>
 <section class="section" id="inside"><div class="container two-col"><div><span class="eyebrow">What is inside</span><h2 style="margin:12px 0 18px">What you get</h2>{inside}<p style="margin-top:20px;font-size:15px"><b>Who it is for:</b> {esc(r["who"])}</p></div>
 <aside class="dl-card"><dl><dt>Format</dt><dd>{esc(r["kind"])}</dd><dt>File size</dt><dd>{sz}</dd><dt>Price</dt><dd>Free</dd><dt>Sign-up</dt><dd>Not needed</dd></dl><a class="btn" href="/site/downloads/{f}" download>Download now ↓</a><p class="tl-hint" style="text-align:center">Made by Astra Nexora. Check any legal or tax details with your own advisor.</p></aside></div></section>
-<section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How to use it</span><h2>Get started in four steps</h2></div><div class="journey-grid steps">{how}</div></div></section>
+<section class="section path"><div class="container"><div class="section-head"><span class="eyebrow">How to use it</span><h2>Get started in four steps</h2></div><div class="path-grid steps">{how}</div></div></section>
 {faq(fq)}
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">More resources</span><h2>You may also like</h2></div><div class="sib-grid" style="grid-template-columns:repeat(3,1fr)">{relh}</div><p style="margin-top:22px"><a class="btn btn-light" href="/digital-store#browse">Browse all resources</a></p></div></section>
 {enquiry(r["name"], route, eyebrow="NEED A CUSTOM VERSION?", heading="Want this made for your business?", text="We can design a branded version of this resource, or build something similar for your team or customers. Tell us what you have in mind.")}'''

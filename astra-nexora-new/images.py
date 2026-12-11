@@ -51,7 +51,7 @@ SERVICE_WHY = {  # keywords for the second photo on each service page
 ARTICLE_KW = {"how-ai-is-changing-the-way-businesses-work":"artificial intelligence business automation","how-small-businesses-can-start-using-ai":"small business laptop planning ai",
  "building-a-digital-marketing-strategy-that-works":"digital marketing analytics strategy","what-makes-a-modern-business-website-effective":"website development responsive design",
  "why-workflow-automation-matters-for-growing-teams":"automation technology components","understanding-digital-transformation-for-businesses":"business collaboration team digital product",
- "technology-trends-shaping-the-digital-landscape":"technology innovation developers","seo-fundamentals-every-business-should-understand":"seo search engine optimisation",
+ "technology-trends-shaping-the-digital-market":"technology innovation developers","seo-fundamentals-every-business-should-understand":"seo search engine optimisation",
  "planning-a-software-product-from-idea-to-launch":"software development code","connecting-business-tools-through-integrations":"connected business systems productivity"}
 INDUSTRY_KW = {"healthcare":"healthcare technology","dental-clinics":"healthcare digital software interface","manufacturing":"robotics technology hardware","education":"students learning classroom",
  "professional-services":"professionals meeting partnership","retail-ecommerce":"shopping store commerce"}

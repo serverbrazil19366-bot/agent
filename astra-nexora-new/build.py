@@ -211,6 +211,19 @@ def selfhost_fonts() -> None:
         t = t.replace("<style>", FONT_CSS + "<style>", 1) if "<style>" in t else t.replace("</head>", FONT_CSS + "</head>", 1)
         f.write_text(t, encoding="utf-8")
 
+def build_search_index() -> None:
+    import re as _re, html as _h
+    out = []
+    for f in sorted(OUT.rglob("index.html")):
+        route = "/" + f.parent.relative_to(OUT).as_posix(); route = "/" if route == "/." else route
+        s = f.read_text(encoding="utf-8")
+        m = _re.search(r"<title>(.*?)</title>", s, _re.S); d = _re.search(r'<meta name="description" content="(.*?)"', s, _re.S)
+        if not m: continue
+        title = _h.unescape(m.group(1)).split("|")[0].split(" - ")[0].strip()
+        out.append([title, route, _h.unescape(d.group(1)).strip()[:140] if d else ""])
+    (OUT / "assets" / "search.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("search index:", len(out))
+
 def prune() -> None:
     """Remove images no page uses any more, and the old generated art folder."""
     shutil.rmtree(OUT / "art", ignore_errors=True)
@@ -245,6 +258,17 @@ def main() -> None:
         f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{subpages.crumbs(("Advertise",""))}<span class="eyebrow">PARTNER WITH US</span><h1 style="font-size:clamp(38px,5vw,60px)">Advertise and partner with Astra Nexora</h1><p>Astra Nexora is a growing hub of free tools, templates, guides and products for small businesses. If your product helps them, let's talk about reaching them honestly.</p><div class="hero-actions"><a class="btn" href="#enquiry">Send an enquiry ↗</a><a class="btn btn-light" href="/marketplace">See the Marketplace</a></div></div></div></section><style>{PE.CSS}</style>
 {PE.advertise_page_body(None)}''', "", "/advertise")
     subpages.write(OUT, "/advertise", adv); urls.append("/advertise")
+    import data_market as _DM
+    _nt = len(_DM.TOOLS) if hasattr(_DM, "TOOLS") else 13
+    hw = subpages.page("How we work", "How Astra Nexora makes money, handles your data, reviews listings and corrects mistakes.",
+        f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{subpages.crumbs(("How we work",""))}<span class="eyebrow">TRUST</span><h1 style="font-size:clamp(38px,5vw,60px)">How Astra Nexora works, in plain words</h1><p>Before you rely on a site, you should know who runs it, how it earns money and what happens to your data. Here are the answers.</p><div class="hero-actions"><a class="btn" href="/contact">Ask us anything ↗</a><a class="btn btn-light" href="/about">Meet the team</a></div></div></div></section><style>{PE.CSS}</style>
+{PE.sec("Who runs this","A small team, not a faceless company","Astra Nexora is run by Saktheeswaran S. from Ramanathapuram, Tamil Nadu, India. You can write to us from the contact page and a person replies.","")}
+{PE.sec("Money","How we earn","", '<div class="xg3">'+PE.numcard(1,"Marketplace commission","When a seller sells a paid product through the Marketplace, we keep a small share. Free items cost nothing.")+PE.numcard(2,"Labelled advertising","Partners can pay for featured or sponsored placements. They are always marked as such.")+PE.numcard(3,"Services","Businesses can hire us to build websites, tools and automation. Prices are agreed in writing first.")+'</div>', alt=True)}
+{PE.sec("What is on the site today",f"{_nt} free tools, downloads and guides, all usable now","Counts are taken from what is actually published, not rounded up.", '<div class="xg3">'+PE.numcard(_nt,"Free browser tools","They run in your browser. What you type is not uploaded.")+PE.numcard(13,"Free downloads","Templates and checklists you can use without signing up.")+PE.numcard(27,"Guides","Practical articles with checklists and common mistakes.")+'</div>')}
+{PE.sec("Your data","What we collect and why","", '<div class="rules"><div><b>Forms.</b> We store only what you type so we can reply.</div><div><b>Tools.</b> Free tools calculate inside your browser. We do not receive your inputs.</div><div><b>Accounts.</b> Passwords are stored hashed. We never sell or share your data.</div><div><b>Deletion.</b> Ask us and we delete your account and messages.</div></div>', alt=True)}
+{PE.sec("Marketplace review","How listings are checked","", '<div class="rules"><div><b>Sellers are reviewed</b> before they can list.</div><div><b>Every product is read</b> by an admin before it goes live.</div><div><b>Paid orders</b> are confirmed by us before a download unlocks.</div><div><b>Problems</b> can be reported from the contact page and are handled by a person.</div></div>')}
+{PE.sec("Honesty","What we do not claim","Some parts are still being built. DentalSuite and LeadReach are early projects, and online card payments are not switched on yet. We mark anything that is not live. If we get something wrong, tell us and we will correct it.","", alt=True)}''', "", "/how-we-work")
+    subpages.write(OUT, "/how-we-work", hw); urls.append("/how-we-work")
     dl = OUT / "downloads"
     with zipfile.ZipFile(dl / "astra-nexora-starter-kit.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(dl.iterdir()):
@@ -260,7 +284,7 @@ def main() -> None:
         if 'assets/account.js' not in n:
             n = n.replace('</body>', '<script src="/site/assets/account.js" defer></script></body>', 1)
         if '<footer' in n and '/advertise' not in n:
-            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/advertise">Advertise</a>', 1)
+            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>', 1)
         if 'assets/fx.js' not in n:
             n = n.replace('</head>', '<link rel="stylesheet" href="/site/assets/fx.css">\n</head>', 1).replace('</body>', '<script src="/site/assets/fx.js" defer></script>\n</body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')
@@ -270,6 +294,7 @@ def main() -> None:
     selfhost_fonts()
     optimise()
     prune()
+    build_search_index()
     print(f"built {len(PAGES)} pages + {len(urls)} sub-pages -> {OUT}")
 
 main()

@@ -21,7 +21,7 @@ D = {
  mistakes=["Trying to say everything in one video","Starting without a script","Making videos too long for the platform"],
  example="A service business wants to explain how it works. We would script a short explainer, film or animate it, and prepare a longer version for the website plus short cuts for social media."),
 "website-development": dict(
- approach=[("Plan the pages","We decide what visitors need to find, and map the pages and journey."),("Design","We design the look using your brand, and you review it before building."),("Build and test","We build for phones and computers, add forms, and test everything."),("Launch and support","We launch, check it works in real use, and guide you on updates.")],
+ approach=[("Plan the pages","We decide what visitors need to find, and map the pages and path."),("Design","We design the look using your brand, and you review it before building."),("Build and test","We build for phones and computers, add forms, and test everything."),("Launch and support","We launch, check it works in real use, and guide you on updates.")],
  mistakes=["Packing too much on the homepage","Hiding contact details","Ignoring how the site looks on phones","Launching without testing forms"],
  example="A business has an old site that does not work well on phones. We would simplify the pages, rebuild it for mobile, add a clear enquiry form, and test that every form message really reaches you."),
 "e-commerce-solutions": dict(
@@ -49,7 +49,7 @@ D = {
  mistakes=["Chasing rankings instead of enquiries","Stuffing keywords unnaturally","Never checking reports"],
  example="A business has good services but pages with unclear titles. We would rewrite titles and headings around what customers search, fix speed problems, and report monthly on visits and enquiries."),
 "customer-engagement": dict(
- approach=[("Map the customer journey","From first enquiry to repeat purchase."),("Choose the touchpoints","Where a helpful message would make a difference."),("Set up tools and templates","Messaging, email and feedback tools."),("Review","See what customers respond to and refine.")],
+ approach=[("Map the customer path","From first enquiry to repeat purchase."),("Choose the touchpoints","Where a helpful message would make a difference."),("Set up tools and templates","Messaging, email and feedback tools."),("Review","See what customers respond to and refine.")],
  mistakes=["Contacting customers only to sell","Slow replies","Never asking for feedback"],
  example="A clinic wants patients to return. We would plan friendly reminders, an easy feedback form and quick answer templates for common questions."),
 "digital-transformation": dict(

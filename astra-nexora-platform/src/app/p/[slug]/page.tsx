@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
+import { placeOrder } from "../../actions/orders";
 
 async function get(slug: string) {
   return db.product.findFirst({ where: { slug, status: "PUBLISHED" }, include: { images: true, files: true, seller: { select: { storeName: true } } } });
@@ -22,6 +23,6 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
     <div className="row">
       {p.link && <a className="btn" href={p.link} target="_blank" rel="noopener nofollow">Visit product</a>}
       {p.files[0] && p.priceMinor === 0 && (u ? <a className="btn" href={`/api/download/${p.files[0].id}`}>Download free ({Math.ceil(p.files[0].sizeBytes / 1024)} KB)</a> : <Link className="btn" href={`/login?next=/p/${p.slug}`}>Sign in to download</Link>)}
-      {p.priceMinor > 0 && <span className="tag plan">Rs {p.priceMinor / 100}. Checkout opens soon</span>}
+      {p.priceMinor > 0 && (u ? <form action={placeOrder}><input type="hidden" name="productId" value={p.id} /><button className="btn" type="submit">Buy for Rs {p.priceMinor / 100}</button></form> : <Link className="btn" href={`/login?next=/p/${p.slug}`}>Sign in to buy, Rs {p.priceMinor / 100}</Link>)}
     </div></div></section>);
 }

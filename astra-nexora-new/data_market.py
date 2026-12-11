@@ -66,3 +66,7 @@ TOOLS = [
   steps=["Paste your JSON","Read the validity message","Choose Format or Minify","Copy the result"],
   faq=[("What if it says invalid?","The message shows what the parser found wrong, such as a missing comma or quote."),("Is my data uploaded?","No. Everything runs in your browser."),("Does it handle large files?","It works well for typical sizes. Very large files may slow your browser.")]),
 ]
+
+
+from data_tools_more import MORE as _MORE
+TOOLS.extend(_MORE)

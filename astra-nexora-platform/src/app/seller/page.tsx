@@ -9,7 +9,7 @@ export default async function SellerHome({ searchParams }: { searchParams: Promi
   const u = await requireRole("SELLER", "/seller");
   const s = await db.sellerProfile.findUnique({ where: { userId: u.id }, include: { products: { orderBy: { createdAt: "desc" } } } });
   return (<section className="section"><div className="wrap">
-    <h1>Seller dashboard</h1><Flash ok={sp.ok} error={sp.error} />
+    <h1>Seller dashboard</h1><p><a href="/seller/sales">My sales</a></p><Flash ok={sp.ok} error={sp.error} />
     {s && <p>{s.storeName} · seller status <span className="tag">{s.status}</span> · <Link href="/sell">Edit store</Link></p>}
     <p><Link className="btn" href="/seller/products/new">Add a product</Link></p>
     <h2>Your products</h2>

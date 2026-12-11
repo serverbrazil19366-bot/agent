@@ -185,7 +185,7 @@ ITEMS = {
 "Email Marketing Automation":"Emails triggered by customer actions. | Timely, relevant messages sent automatically.",
 "Customer Feedback Systems":"Simple ways to collect opinions after a purchase or visit. | You learn what to improve.",
 "Review Management Strategy":"A plan to ask for, track and respond to reviews. | Your online reputation grows steadily.",
-"Customer Journey Optimization":"Mapping and improving every step a customer takes with you. | Fewer frustrating moments, more loyal customers.",
+"Customer Path Optimization":"Mapping and improving every step a customer takes with you. | Fewer frustrating moments, more loyal customers.",
 "Customer Support Workflows":"A clear process for handling questions and issues. | Customers get quick, consistent help.",
 "Customer Notification Systems":"Alerts for orders, bookings and updates. | Customers always know what is happening.",
 "Online Reputation Management":"Monitoring and improving what appears about you online. | People see an accurate, positive picture.",
@@ -217,5 +217,5 @@ ITEMS = {
 "No-code / Low-code Application Development":"Building apps with visual tools rather than full custom code. | Faster and often lower-cost solutions for simple needs.",
 "Cloud-based Business Solutions":"Business tools that run online instead of on one computer. | Work from anywhere, with automatic backups.",
 "Software Product Consulting":"Advice on planning and launching a software product. | You reduce risk before building.",
-"Digital Ecosystem Development":"Connecting your website, apps, tools and data into one system. | Everything works together smoothly.",
+"Digital Community Development":"Connecting your website, apps, tools and data into one system. | Everything works together smoothly.",
 }

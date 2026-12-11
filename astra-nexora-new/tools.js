@@ -189,6 +189,45 @@
     copyBtn(r, "#jc", function () { return $(r, "#jout").textContent; });
   };
 
+  T["emi-calculator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("e1", "Loan amount (Rs)", "number", "500000", 'min="0"') + field("e2", "Yearly interest rate (%)", "number", "12", 'min="0" step="0.1"') + field("e3", "Term (months)", "number", "36", 'min="1" max="480"') + '</div>' +
+      '<div class="tl-out"><label>Monthly EMI</label><div class="tl-result" id="eo" style="font-size:30px;font-weight:800"></div><p class="tl-hint" id="ed"></p></div></div>';
+    on(r, "input", function () {
+      var P = num($(r, "#e1").value), n = Math.round(num($(r, "#e3").value)), R = num($(r, "#e2").value) / 1200;
+      if (P <= 0 || n < 1) { $(r, "#eo").textContent = "Enter amount and term."; $(r, "#ed").textContent = ""; return; }
+      var emi = R === 0 ? P / n : P * R * Math.pow(1 + R, n) / (Math.pow(1 + R, n) - 1), tot = emi * n;
+      $(r, "#eo").textContent = "Rs " + money(emi); $(r, "#ed").innerHTML = "Total interest: <b>Rs " + money(tot - P) + "</b><br>Total you pay: <b>Rs " + money(tot) + "</b><br>Interest is " + (tot > 0 ? Math.round((tot - P) / tot * 100) : 0) + "% of everything you pay.";
+    });
+  };
+
+  T["business-name-ideas"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("b1", "Your words (comma separated)", "text", "stitch, thread") +
+      '<div class="tl-f"><label for="b2">Style</label><select id="b2"><option value="modern">Modern</option><option value="friendly">Friendly</option><option value="classic">Classic</option></select></div></div>' +
+      '<div class="tl-out"><label>Ideas (click one to copy)</label><div id="bo" class="tl-chips"></div></div></div>';
+    var S = { modern: { pre: ["Neo", "Zen", "Nova", "Pixel", "Alto"], suf: ["ly", "ify", "hub", "labs", "base", "io"] }, friendly: { pre: ["Happy", "Little", "My", "Good", "Bright"], suf: ["ville", "nest", "buddy", "corner", "hive", "ish"] }, classic: { pre: ["The", "Royal", "Prime", "Grand", "United"], suf: [" & Co", " Works", " House", " Trading", " Brothers", " Studio"] } };
+    on(r, "input", function () {
+      var w = $(r, "#b1").value.split(",").map(function (x) { return x.trim().replace(/[^A-Za-z0-9]/g, ""); }).filter(Boolean).slice(0, 3), s = S[$(r, "#b2").value], out = [];
+      w.forEach(function (x) { var c = x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); s.suf.forEach(function (f) { out.push(c + f.replace(/^[a-z]/, function (m) { return f.charAt(0) === " " ? m : m; })); }); s.pre.forEach(function (p) { out.push(p + " " + c); }); });
+      if (w.length > 1) { var a = w[0].charAt(0).toUpperCase() + w[0].slice(1).toLowerCase(), b = w[1].charAt(0).toUpperCase() + w[1].slice(1).toLowerCase(); out.push(a + b, a + " & " + b, b + a); }
+      var box = $(r, "#bo"); box.innerHTML = out.length ? out.map(function (n) { return '<button type="button" class="tl-chip">' + esc(n) + "</button>"; }).join("") : "Type a word or two.";
+      $$(box, "button").forEach(function (b2) { b2.addEventListener("click", function () { fallback(b2.textContent); var o = b2.textContent; b2.textContent = "Copied ✓"; setTimeout(function () { b2.textContent = o; }, 1100); }); });
+    });
+  };
+
+  T["proposal-generator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div><div class="tl-row">' + field("p1", "Your name or business", "text", "Your Name") + field("p2", "Client name", "text", "Client Name") + '</div>' +
+      field("p3", "Project title", "text", "Logo and brand colours") + area("p4", "What you will do", "A primary logo, two colour options and a one-page brand guide.", 3) +
+      '<div class="tl-row">' + field("p5", "Price (Rs)", "number", "15000") + field("p6", "Timeline (days)", "number", "10") + '</div>' + field("p7", "Advance (%)", "number", "50") + '</div>' +
+      '<div class="tl-out"><label>Your proposal</label><div class="tl-result" id="po" style="white-space:pre-wrap;font-size:14px;line-height:1.7"></div><div class="tl-actions"><button class="tl-btn" id="pcopy">Copy text</button><button class="tl-btn ghost" id="pprint">Print / save PDF</button></div></div></div>';
+    function txt() {
+      var g = function (i) { return $(r, "#" + i).value.trim(); }, pr = num(g("p5")), adv = num(g("p7")), d = new Date(), dt = d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+      return "PROPOSAL: " + g("p3") + "\nDate: " + dt + "\nPrepared for: " + g("p2") + "\nPrepared by: " + g("p1") + "\n\nSCOPE\n" + g("p4") + "\n\nPRICE\nRs " + money(pr) + (adv > 0 ? " (advance of " + adv + "%, Rs " + money(pr * adv / 100) + ", before work starts; balance on delivery)" : "") + "\n\nTIMELINE\n" + g("p6") + " days from the advance payment.\n\nNOT INCLUDED\nAnything not listed in the scope above. Extra work is quoted separately.\n\nNEXT STEPS\nReply to confirm and share the advance. This price is valid for 7 days.\n\n" + g("p1");
+    }
+    on(r, "input", function () { $(r, "#po").textContent = txt(); });
+    copyBtn(r, "#pcopy", txt);
+    $(r, "#pprint").addEventListener("click", function () { var w = window.open("", "_blank"); if (!w) return; w.document.write("<pre style='font:15px/1.7 sans-serif;white-space:pre-wrap;max-width:680px;margin:40px auto'>" + esc(txt()) + "</pre>"); w.document.close(); w.print(); });
+  };
+
   var el = document.querySelector("[data-tool]");
   if (el && T[el.getAttribute("data-tool")]) T[el.getAttribute("data-tool")](el);
 })();

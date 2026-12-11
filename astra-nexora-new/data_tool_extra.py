@@ -39,4 +39,13 @@ T = {
 "json-formatter": ("JSON is a text format that software uses to share data. When it arrives as one long line, it is unreadable. A formatter lays it out neatly and points to any error, which saves time when working with websites and tools.",
  "A developer pastes a response from an API as a single line. The formatter lays it out with indents and shows a missing comma on line 7, which is the reason the integration was failing.",
  ["Use the minify option before sending data to reduce size","Check quotes and commas first when you see an error","Do not paste secrets such as passwords or private keys"]),
+"emi-calculator": ("A loan looks cheap when you only see the monthly payment. The real cost is the total interest over the whole term. Seeing both numbers before you sign lets you choose the term that fits your cash flow without overpaying.",
+ "A shop owner needs Rs 5,00,000 for a billing counter and shelves. At 12 percent for 36 months the EMI is about Rs 16,607 and the total interest about Rs 97,800. At 24 months the EMI rises to about Rs 23,537 but the interest falls to about Rs 64,900.",
+ ["Compare offers at the same term, not just the same rate","Ask whether the rate is reducing balance or flat","Keep the EMI under a share of monthly income you are sure about"]),
+"business-name-ideas": ("A good name is short, easy to say and easy to spell. Writing down many options quickly helps you see patterns and pick one that feels right, instead of settling on the first thing that comes to mind.",
+ "A tailor in Madurai types 'stitch, thread'. The tool suggests names like Stitchly, ThreadHub and Stitch & Co. She checks the domain, finds ThreadHub is free, and tests how it sounds when answering the phone.",
+ ["Say each name aloud as if answering a call","Check the domain and social handles before printing anything","Avoid names that are hard to spell for your customers"]),
+"proposal-generator": ("Clients decide faster when they get a clear written proposal. It shows you understood the work, states the price and time, and removes back-and-forth. A simple one sent the same day often beats a fancy one sent next week.",
+ "A freelance designer fills in the client name, 'logo and brand colours', Rs 15,000 and 10 days. The tool produces a one-page proposal with scope, price, timeline and next steps. She prints it to PDF and attaches it to her email.",
+ ["State what is not included as clearly as what is","Give a date until which the price is valid","Ask for an advance before work starts"]),
 }

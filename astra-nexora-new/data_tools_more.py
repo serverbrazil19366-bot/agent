@@ -1,0 +1,17 @@
+MORE = [
+ {"slug":"emi-calculator","name":"EMI Calculator","cat":"business","catname":"Marketing & Growth","icon":"calc","tag":"Finance tool",
+  "plain":"Work out the monthly EMI, total interest and total cost of any loan before you sign.",
+  "uses":["Compare two loan offers from different banks","Plan equipment or vehicle purchases for your business","See how a shorter term changes the interest you pay"],
+  "steps":["Enter the loan amount","Enter the yearly interest rate and the term in months","Read the monthly EMI and total interest","Change the term to compare options"],
+  "faq":[("How is EMI calculated?","With the standard reducing-balance formula: EMI = P x r x (1+r)^n / ((1+r)^n - 1), where r is the monthly rate and n the number of months."),("Will my bank show the same number?","Usually yes for a plain loan. Processing fees, insurance or rounding can make the bank's figure slightly different."),("Is anything saved?","No. The calculation happens in your browser and nothing is sent to us.")]},
+ {"slug":"business-name-ideas","name":"Business Name Ideas","cat":"business","catname":"Marketing & Growth","icon":"spark","tag":"Branding tool",
+  "plain":"Mix your keywords with common prefixes and endings to get a long list of name ideas, then copy the ones you like.",
+  "uses":["Brainstorm names for a new shop, studio or app","Find a short, easy-to-spell brand name","Get a starting list to check for domains and social handles"],
+  "steps":["Type one to three words about your business","Pick a style: modern, friendly or classic","Scroll through the ideas","Copy your favourites and check that the domain is free"],
+  "faq":[("Are these names available?","We cannot check that. Always search the name, the domain and social handles before you commit.") ,("Is this artificial intelligence?","No. It combines your words with a fixed list of endings and prefixes, so the same input always gives the same ideas."),("Can I use the names commercially?","Names are simple word mixes, but check trademarks in your country before registering.")]},
+ {"slug":"proposal-generator","name":"Quick Proposal Writer","cat":"business","catname":"Marketing & Growth","icon":"invoice","tag":"Business document",
+  "plain":"Fill in a few details and get a clean, ready-to-send proposal you can copy into an email or print as a PDF.",
+  "uses":["Send a clear quote to a new client the same day","Keep scope, price and timeline in one place","Print to PDF from your browser and attach it"],
+  "steps":["Enter your name and the client's name","Describe the work, price and timeline","Review the proposal on the right","Copy the text or print it to PDF"],
+  "faq":[("Is this legally binding?","It is a plain proposal, not a contract. For anything large, have a lawyer review the agreement."),("Where is my data stored?","Nowhere. Everything stays in your browser and disappears when you close the tab."),("Can I change the wording?","Yes. Copy the text and edit it freely.")]},
+]

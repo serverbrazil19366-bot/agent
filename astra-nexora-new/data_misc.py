@@ -105,7 +105,7 @@ ARTICLES = [
   "Prioritise changes that bring clear benefit with low risk, and introduce them one at a time.",
   "Involve your team. People who do the work every day know where the friction is, and they need to be comfortable with the change for it to succeed.",
   "Finally, measure whether the change helped, using simple measures such as time saved, fewer errors or happier customers."]),
- ("technology-trends-shaping-the-digital-landscape","Technology Trends Shaping the Digital Landscape","Technology & Innovation",5,"photo-1519389950473-47ba0277781c",[
+ ("technology-trends-shaping-the-digital-market","Technology Trends Shaping the Digital Landscape","Technology & Innovation",5,"photo-1519389950473-47ba0277781c",[
   "Several technology themes are shaping how businesses work: artificial intelligence, automation, cloud-based tools, and growing attention to privacy and security.",
   "Cloud tools let teams share information and work from anywhere without maintaining their own servers. Many small businesses already rely on them daily.",
   "AI and automation are moving from specialist projects into everyday tools, from writing assistants to scheduling and customer support helpers.",

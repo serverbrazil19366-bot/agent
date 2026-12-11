@@ -31,7 +31,7 @@ X = {
  ["Map how a customer finds you, enquires and pays","Circle the slowest or most error-prone step","Pick one fix you can finish in a month","Train the people who will use it","Review what changed before starting the next fix"],
  ["Buying software before understanding the process","Trying to change everything at once","Leaving staff out of the decision"],
  [("Is digital transformation only for large companies?","No. A small business moving bookings online or tracking leads in one place is doing the same thing at a smaller scale."),("How long does it take?","Small improvements can be live in weeks. Treat it as ongoing rather than a one-off project."),("What does it cost?","It depends on what you change. Starting with low-cost tools and proving the value is a sensible approach.")]),
-"technology-trends-shaping-the-digital-landscape": (
+"technology-trends-shaping-the-digital-market": (
  ["AI is becoming everyday software", "Automation connects more tools", "Privacy expectations are rising", "Mobile and voice keep growing", "How to stay current without chasing every trend"],
  ["Follow two or three trustworthy sources, not dozens","Test one new tool per quarter on a small task","Check how trends affect your customers, not just your industry","Write down what you tried and the result","Drop trends that do not help your customers"],
  ["Adopting a tool only because it is popular","Ignoring privacy rules when collecting data","Assuming last year's website still meets expectations"],

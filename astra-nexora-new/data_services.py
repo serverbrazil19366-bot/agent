@@ -91,7 +91,7 @@ S = [
  dict(slug="industry-solutions", short="Industry Solutions", contact="Technology Consulting", related=["digital-marketing","website-development","crm-lead-management"],
   plain="We shape our marketing and technology services to the needs of specific sectors, such as healthcare, education and retail.",
   for_you=["Your sector has its own customers, rules and ways of working.","You want a partner who takes time to understand your field.","You want solutions that fit, not generic ones."],
-  get=["Services tailored to your sector's audience","Websites, marketing and workflows suited to how your industry works","Honest advice on what is realistic for your business"],
+  get=["Services made to your sector's audience","Websites, marketing and workflows suited to how your industry works","Honest advice on what is realistic for your business"],
   faq=[("Which industries do you work with?","See the sectors listed on this page. If yours is not listed, contact us and we will tell you honestly whether we can help."),
        ("Do you know my industry's regulations?","We follow the guidance you provide and recommend you confirm legal or regulatory requirements with a qualified professional.")]),
  dict(slug="emerging-technology", short="Emerging Technology", contact="Technology Consulting", related=["ai-automation","digital-transformation","software-technology"],
