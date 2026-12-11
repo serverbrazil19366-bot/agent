@@ -415,6 +415,8 @@ model ProjectAttachment {
 model Review {
   id        String   @id @default(cuid())
   userId    String
+  freelancerId String?
+  projectId String?
   productId String?
   rating    Int
   body      String?
@@ -422,6 +424,9 @@ model Review {
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])
   product   Product? @relation(fields: [productId], references: [id])
+
+  @@unique([projectId, userId])
+  @@index([freelancerId, approved])
 }
 
 model Notification {

@@ -9,6 +9,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Profile({ params }: { params: Promise<{ slug: string }> }) {
   const f = await db.freelancerProfile.findFirst({ where: { slug: (await params).slug, status: "APPROVED" }, include: { user: { select: { name: true } }, portfolio: true } });
   if (!f) notFound();
+  const reviews = await db.review.findMany({ where: { freelancerId: f.id, approved: true }, include: { user: { select: { name: true } } }, orderBy: { createdAt: "desc" }, take: 20 });
+  const avg = reviews.length ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length : 0;
   const links = (f.links ?? {}) as { portfolio?: string; linkedin?: string };
   return (<section className="section"><div className="wrap">
     <h1>{f.user.name}</h1><p className="lead">{f.headline}</p>
@@ -22,6 +24,8 @@ export default async function Profile({ params }: { params: Promise<{ slug: stri
       {links.linkedin && <a className="btn ghost" href={links.linkedin} rel="noopener nofollow" target="_blank">LinkedIn</a>}
       <Link className="btn" href="/projects/submit">Hire through Astra Nexora</Link>
     </div>
+    {reviews.length > 0 && (<><h2 style={{ marginTop: 28 }}>Client reviews ({avg.toFixed(1)}/5 from {reviews.length})</h2>
+      {reviews.map((r) => <div key={r.id} style={{ marginBottom: 12 }}><strong>{r.rating}/5</strong> {r.user.name}{r.body ? `: ${r.body}` : ""}</div>)}</>)}
     <p className="muted" style={{ marginTop: 18 }}>Projects are managed through Astra Nexora so that scope, updates and payment stay in one place.</p>
   </div></section>);
 }

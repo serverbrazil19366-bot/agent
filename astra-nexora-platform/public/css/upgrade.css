@@ -42,7 +42,7 @@ img{max-width:100%}
 .nx-footer{background:var(--nx-navy);color:#c7d2e6;position:relative;overflow:hidden}
 .nx-footer::before{content:"";position:absolute;right:-8%;top:-40%;width:560px;height:560px;background:radial-gradient(circle,rgba(8,185,239,.16),transparent 65%);pointer-events:none}
 .nx-fwrap{max-width:1320px;margin:auto;padding:76px clamp(18px,3vw,36px) 28px;position:relative}
-.nx-fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.4fr;gap:44px}
+.nx-fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:36px 28px}.nx-fbrand{grid-column:1/-1;max-width:520px}
 .nx-fbrand img{width:190px;height:auto}
 .nx-fbrand p{margin:18px 0 20px;font-size:14px;line-height:1.75;color:#9fb0cb;max-width:320px}
 .nx-social{display:flex;gap:10px;flex-wrap:wrap}
@@ -52,7 +52,7 @@ img{max-width:100%}
 .nx-fcol a,.nx-fcol span{display:block;font-size:14px;color:#a9b8d2;margin-bottom:11px;line-height:1.5;transition:color .2s,transform .2s;overflow-wrap:anywhere}
 .nx-fcol a:hover{color:#fff;transform:translateX(3px)}
 .nx-fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:52px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#8396b4}
-@media(max-width:980px){.nx-fgrid{grid-template-columns:1fr 1fr;gap:34px}.nx-fbrand{grid-column:1/-1}}
+@media(max-width:980px){.nx-fgrid{grid-template-columns:repeat(3,1fr);gap:34px}.nx-fbrand{grid-column:1/-1}}
 @media(max-width:520px){.nx-fgrid{grid-template-columns:1fr 1fr}.nx-fcol:last-child{grid-column:1/-1}}
 
 /* floating WhatsApp */

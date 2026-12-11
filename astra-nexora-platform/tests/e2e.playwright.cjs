@@ -57,6 +57,19 @@ const B='http://localhost:3100'; const out=[]; const ok=(n,c)=>{out.push((c?'PAS
  // login lockout/generic error
  await anon.goto(B+'/login');for(let i=0;i<6;i++){await anon.fill('[name=email]',`c${stamp}@t.com`);await anon.fill('[name=password]','wrongwrong'+i);await anon.click('form.stack button[type=submit]');await anon.waitForTimeout(1200)}
  ok('lockout after repeated failures',(await anon.content()).toLowerCase().match(/locked|too many|try again/)!==null);
+
+ // reviews
+ await cust.goto(B+'/dashboard');ok('review form visible for completed project',(await cust.content()).includes('Rate your completed project'));
+ await other.goto(B+'/dashboard');ok('other user has no review form',!(await other.content()).includes('Rate your completed project'));
+ await cust.fill('form:has(select[name=rating]) textarea[name=body]','Great work, delivered on time.');await cust.click('form:has(select[name=rating]) button[type=submit]');await cust.waitForTimeout(1500);
+ ok('review submitted',(await cust.content()).includes('will appear after approval'));
+ await anon.goto(B+'/freelancers');await anon.click('a:has-text("Free Lancer")');await anon.waitForTimeout(800);ok('unapproved review hidden',!(await anon.content()).includes('Great work'));
+ await adm.goto(B+'/admin/reviews');await adm.click('button:has-text("Approve")');await adm.waitForTimeout(1200);
+ await anon.reload();ok('approved review shown',(await anon.content()).includes('Great work'));
+ // hosting records
+ await adm.goto(B+'/admin/sites');await adm.fill('input[name=customerName]','Cust One');await adm.fill('input[name=customerEmail]',`c${stamp}@t.com`);await adm.fill('input[name=plan]','Portfolio site yearly');await adm.fill('input[name=customDomain]','example-client.com');await adm.click('form:has(input[name=customerName]) button[type=submit]');await adm.waitForTimeout(1200);
+ await cust.goto(B+'/dashboard');ok('customer sees own hosting record',(await cust.content()).includes('example-client.com'));
+ await other.goto(B+'/dashboard');ok('other user does not see it',!(await other.content()).includes('example-client.com'));
  ok('no page errors',errs.length===0);
  console.log(out.join('\n'));if(errs.length)console.log(errs);
  await br.close();

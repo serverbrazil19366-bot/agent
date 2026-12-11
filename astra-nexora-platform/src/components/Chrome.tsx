@@ -16,7 +16,7 @@ export async function SiteHeader() {
     {u && (<div className="an-accountbar"><div>
       <span>Signed in as {u.name}</span>
       {u.roles.includes("SELLER") && <a href="/seller">Seller dashboard</a>}
-      {u.roles.includes("ADMIN") && <><a href="/admin/projects">Projects</a><a href="/admin/freelancers">Freelancers</a><a href="/admin/sellers">Sellers</a><a href="/admin/products">Products</a><a href="/admin/messages">Messages</a></>}
+      {u.roles.includes("ADMIN") && <><a href="/admin/projects">Projects</a><a href="/admin/freelancers">Freelancers</a><a href="/admin/sellers">Sellers</a><a href="/admin/products">Products</a><a href="/admin/reviews">Reviews</a><a href="/admin/sites">Sites</a><a href="/admin/messages">Messages</a></>}
       <form action={logout}><button type="submit">Sign out</button></form>
     </div></div>)}
   </>);
