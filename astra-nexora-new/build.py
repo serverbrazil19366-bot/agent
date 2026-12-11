@@ -31,7 +31,7 @@ for p in (SRC / "Home" / "assets").iterdir():
     FILES[f"Home/assets/{p.name}"] = f"/site/assets/{p.name.replace(' ', '-')}"
 
 sys.path.insert(0, str(HERE))
-import subpages, data_services as DS, data_misc as DM
+import subpages, images as IM, data_services as DS, data_misc as DM
 ATTR = re.compile(r'(\b(?:href|src)=)(["\'])([^"\']*)\2')
 
 def rewrite(page: str, m: re.Match) -> str:
@@ -126,15 +126,11 @@ def main() -> None:
         html = enhance(route, html)
         dest.write_text(html, encoding="utf-8")
     urls, _ = subpages.generate(OUT)
-    shutil.copyfile(HERE / "nav.css", OUT / "assets" / "nav.css")
-    menu = "".join(f'<a href="/solutions/{sv["slug"]}">{sv["short"]}</a>' for sv in DS.S)
-    dd = '<div class="anx-dd">\\1' + '<div class="anx-dd-menu">' + menu + '<a class="anx-dd-all" href="/solutions">View all solutions →</a></div></div>'
-    for f in OUT.rglob("*.html"):
-        t = f.read_text(encoding="utf-8")
-        t, n = re.subn(r'(<a href="/solutions"[^>]*>Solutions</a>)', dd, t, count=1)
-        if n: t = t.replace("</head>", '<link rel="stylesheet" href="/site/assets/nav.css">\n</head>', 1)
-        f.write_text(t, encoding="utf-8")
     localise_images()
+    alloc = IM.Alloc()
+    for f in OUT.rglob('*.html'):
+        t = f.read_text(encoding='utf-8'); n = IM.dedupe_page(t, alloc)
+        if n != t: f.write_text(n, encoding='utf-8')
     print(f"built {len(PAGES)} pages + {len(urls)} sub-pages -> {OUT}")
 
 main()

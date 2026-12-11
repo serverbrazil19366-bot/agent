@@ -1,7 +1,7 @@
 /* Posts the page forms to /api/forms. Runs in the capture phase so it replaces the
    old browser-only handlers that shipped with the design. */
 (function () {
-  var IDS = ["contactForm", "developerForm", "productForm", "partnerForm", "newsletterForm"];
+  var IDS = ["contactForm", "developerForm", "productForm", "partnerForm", "newsletterForm", "enquiryForm"];
   function status(form) {
     var el = form.querySelector("[data-form-status]") || document.getElementById("formStatus");
     if (!el || (el.closest("form") !== form && !form.contains(el) && form.parentNode && !form.parentNode.contains(el))) el = null;
@@ -24,7 +24,7 @@
     fetch("/api/forms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, j: j, s: r.status }; }); })
       .then(function (r) {
-        if (r.ok) { form.reset(); out.className += " success"; out.style.color = "#0a7a4b"; out.textContent = form.id === "newsletterForm" ? "Subscribed. Thank you!" : "Thank you. We received your message and will reply soon."; }
+        if (r.ok) { form.reset(); out.className += " success"; out.style.color = "#0a7a4b"; out.textContent = form.id === "newsletterForm" ? "Subscribed. Thank you!" : form.id === "enquiryForm" ? "Thank you. Your enquiry has reached our team. We will reply to your email soon." : "Thank you. We received your message and will reply soon."; }
         else { out.className += " error"; out.style.color = "#b42318"; out.textContent = r.s === 429 ? "Too many attempts. Please try again later." : (r.j && r.j.error) || "Could not send. Please check the fields and try again."; }
       })
       .catch(function () { out.className += " error"; out.style.color = "#b42318"; out.textContent = "Network error. Please try again, or email hello@astranexora.com."; })

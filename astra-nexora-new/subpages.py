@@ -1,7 +1,7 @@
 """Generates the service, product, industry, academy and article sub-pages into public/site."""
 import json, re, html as H
 from pathlib import Path
-import data_services as DS, data_misc as DM, data_services_extra as DX
+import data_services as DS, data_misc as DM, data_services_extra as DX, data_services_detail as DD, images as IM
 
 HERE = Path(__file__).parent
 import os
@@ -22,6 +22,17 @@ EXTRA_CSS = """
 .check-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 28px}.check-cols div{font-size:14px;color:var(--text);padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #eef2f8;line-height:1.5}.check-cols div:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
 .group-title{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.group-title h3{font-size:18px}.group-title i{flex:1;height:1px;background:var(--line)}
 .recv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.recv div{padding:26px;border:1px solid var(--line);border-radius:16px;background:#fff}.recv b{display:block;font-family:'Space Grotesk';font-size:30px;color:var(--cyan);margin-bottom:10px}.recv p{margin:0;font-size:15px;color:var(--text);line-height:1.6}
+.enq-card{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;padding:44px;border:1px solid #dbe6fb;border-radius:24px;background:linear-gradient(120deg,#fff,#f0f6ff);box-shadow:0 20px 60px rgba(16,49,100,.08)}
+.enq-copy h2{margin:12px 0 14px}.enq-copy p{font-size:15px}.enq-copy ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:11px}.enq-copy li{font-size:14px;color:var(--text);font-weight:600;padding-left:26px;position:relative}.enq-copy li:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+.enq-form{display:grid;gap:14px}.enq-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.enq-form label{font-size:12px;font-weight:800;color:var(--navy);display:block;margin-bottom:6px}
+.enq-form input,.enq-form textarea{width:100%;padding:13px 15px;border:1px solid #cfdcf3;border-radius:11px;font:inherit;font-size:14px;background:#fff;color:var(--text)}.enq-form input:focus,.enq-form textarea:focus{outline:2px solid #075bff40;border-color:var(--blue)}.enq-form textarea{min-height:110px;resize:vertical}
+.enq-form .btn{width:100%;padding:16px}.enq-note{font-size:12px;color:var(--body);margin:0}
+.float-enq{position:fixed;right:20px;bottom:20px;z-index:9000;background:var(--blue);color:#fff;padding:14px 20px;border-radius:40px;font-size:13px;font-weight:800;box-shadow:0 12px 30px #075bff55;transition:.25s}.float-enq:hover{transform:translateY(-3px)}
+.take{background:#f3f8ff;border:1px solid #dbe6fb;border-radius:16px;padding:22px 26px;margin:0 0 30px}.take b{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}.take ul{margin:12px 0 0;padding-left:20px}.take li{font-size:15px;line-height:1.7;color:#34445f;margin:6px 0}
+.detail-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:start}.detail-list{display:grid;gap:14px}.detail-item{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}.detail-item i{font-style:normal;font-family:'Space Grotesk';font-weight:700;font-size:20px;color:var(--blue);background:#edf4ff;border-radius:11px;display:grid;place-items:center;height:44px}.detail-item h3{font-size:16px;margin-bottom:5px}.detail-item p{margin:0;font-size:14px;line-height:1.7}
+.side-box{padding:24px;border-radius:16px;background:#fff7f3;border:1px solid #f4d9cc}.side-box h3{font-size:16px;margin-bottom:12px}.side-box ul{margin:0;padding-left:18px}.side-box li{font-size:14px;line-height:1.7;color:#6b3a2b;margin:7px 0}
+.example{margin-top:18px;padding:22px 24px;border-radius:16px;background:#f3f8ff;border:1px dashed #9db9ee}.example small{display:block;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:8px}.example p{margin:0;font-size:14px;line-height:1.8;color:#34445f}
+@media(max-width:900px){.enq-card{grid-template-columns:1fr;padding:28px 22px}.detail-grid{grid-template-columns:1fr}.enq-form .row{grid-template-columns:1fr}}
 .step-do{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff20;font-size:12px;color:#8ce8ff}
 @media(max-width:900px){.glance-grid{grid-template-columns:1fr 1fr}.glance-grid div{border-bottom:1px solid var(--line)}.why-grid{grid-template-columns:1fr}.why-img{position:static;min-height:260px;height:260px}.check-cols,.recv{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.section{padding:52px 0}.glance-grid,.check-cols,.recv,.pair{grid-template-columns:1fr}.glance-grid div{border-right:0}}
@@ -79,12 +90,24 @@ def page(title, desc, body, active="", path="", image=None, jsonld=None, kind="w
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{BASE_CSS}{EXTRA_CSS}</style>{ld}</head><body>
-{nav(active)}<main>{body}</main>{FOOTER}{JS}</body></html>'''
+{nav(active)}<main>{body}</main>{FOOTER}{JS}<script src="/site/assets/forms.js" defer></script></body></html>'''
 
 def crumbs(*parts):
     out = ['<a href="/">Home</a>']
     for p in parts: out.append(f'<a href="{p[1]}">{esc(p[0])}</a>' if p[1] else esc(p[0]))
     return '<div class="crumbs">' + "<span>›</span>".join(out) + "</div>"
+
+def enquiry(topic, page, eyebrow="BOOK A CONSULTATION", heading=None, text=None):
+    heading = heading or f"Enquire about {topic}"
+    text = text or "Tell us a little about your business and what you need. Your message comes straight to our team and we will reply with honest advice."
+    return f'''<section class="section enquiry" id="enquiry"><div class="container"><div class="enq-card"><div class="enq-copy"><span class="eyebrow">{esc(eyebrow)}</span><h2>{esc(heading)}</h2><p>{esc(text)}</p>
+<ul><li>Your enquiry goes straight to our team</li><li>No obligation, just a conversation</li><li>You will get a reply by email</li></ul></div>
+<form class="enq-form" id="enquiryForm" novalidate><input type="hidden" name="page" value="{esc(page)}"><input type="hidden" name="service" value="{esc(topic)}">
+<div class="row"><div><label for="eqName">Your name *</label><input id="eqName" name="name" required minlength="2" maxlength="80" autocomplete="name"></div><div><label for="eqEmail">Email *</label><input id="eqEmail" name="email" type="email" required maxlength="160" autocomplete="email"></div></div>
+<div><label for="eqPhone">Phone (optional)</label><input id="eqPhone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+<div><label for="eqMsg">What would you like help with?</label><textarea id="eqMsg" name="message" maxlength="2000" placeholder="A few lines about your business and what you want to achieve"></textarea></div>
+<button class="btn" type="submit">Send enquiry ↗</button><p class="enq-note">We use your details only to reply to this enquiry.</p><div data-form-status role="status"></div></form></div></div></section>
+<a class="float-enq" href="#enquiry">Enquire now ↗</a>'''
 
 def faq(items):
     rows = "".join(f'<div class="faq-item"><button class="faq-question" type="button">{esc(q)}<span>+</span></button><div class="faq-answer"><p>{esc(a)}</p></div></div>' for q, a in items)
@@ -105,9 +128,12 @@ def generate(out: Path):
     services = json.loads((HERE / "services.json").read_text(encoding="utf-8"))
     assert len(services) == len(DS.S), "services.json and data_services.py are out of step"
     urls = []
+    alloc = IM.Alloc()
     by_slug = {}
     for sv, x in zip(DS.S, services):
         sv = dict(sv); sv.update(title=x["title"], label=x["label"], intro=x["intro"], image=x["image"], alt=x["alt"], groups=x["groups"]); by_slug[sv["slug"]] = sv
+    for sv in by_slug.values(): alloc.use(re.search(r'photo-[\w-]+', sv['image']).group(0))
+    for p in DM.PRODUCTS: alloc.use('photo-' + p['img'].replace('photo-', ''))
     for sv in by_slug.values():
         route = f'/solutions/{sv["slug"]}'; urls.append(route)
         x = DX.X[sv["slug"]]
@@ -116,7 +142,11 @@ def generate(out: Path):
         steps = "".join(f'<div class="journey-card"><div class="journey-number">0{i}</div><h3>{n}</h3><p>{esc(t)}</p><div class="step-do">You: {do[n]}</div></div>' for i, (n, t) in enumerate(DS.STEPS, 1))
         rel = "".join(f'<a class="rel-card" href="/solutions/{r}"><h3>{esc(by_slug[r]["title"])}</h3><p>{esc(by_slug[r]["plain"])}</p><span>Learn more →</span></a>' for r in sv["related"])
         pairs = "".join(f'<div class="pair"><div class="p"><small>The problem</small>{esc(a)}</div><div class="s"><small>How we help</small>{esc(b)}</div></div>' for a, b in x["problems"])
-        why_img = by_slug[sv["related"][0]]["image"]
+        hero_pid = re.search(r"photo-[\w-]+", sv["image"]).group(0)
+        why_img = IM.local(alloc.pick(IM.SERVICE_WHY[sv["slug"]], {hero_pid}))
+        dd = DD.D[sv["slug"]]
+        appr = "".join(f'<div class="detail-item"><i>{i}</i><div><h3>{esc(a)}</h3><p>{esc(b)}</p></div></div>' for i, (a, b) in enumerate(dd["approach"], 1))
+        mist = "".join(f"<li>{esc(m)}</li>" for m in dd["mistakes"])
         glance = [("Best for", sv["for_you"][0].rstrip(".")), ("What we do", sv["plain"].split(",")[0].rstrip(".")), ("How we work", "Four clear steps, shared at every stage"), ("Next step", "A conversation about your business")]
         gl = "".join(f"<div><b>{a}</b><span>{esc(b)}</span></div>" for a, b in glance)
         recv = "".join(f"<div><b>0{i}</b><p>{esc(t)}</p></div>" for i, t in enumerate(sv["get"], 1))
@@ -124,7 +154,7 @@ def generate(out: Path):
         body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-grid"><div class="hero-copy">{crumbs(("Solutions","/solutions"),(sv["title"],""))}
 <span class="eyebrow">{esc(sv["label"])}</span><h1 style="font-size:clamp(38px,5vw,60px)">{esc(sv["title"])}</h1><p>{esc(sv["intro"])}</p>
 <div class="simple-box"><b>In simple words</b><p>{esc(sv["plain"])}</p></div>
-<div class="hero-actions"><a class="btn" href="/contact?service={esc(sv["slug"])}">Talk to us about this ↗</a><a class="btn btn-light" href="/solutions">All solutions</a></div></div>
+<div class="hero-actions"><a class="btn" href="#enquiry">Book a consultation ↗</a><a class="btn btn-light" href="/solutions">All solutions</a></div></div>
 <div class="hero-visual"><img class="hero-image" src="{sv["image"]}" alt="{esc(sv["alt"])}"><div class="hero-image-overlay"></div></div></div></div></section>
 <section class="glance"><div class="container glance-grid">{gl}</div></section>
 <section class="section"><div class="container why-grid"><div><span class="eyebrow">Why it matters</span><h2>Why {esc(sv["short"])} matters for your business</h2><p>{esc(x["why"])}</p>{pairs}</div>
@@ -132,11 +162,14 @@ def generate(out: Path):
 <section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">What we can do</span><h2>What this service can include</h2><p>These are the areas we can help with. We agree together which ones fit your business, so you only pay attention to what matters to you.</p></div>{groups}</div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Is this for you?</span><h2>You may need this if…</h2></div>
 <div class="three">{"".join(f'<div class="category-card"><div class="category-icon">✓</div><p>{esc(t)}</p></div>' for t in sv["for_you"])}</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">In detail</span><h2>How we approach {esc(sv["short"])}</h2><p>Here is what actually happens when we work on this together.</p></div>
+<div class="detail-grid"><div><div class="detail-list">{appr}</div><div class="example"><small>Illustrative example, not a real client</small><p>{esc(dd["example"])}</p></div></div>
+<aside class="side-box"><h3>Mistakes we help you avoid</h3><ul>{mist}</ul></aside></div></div></section>
 <section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>Four simple steps</h2><p>Every project follows the same clear path, so you always know what is happening and what we need from you.</p></div><div class="journey-grid steps">{steps}</div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What you get</span><h2>What you receive</h2></div><div class="recv">{recv}</div></div></section>
 {sectors(sv)}{faq(faqs)}
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Related</span><h2>You may also need</h2></div><div class="rel-grid">{rel}</div></div></section>
-{cta("Ready to talk about "+sv["short"]+"?", "Tell us about your business and what you want to achieve. We will reply with honest advice on how we can help.", "Talk to us about this", "/contact?service="+sv["slug"])}'''
+{enquiry(sv["title"], route)}'''
         ld = {"@context": "https://schema.org", "@type": "Service", "name": sv["title"], "description": sv["plain"], "provider": {"@type": "Organization", "name": "Astra Nexora"}}
         write(out, route, page(sv["title"], sv["plain"], body, "Solutions", route, jsonld=ld))
 
@@ -144,48 +177,75 @@ def generate(out: Path):
     for ind in DM.INDUSTRIES:
         route = f'/solutions/industries/{ind["slug"]}'; urls.append(route)
         rel = "".join(f'<a class="rel-card" href="/solutions/{r}"><h3>{esc(by_slug[r]["title"])}</h3><p>{esc(by_slug[r]["plain"])}</p><span>Learn more →</span></a>' for r in ind["services"])
-        body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{crumbs(("Solutions","/solutions"),("Industry Solutions","/solutions/industry-solutions"),(ind["name"],""))}
+        img = IM.local(alloc.pick(IM.INDUSTRY_KW[ind["slug"]]))
+        n = ind["name"].lower()
+        steps = [("Listen","We learn about your " + n + " business, your customers and what is not working today."),("Choose","We pick the services from this page that fit your needs and budget."),("Deliver","We build and set things up, sharing progress for your feedback."),("Improve","We review what is working and adjust.")]
+        st = "".join(f'<div class="detail-item"><i>{i}</i><div><h3>{a}</h3><p>{esc(b)}</p></div></div>' for i, (a, b) in enumerate(steps, 1))
+        fq = [("Do you understand my sector?", f"We start by listening and learning how your {n} business works. We tell you honestly where we can help and where we cannot."),
+              ("Where would we begin?", "With a conversation about your goals. Often the first step is improving how customers find and contact you."),
+              ("Can you work with the tools I already use?", "In most cases yes. We review what you have and improve or connect it before suggesting anything new."),
+              ("Are there rules we must follow in this sector?", "Rules differ by sector and country. We follow the guidance you give us, and recommend you confirm legal or regulatory points with a qualified professional.")]
+        body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-grid"><div class="hero-copy">{crumbs(("Solutions","/solutions"),("Industry Solutions","/solutions/industry-solutions"),(ind["name"],""))}
 <span class="eyebrow">SOLUTIONS BY INDUSTRY</span><h1 style="font-size:clamp(38px,5vw,60px)">{esc(ind["name"])}</h1><p>{esc(ind["plain"])}</p>
-<div class="hero-actions"><a class="btn" href="/contact?service=industry-solutions">Talk to us ↗</a></div></div></div></section>
+<div class="hero-actions"><a class="btn" href="#enquiry">Book a consultation ↗</a><a class="btn btn-light" href="/solutions/industry-solutions">All sectors</a></div></div>
+<div class="hero-visual"><img class="hero-image" src="{img}" alt="{esc(ind["name"])} solutions"><div class="hero-image-overlay"></div></div></div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What this sector needs</span><h2>Common challenges</h2></div><div class="three">{"".join(f'<div class="category-card"><div class="category-icon">•</div><p>{esc(t)}</p></div>' for t in ind["needs"])}</div></div></section>
 <section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">How we can help</span><h2>Where we can help</h2></div><div class="list-cards">{"".join(f"<div>{esc(t)}</div>" for t in ind["help"])}</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>A typical journey</h2></div><div class="detail-list" style="max-width:820px">{st}</div></div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Services</span><h2>Services we use for this sector</h2></div><div class="rel-grid">{rel}</div></div></section>
-{cta("Tell us about your "+ind["name"].lower()+" business","Every business is different. Share what you need and we will give honest advice.","Talk to us","/contact?service=industry-solutions")}'''
+{faq(fq)}{enquiry(ind["name"] + " solutions", route, heading="Tell us about your " + n + " business")}'''
         write(out, route, page(ind["name"] + " Solutions", ind["plain"], body, "Solutions", route))
 
     # products
     for p in DM.PRODUCTS:
         route = f'/products/{p["slug"]}'; urls.append(route)
+        who = {"leadreach": ["Small businesses that receive enquiries from many places","Teams that want a simple follow-up routine","Owners who want to see where customers come from"],
+               "dentalsuite": ["Dental clinic owners and managers","Practices that want connected, simpler daily workflows","Teams who want to reduce repeated manual work"],
+               "astra-store": ["Business owners looking for ready-made templates","Freelancers and creators who want to share resources","Anyone who prefers tidy, reusable tools"]}[p["slug"]]
+        fq = [("Can I buy or use it today?", "Not yet. " + p["name"] + " is at the " + p["status"].lower() + " stage. Share your interest and we will keep you informed."),
+              ("Can I influence what is built?", "Yes. Early feedback shapes the product. Tell us what would be most useful for you."),
+              ("Is the feature list final?", "No. What you see here is the direction we are exploring. Features and availability may change.")]
         body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{crumbs(("Products","/products"),(p["name"],""))}
 <span class="status-pill">{esc(p["status"])} · {esc(p["tag"])}</span><h1 style="font-size:clamp(38px,5vw,60px)">{esc(p["name"])}</h1><p>{esc(p["plain"])}</p>
-<div class="hero-actions"><a class="btn" href="/contact">Share your interest ↗</a><a class="btn btn-light" href="/products">All products</a></div></div></div></section>
+<div class="hero-actions"><a class="btn" href="#enquiry">Share your interest ↗</a><a class="btn btn-light" href="/products">All products</a></div></div></div></section>
 <section class="section"><div class="container"><div class="intro"><div><span class="eyebrow">The problem</span><h2>Why this exists</h2><p>{esc(p["problem"])}</p></div>
-<img class="intro-image" src="{UNS.format(p["img"],1100)}" alt="{esc(p["name"])}" loading="lazy"></div></div></section>
-<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">Direction</span><h2>What we are exploring</h2></div><div class="list-cards">{"".join(f"<div>{esc(t)}</div>" for t in p["ideas"])}</div><div class="note-box"><b>Please note:</b> {esc(p["note"])}</div></div></section>
-{cta("Interested in "+p["name"]+"?","Tell us what you would want from it. Your feedback helps shape what we build.","Share your interest","/contact")}'''
+<img class="intro-image" src="{IM.local('photo-' + p['img'].replace('photo-',''))}" alt="{esc(p["name"])}" loading="lazy"></div></div></section>
+<section class="section featured"><div class="container"><div class="detail-grid"><div><div class="section-head"><span class="eyebrow">Direction</span><h2>What we are exploring</h2></div><div class="list-cards">{"".join(f"<div>{esc(t)}</div>" for t in p["ideas"])}</div></div>
+<aside class="side-box" style="background:#f3f8ff;border-color:#dbe6fb"><h3>Who it is for</h3><ul>{"".join("<li style=color:#34445f>"+esc(w)+"</li>" for w in who)}</ul></aside></div><div class="note-box"><b>Please note:</b> {esc(p["note"])}</div></div></section>
+{faq(fq)}{enquiry(p["name"], route, "SHARE YOUR INTEREST", "Interested in " + p["name"] + "?", "Tell us what you would want from it. Your feedback helps shape what we build, and your message comes straight to our team.")}'''
         write(out, route, page(p["name"], p["plain"], body, "Products", route, UNS.format(p["img"], 1200)))
 
     # academy
     for a in DM.ACADEMY:
         route = f'/academy/{a["slug"]}'; urls.append(route)
-        body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{crumbs(("Nexora Academy","/academy"),(a["name"],""))}
+        img = IM.local(alloc.pick(IM.ACADEMY_KW[a["slug"]]))
+        levels = [("Beginner","Understand the basics and key terms without any prior experience."),("Skill builder","Apply the ideas to real tasks and build confidence."),("Advanced","Plan, measure and improve work independently.")]
+        lv = "".join(f'<div class="detail-item"><i>{i}</i><div><h3>{x}</h3><p>{esc(y)}</p></div></div>' for i, (x, y) in enumerate(levels, 1))
+        fq = [("When will courses be available?", "Nexora Academy is being developed and content will be introduced step by step. Share what you want to learn so we can prioritise."),
+              ("Do I need experience?", "No. The plan includes beginner material for every learning area."),
+              ("Will there be certificates?", "Not confirmed yet. We will announce details when learning content is launched.")]
+        body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-grid"><div class="hero-copy">{crumbs(("Nexora Academy","/academy"),(a["name"],""))}
 <span class="status-pill">Learning area · Content being developed</span><h1 style="font-size:clamp(38px,5vw,60px)">{esc(a["name"])}</h1><p>{esc(a["plain"])}</p>
-<div class="hero-actions"><a class="btn" href="/contact">Tell us what you want to learn ↗</a><a class="btn btn-light" href="/academy">All learning areas</a></div></div></div></section>
-<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Planned topics</span><h2>What this area will cover</h2></div><div class="list-cards">{"".join(f"<div>{esc(t)}</div>" for t in a["topics"])}</div>
-<div class="note-box">Nexora Academy is being developed. Courses and guides will be introduced step by step. Tell us what you would like to learn and we will take it into account.</div></div></section>
-{cta("Help shape Nexora Academy","Which skills would help you or your team most? Send us your thoughts.","Share your ideas","/contact")}'''
+<div class="hero-actions"><a class="btn" href="#enquiry">Tell us what you want to learn ↗</a><a class="btn btn-light" href="/academy">All learning areas</a></div></div>
+<div class="hero-visual"><img class="hero-image" src="{img}" alt="{esc(a["name"])}"><div class="hero-image-overlay"></div></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Planned topics</span><h2>What this area will cover</h2></div><div class="list-cards">{"".join(f"<div>{esc(t)}</div>" for t in a["topics"])}</div></div></section>
+<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">Learning path</span><h2>Three planned levels</h2></div><div class="detail-list" style="max-width:820px">{lv}</div><div class="note-box">Nexora Academy is being developed. Courses and guides will be introduced step by step.</div></div></section>
+{faq(fq)}{enquiry(a["name"] + " learning", route, "SHAPE THE ACADEMY", "Help shape Nexora Academy", "Which skills would help you or your team most? Send us your thoughts. Your message comes straight to our team.")}'''
         write(out, route, page(a["name"] + " Learning Area", a["plain"], body, "", route))
 
     # articles
-    for slug, title, cat, mins, img, paras in DM.ARTICLES:
+    for slug, title, cat, mins, img0, paras in DM.ARTICLES:
         route = f'/insights/{slug}'; urls.append(route)
+        img = alloc.pick(IM.ARTICLE_KW[slug])
+        take = "".join(f"<li>{esc(re.split(r'(?<=[.!?]) ', t)[0])}</li>" for t in paras)
         body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{crumbs(("Insights","/insights"),(cat,""))}
 <span class="eyebrow">{esc(cat)}</span><h1 style="font-size:clamp(34px,4.6vw,54px)">{esc(title)}</h1><div class="meta-line"><span>{mins} min read</span><span>By Astra Nexora</span></div></div></div></section>
-<section class="section"><div class="container"><article class="article"><img class="article-hero-img" src="{UNS.format(img,1400)}" alt="{esc(title)}">
+<section class="section"><div class="container"><article class="article"><img class="article-hero-img" src="{IM.local(img)}" alt="{esc(title)}">
+<div class="take"><b>Key takeaways</b><ul>{take}</ul></div>
 {"".join(f"<p>{esc(t)}</p>" for t in paras)}<p style="font-size:14px;color:var(--body)">This article is general information for learning purposes and is not professional, legal or financial advice.</p>
 <a class="btn btn-light" href="/insights">← All articles</a></article></div></section>
-{cta("Want help putting this into practice?","Talk to us about your business. We will give honest, practical suggestions.","Start a conversation","/contact")}'''
-        ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "image": UNS.format(img, 1400), "author": {"@type": "Organization", "name": "Astra Nexora"}, "publisher": {"@type": "Organization", "name": "Astra Nexora"}}
-        write(out, route, page(title, paras[0][:155], body, "Insights", route, UNS.format(img, 1200), ld, "article"))
+{enquiry(title, route, "NEED HELP?", "Want help putting this into practice?", "Tell us about your business. Your message comes straight to our team and we will reply with practical suggestions.")}'''
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "image": f"{SITE}{IM.local(img)}", "author": {"@type": "Organization", "name": "Astra Nexora"}, "publisher": {"@type": "Organization", "name": "Astra Nexora"}}
+        write(out, route, page(title, paras[0][:155], body, "Insights", route, f"{SITE}{IM.local(img)}", ld, "article"))
     (out / "_subpage_urls.json").write_text(json.dumps(urls), encoding="utf-8")
     return urls, by_slug
