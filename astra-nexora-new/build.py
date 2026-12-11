@@ -72,6 +72,9 @@ def localise_images() -> None:
         else:
             failed.append(pid); dst.unlink(missing_ok=True)
     ok = set(ids) - set(failed)
+    local_ids = {m.group(1) for f in files for m in re.finditer(r"/site/img/(photo-[\w-]+)\.jpg", f.read_text(encoding="utf-8"))}
+    for pid in local_ids:
+        if (cache / f"{pid}.jpg").exists(): shutil.copyfile(cache / f"{pid}.jpg", OUT / "img" / f"{pid}.jpg")
     for f in files:
         t = f.read_text(encoding="utf-8")
         t = IMG_RE.sub(lambda m: f"/site/img/{m.group(1)}.jpg" if m.group(1) in ok else m.group(0), t)
@@ -79,17 +82,66 @@ def localise_images() -> None:
         f.write_text(t, encoding="utf-8")
     print(f"images: {len(ok)} local, {len(failed)} failed {failed}")
 
+def optimise() -> None:
+    """Speed: shrink photos, convert the big PNG to WebP, lazy-load below-the-fold images."""
+    from PIL import Image
+    saved = 0
+    for f in (OUT / "img").glob("*.jpg"):
+        b = f.stat().st_size
+        im = Image.open(f).convert("RGB")
+        if im.width > 1280: im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
+        im.save(f, "JPEG", quality=72, optimize=True, progressive=True); saved += b - f.stat().st_size
+    for f in (OUT / "assets").glob("*.png"):
+        if f.stat().st_size < 300_000: continue
+        im = Image.open(f)
+        if im.width > 1400: im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS)
+        w = f.with_suffix(".webp"); im.save(w, "WEBP", quality=80, method=6); saved += f.stat().st_size - w.stat().st_size
+        for h in list(OUT.rglob("*.html")) + list(OUT.rglob("*.css")):
+            s = h.read_text(encoding="utf-8")
+            if f.name in s: h.write_text(s.replace(f.name, w.name), encoding="utf-8")
+        f.unlink()
+    img_re = re.compile(r"<img\b([^>]*)>")
+    for f in OUT.rglob("*.html"):
+        t = f.read_text(encoding="utf-8"); n = [0]
+        def lazy(m):
+            n[0] += 1; a = m.group(1)
+            if n[0] <= 2 or "loading=" in a: return m.group(0)
+            return f'<img loading="lazy" decoding="async"{a}>'
+        t2 = img_re.sub(lazy, t)
+        if t2 != t: f.write_text(t2, encoding="utf-8")
+    print(f"optimise: saved {saved/1e6:.1f} MB")
+
+def replace_grid(html: str, open_re: str, inner: str) -> str:
+    m = re.search(open_re, html)
+    assert m, open_re
+    end = html.index("\n  </div>\n", m.end())
+    return html[:m.end()] + "\n" + inner + html[end:]
+
 def enhance(route: str, html: str) -> str:
     """Page-specific links from the overview pages to the new sub-pages."""
     if route == "/solutions":
+        import subpages as SPG
+        svcs = json.loads((HERE / "services.json").read_text(encoding="utf-8")); pos = 0
+        for sv, x in zip(DS.S, svcs):
+            for g in x["groups"]:
+                for it in g["items"]:
+                    tag = f"<li>{it.replace('&', '&amp;')}</li>"
+                    if tag not in html[pos:]: tag = f"<li>{it}</li>"
+                    i = html.find(tag, pos)
+                    assert i >= 0, (sv["slug"], it)
+                    new = f'<li><a class="item-link" href="/solutions/{sv["slug"]}/{SPG.slugify(it)}">{it.replace("&", "&amp;")}</a></li>'
+                    html = html[:i] + new + html[i + len(tag):]; pos = i + len(new)
+        html = html.replace("</head>", "<style>.item-link{color:inherit;transition:color .2s}.item-link:hover{color:#075bff;text-decoration:underline}</style></head>", 1)
         slugs = iter(sv["slug"] for sv in DS.S)
         html, n = re.subn(r'<a href="/#contact" class="service-link">.*?</a>', lambda m: (lambda sl: f'<div class="service-actions"><a href="/solutions/{sl}" class="service-link">Learn more about this service ↗</a><a href="/solutions/{sl}#enquiry" class="fx-book">Book a consultation</a></div>')(next(slugs)), html, flags=re.S)
         assert n == len(DS.S), f"expected {len(DS.S)} service links, found {n}"
     if route == "/products":
         for p in DM.PRODUCTS:
             key = p["slug"].replace("-", "")
-            html = html.replace(f'data-product="{key}">Explore Product Details ↗</button>', f'data-product="{key}">Quick look ↗</button> &nbsp; <a class="text-btn" href="/products/{p["slug"]}">Full details →</a> &nbsp; <a class="fx-book" href="/products/{p["slug"]}#enquiry">Share interest</a>')
+            html = html.replace(f'data-product="{key}">Explore Product Details ↗</button>', f'data-product="{key}">Quick look ↗</button> &nbsp; <a class="text-btn" href="/products/{p["slug"]}">Full details →</a> &nbsp; <a class="text-btn" href="/products/{p["slug"]}#demo">Try demo ↗</a> &nbsp; <a class="fx-book" href="/products/{p["slug"]}#enquiry">Share interest</a>')
     if route == "/insights":
+        html = replace_grid(html, r'<div class="article-grid" id="articleGrid">', subpages.insight_cards())
+        html = html.replace("</head>", "<style>.article-card{position:relative}.card-cover{position:absolute;inset:0;z-index:2}.article-read{position:relative;z-index:3}.article-card-image img{width:100%;height:100%;object-fit:cover}</style></head>", 1)
         titles = {a[1]: a[0] for a in DM.ARTICLES}
         def art(m):
             cls, attrs, label = m.group(1), m.group(2), m.group(3)
@@ -102,10 +154,29 @@ def enhance(route: str, html: str) -> str:
     if route == "/academy":
         slugs = iter(a["slug"] for a in DM.ACADEMY)
         html = re.sub(r"<span>Explore subject area ↗</span>", lambda m: (lambda sl: f'<a href="/academy/{sl}"><span>Explore subject area ↗</span></a> <a class="fx-book" style="margin-left:8px" href="/academy/{sl}#enquiry">Enquire</a>')(next(slugs, "")), html)
+    if route == "/marketplace":
+        import market as MKT
+        html = replace_grid(html, r'<div class="market-grid">', MKT.market_cards(only=["qr-code-generator", "seo-snippet-preview", "invoice-generator"], browse=False))
+        html = replace_grid(html, r'<div class="market-grid" id="browseGrid">', MKT.market_cards())
+        html = html.replace("Marketplace listings will be displayed after review and approval.", "Free tools built by Astra Nexora that work right in your browser.")
+        html = html.replace("Approved third-party listings will appear here.", "Tools built by Astra Nexora are ready to use now. Third-party listings appear after review and approval.")
+        html = html.replace("</head>", MKT.LIST_CSS + "</head>", 1)
+    if route == "/digital-store":
+        import market as MKT
+        html = replace_grid(html, r'<div class="product-grid">', MKT.store_cards(limit=3, filterable=False))
+        html = replace_grid(html, r'<div class="product-grid" id="resourceGrid">', MKT.store_cards())
+        html = html.replace("</head>", MKT.LIST_CSS + "</head>", 1)
     if route == "/contact":
         m = {sv["slug"]: {"option": sv["contact"], "title": sv["short"]} for sv in DS.S}
         html = html.replace("</body>", f"<script>window.ANX_SERVICES={json.dumps(m)};</script>\n</body>", 1)
     return html
+
+def prune() -> None:
+    """Remove images no page uses any more, and the old generated art folder."""
+    shutil.rmtree(OUT / "art", ignore_errors=True)
+    text = "".join(f.read_text(encoding="utf-8", errors="ignore") for ext in ("*.html", "*.css") for f in OUT.rglob(ext))
+    for f in (OUT / "img").glob("*.jpg"):
+        if f.name not in text: f.unlink()
 
 def main() -> None:
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
@@ -127,6 +198,9 @@ def main() -> None:
         html = enhance(route, html)
         dest.write_text(html, encoding="utf-8")
     urls, _ = subpages.generate(OUT)
+    import market as MKT
+    urls += MKT.tool_pages(OUT) + MKT.store_pages(OUT)
+    (OUT / "_subpage_urls.json").write_text(json.dumps(urls), encoding="utf-8")
     localise_images()
     alloc = IM.Alloc()
     for f in OUT.rglob('*.html'):
@@ -134,6 +208,11 @@ def main() -> None:
         if 'assets/fx.js' not in n:
             n = n.replace('</head>', '<link rel="stylesheet" href="/site/assets/fx.css">\n</head>', 1).replace('</body>', '<script src="/site/assets/fx.js" defer></script>\n</body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')
+    text = "".join(f.read_text(encoding="utf-8", errors="ignore") for f in OUT.rglob("*.html"))
+    for pid in set(re.findall(r"/site/img/(photo-[\w-]+)\.jpg", text)):
+        if not (OUT / "img" / f"{pid}.jpg").exists() and (HERE / "images" / f"{pid}.jpg").exists(): shutil.copyfile(HERE / "images" / f"{pid}.jpg", OUT / "img" / f"{pid}.jpg")
+    optimise()
+    prune()
     print(f"built {len(PAGES)} pages + {len(urls)} sub-pages -> {OUT}")
 
 main()

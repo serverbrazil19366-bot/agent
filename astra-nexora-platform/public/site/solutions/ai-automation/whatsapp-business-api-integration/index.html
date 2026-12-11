@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Business API Integration | AI &amp; Automation | Astra Nexora</title><meta name="description" content="Connecting your systems to the official WhatsApp Business API."><meta name="theme-color" content="#061632">
+<link rel="canonical" href="https://astranexora.com/solutions/ai-automation/whatsapp-business-api-integration"><link rel="icon" href="/icon.png">
+<meta property="og:title" content="WhatsApp Business API Integration | AI &amp; Automation | Astra Nexora"><meta property="og:description" content="Connecting your systems to the official WhatsApp Business API."><meta property="og:type" content="website"><meta property="og:url" content="https://astranexora.com/solutions/ai-automation/whatsapp-business-api-integration">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#061632;
+  --blue:#075BFF;
+  --cyan:#08B9EF;
+  --white:#fff;
+  --soft:#F5F8FD;
+  --text:#101D35;
+  --body:#526078;
+  --line:#E6ECF4;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+img{max-width:100%;display:block}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.15;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(43px,6vw,72px)}
+h2{font-size:clamp(31px,4vw,46px)}
+p{color:var(--body);line-height:1.8}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+.gradient{background:linear-gradient(90deg,var(--blue),var(--cyan));background-clip:text;-webkit-background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:40px;background:var(--blue);color:white;font-size:13px;font-weight:700;border:1px solid var(--blue);transition:.25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #075bff30}
+.btn-light{background:white;color:var(--navy);border-color:var(--line)}
+.btn-light:hover{color:var(--blue);border-color:var(--blue)}
+.section{padding:95px 0}
+.section-head{max-width:720px;margin-bottom:42px}
+.section-head h2{margin:14px 0}
+.section-head p{font-size:14px}
+
+/* HEADER */
+.anx-header{height:78px;position:sticky;top:0;z-index:9999;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 3px 18px rgba(6,22,50,.035)}
+.anx-nav{width:min(1440px,calc(100% - 70px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.anx-logo{width:155px;height:64px;display:flex;align-items:center;flex-shrink:0}
+.anx-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.anx-links{display:flex;align-items:center;gap:clamp(12px,1.7vw,23px)}
+.anx-links a{position:relative;font-size:12px;font-weight:700;color:#344158;white-space:nowrap;transition:color .25s ease,transform .25s ease}
+.anx-links a:not(.anx-cta)::after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:var(--blue);border-radius:4px;transition:width .25s ease}
+.anx-links a:hover,.anx-links a.anx-active{color:var(--blue)}
+.anx-links a:not(.anx-cta):hover::after,.anx-links a:not(.anx-cta).anx-active::after{width:100%}
+.anx-links .anx-cta{background:var(--blue);color:#fff;padding:12px 19px;border-radius:40px;box-shadow:0 6px 16px rgba(7,91,255,.16)}
+.anx-links .anx-cta:hover{background:#0648D8;color:#fff;transform:translateY(-2px)}
+.anx-menu-btn{display:none;width:42px;height:40px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
+
+/* HERO */
+.hero{padding:82px 0 90px;background:linear-gradient(120deg,#F6F9FF,#ECF5FF);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:600px;height:600px;border:1px solid #075bff18;border-radius:50%;right:-240px;top:-330px;box-shadow:0 0 0 65px #075bff08,0 0 0 130px #075bff05}
+.hero-grid{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:55px;position:relative;z-index:1}
+.hero-copy h1{margin:18px 0 20px}
+.hero-copy p{max-width:550px;font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-visual{position:relative;min-width:0}
+.hero-image{height:405px;width:100%;object-fit:cover;border-radius:22px;box-shadow:0 25px 70px #06163220}
+.hero-image-overlay{position:absolute;inset:0;border-radius:22px;background:linear-gradient(0deg,#061632a8,transparent 60%)}
+.hero-visual-label{position:absolute;bottom:25px;left:25px;color:white}
+.hero-visual-label span{font-size:10px;color:#8ce8ff;font-weight:800;letter-spacing:2px}
+.hero-visual-label h3{font-size:25px;margin-top:7px}
+.float-card{position:absolute;top:24px;left:-22px;background:white;padding:15px 19px;border-radius:13px;box-shadow:0 15px 35px #06163218;font-size:12px;font-weight:800}
+.float-card small{display:block;color:var(--body);font-weight:500;margin-top:3px}
+
+/* INTRO */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro h2{margin:15px 0}
+.intro p{font-size:14px}
+.intro-image{height:370px;width:100%;object-fit:cover;border-radius:20px}
+.intro-points{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+.intro-points span{font-size:12px;font-weight:700;background:#edf4ff;color:var(--blue);padding:9px 13px;border-radius:30px}
+
+/* PRODUCTS */
+.featured{background:var(--soft)}
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.product-card{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.3s}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 55px #06163212}
+.product-visual{height:260px;position:relative;overflow:hidden;background:#eaf2ff}
+.product-visual img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.product-card:hover .product-visual img{transform:scale(1.04)}
+.product-visual:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#06163245)}
+.status{position:absolute;z-index:2;top:17px;left:17px;background:white;padding:8px 12px;border-radius:30px;font-size:10px;font-weight:800;color:var(--blue)}
+.status.developing{color:#096e9e}
+.status.planned{color:#53647d}
+.product-content{padding:27px}
+.product-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.product-top h3{font-size:24px}
+.product-tag{font-size:10px;font-weight:800;color:var(--blue);letter-spacing:1px;text-transform:uppercase}
+.product-content p{font-size:13px;margin:13px 0 20px}
+.product-features{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}
+.product-features span{font-size:10px;color:#43536d;background:#f1f5fa;padding:7px 10px;border-radius:6px}
+.text-btn{border:0;background:none;color:var(--blue);font-size:12px;font-weight:800;cursor:pointer;padding:0}
+.text-btn:hover{text-decoration:underline}
+
+/* CATEGORIES */
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category-card{padding:25px;border:1px solid var(--line);border-radius:16px;transition:.25s}
+.category-card:hover{border-color:#b8d0ff;box-shadow:0 12px 35px #075bff0d;transform:translateY(-4px)}
+.category-icon{width:45px;height:45px;display:grid;place-items:center;background:#edf4ff;color:var(--blue);border-radius:12px;font-size:21px;margin-bottom:18px}
+.category-card h3{font-size:17px;margin-bottom:9px}
+.category-card p{font-size:12px;margin:0}
+
+/* JOURNEY */
+.journey{background:var(--navy);color:white}
+.journey .section-head p{color:#bdcce0}
+.journey .eyebrow{color:#7de3ff}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.journey-card{border:1px solid #ffffff20;background:#ffffff09;border-radius:17px;padding:25px}
+.journey-number{font-family:'Space Grotesk';font-size:32px;color:#55cfff;font-weight:700;margin-bottom:22px}
+.journey-card h3{font-size:18px;margin-bottom:10px}
+.journey-card p{font-size:12px;color:#bdcce0;margin:0}
+
+/* CUSTOM SOLUTIONS */
+.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.custom-image{height:390px;width:100%;object-fit:cover;border-radius:20px}
+.custom-copy h2{margin:14px 0}
+.custom-copy p{font-size:14px}
+.custom-list{display:grid;gap:12px;margin:22px 0}
+.custom-list div{font-size:13px;font-weight:700}
+.custom-list span{color:var(--blue);margin-right:9px}
+
+/* FAQ */
+.faq-section{background:var(--soft)}
+.faq-list{max-width:850px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{width:100%;padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:15px;border:0;background:none;text-align:left;font-size:15px;font-weight:800;color:var(--text);cursor:pointer}
+.faq-question span{font-size:22px;color:var(--blue);transition:.2s}
+.faq-answer{display:none;padding:0 35px 18px 0}
+.faq-answer p{font-size:13px;margin:0}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* CTA */
+.cta{padding:90px 0;background:var(--soft)}
+.cta-card{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:50px;padding:55px;border:1px solid #e1eaff;border-radius:24px;background:linear-gradient(120deg,#fff,#f0f6ff);box-shadow:0 20px 60px rgba(16,49,100,.07);overflow:hidden}
+.cta-content{max-width:580px}
+.cta .eyebrow{display:block;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:20px}
+.cta h2{color:var(--navy);font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-1.5px;margin:0 0 20px}
+.cta p{color:var(--body);font-size:14px;line-height:1.8;margin:0 0 28px}
+.cta-image{width:100%;height:340px;overflow:hidden;border-radius:18px}
+.cta-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.cta-image:hover img{transform:scale(1.04)}
+
+/* FOOTER */
+.footer{background:#041027;color:white;padding:60px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px;padding-bottom:40px}
+.footer-logo{width:175px;height:70px;display:flex;align-items:center;margin-bottom:15px}
+.footer-logo img{width:100%;height:100%;object-fit:contain;object-position:left}
+.footer-about p{font-size:12px;color:#aab8ce;max-width:280px}
+.footer-col h4{font-size:13px;margin-bottom:17px}
+.footer-col a{display:block;font-size:12px;color:#aab8ce;margin:11px 0}
+.footer-col a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff18;padding-top:19px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:#91a2bc}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;z-index:20000;background:#061632b8;backdrop-filter:blur(5px);padding:20px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-box{width:min(600px,100%);background:white;border-radius:20px;padding:32px;position:relative;max-height:85vh;overflow:auto}
+.modal-close{position:absolute;right:18px;top:14px;border:0;background:#edf3fb;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.modal-box h2{font-size:29px;margin:15px 0}
+.modal-box p{font-size:13px}
+.modal-meta{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px}
+
+/* REVEAL */
+.reveal{opacity:1;visibility:visible;transform:none}
+
+@media(max-width:1050px){
+ .anx-nav{width:calc(100% - 40px)}
+ .anx-menu-btn{display:block}
+ .anx-links{display:none;position:absolute;top:78px;left:0;right:0;padding:14px 24px 22px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(6,22,50,.10);flex-direction:column;align-items:stretch;gap:0}
+ .anx-links.anx-open{display:flex}
+ .anx-links a{font-size:14px;padding:12px 3px}
+ .anx-links a::after{display:none}
+ .anx-links .anx-cta{text-align:center;margin-top:8px}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 36px)}
+ .anx-header{height:72px}
+ .anx-nav{width:calc(100% - 36px)}
+ .anx-logo{width:145px;height:58px}
+ .anx-links{top:72px}
+ .hero{padding:60px 0}
+ .hero-grid,.intro,.custom-grid{grid-template-columns:1fr;gap:35px}
+ .hero-image{height:310px}
+ .float-card{left:0}
+ .section{padding:70px 0}
+ .intro-image,.custom-image{height:300px}
+ .product-grid{grid-template-columns:1fr}
+ .product-visual{height:220px}
+ .journey-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .footer-about{grid-column:1/-1}
+ .cta{padding:65px 0}
+ .cta-card{grid-template-columns:1fr;padding:30px 24px;gap:30px}
+ .cta-image{height:260px}
+}
+@media(max-width:460px){
+ h1{font-size:42px}
+ .hero-actions .btn{width:100%}
+ .category-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-about{grid-column:auto}
+ .product-content{padding:21px}
+ .product-top h3{font-size:21px}
+ .modal-box{padding:25px 20px}
+ .cta h2{font-size:32px}
+}
+
+.section{padding:66px 0}.section-head{margin-bottom:30px}.cta{padding:60px 0}
+.glance{background:#fff;border-bottom:1px solid var(--line)}.glance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.glance-grid div{padding:22px 24px;border-right:1px solid var(--line)}.glance-grid div:last-child{border:0}.glance-grid b{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}.glance-grid span{font-size:14px;color:var(--text);font-weight:600;line-height:1.5}
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}.why-grid h2{margin:12px 0 16px}.why-grid>div>p{font-size:16px;margin:0 0 24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px;background:#fff}.pair div{padding:16px 18px;font-size:14px;line-height:1.65}.pair .p{background:#fff5f3;color:#8a3a2a;font-weight:700}.pair .s{color:#34445f}.pair small{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;margin-bottom:4px;opacity:.75}
+.why-img{width:100%;height:100%;min-height:380px;object-fit:cover;border-radius:20px;position:sticky;top:100px}
+.check-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 28px}.check-cols div{font-size:14px;color:var(--text);padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #eef2f8;line-height:1.5}.check-cols div:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+.group-title{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.group-title h3{font-size:18px}.group-title i{flex:1;height:1px;background:var(--line)}
+.recv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.recv div{padding:26px;border:1px solid var(--line);border-radius:16px;background:#fff}.recv b{display:block;font-family:'Space Grotesk';font-size:30px;color:var(--cyan);margin-bottom:10px}.recv p{margin:0;font-size:15px;color:var(--text);line-height:1.6}
+.enq-card{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;padding:44px;border:1px solid #dbe6fb;border-radius:24px;background:linear-gradient(120deg,#fff,#f0f6ff);box-shadow:0 20px 60px rgba(16,49,100,.08)}
+.enq-copy h2{margin:12px 0 14px}.enq-copy p{font-size:15px}.enq-copy ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:11px}.enq-copy li{font-size:14px;color:var(--text);font-weight:600;padding-left:26px;position:relative}.enq-copy li:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+.enq-form{display:grid;gap:14px}.enq-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.enq-form label{font-size:12px;font-weight:800;color:var(--navy);display:block;margin-bottom:6px}
+.enq-form input,.enq-form textarea{width:100%;padding:13px 15px;border:1px solid #cfdcf3;border-radius:11px;font:inherit;font-size:14px;background:#fff;color:var(--text)}.enq-form input:focus,.enq-form textarea:focus{outline:2px solid #075bff40;border-color:var(--blue)}.enq-form textarea{min-height:110px;resize:vertical}
+.enq-form .btn{width:100%;padding:16px}.enq-note{font-size:12px;color:var(--body);margin:0}
+.float-enq{position:fixed;right:20px;bottom:20px;z-index:9000;background:var(--blue);color:#fff;padding:14px 20px;border-radius:40px;font-size:13px;font-weight:800;box-shadow:0 12px 30px #075bff55;transition:.25s}.float-enq:hover{transform:translateY(-3px)}
+.take{background:#f3f8ff;border:1px solid #dbe6fb;border-radius:16px;padding:22px 26px;margin:0 0 30px}.take b{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}.take ul{margin:12px 0 0;padding-left:20px}.take li{font-size:15px;line-height:1.7;color:#34445f;margin:6px 0}
+.detail-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:start}.detail-list{display:grid;gap:14px}.detail-item{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}.detail-item i{font-style:normal;font-family:'Space Grotesk';font-weight:700;font-size:20px;color:var(--blue);background:#edf4ff;border-radius:11px;display:grid;place-items:center;height:44px}.detail-item h3{font-size:16px;margin-bottom:5px}.detail-item p{margin:0;font-size:14px;line-height:1.7}
+.side-box{padding:24px;border-radius:16px;background:#fff7f3;border:1px solid #f4d9cc}.side-box h3{font-size:16px;margin-bottom:12px}.side-box ul{margin:0;padding-left:18px}.side-box li{font-size:14px;line-height:1.7;color:#6b3a2b;margin:7px 0}
+.example{margin-top:18px;padding:22px 24px;border-radius:16px;background:#f3f8ff;border:1px dashed #9db9ee}.example small{display:block;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:8px}.example p{margin:0;font-size:14px;line-height:1.8;color:#34445f}
+@media(max-width:900px){.enq-card{grid-template-columns:1fr;padding:28px 22px}.detail-grid{grid-template-columns:1fr}.enq-form .row{grid-template-columns:1fr}}
+.step-do{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff20;font-size:12px;color:#8ce8ff}
+@media(max-width:900px){.glance-grid{grid-template-columns:1fr 1fr}.glance-grid div{border-bottom:1px solid var(--line)}.why-grid{grid-template-columns:1fr}.why-img{position:static;min-height:260px;height:260px}.check-cols,.recv{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.section{padding:52px 0}.glance-grid,.check-cols,.recv,.pair{grid-template-columns:1fr}.glance-grid div{border-right:0}}
+
+.crumbs{font-size:12px;color:var(--body);margin-bottom:18px}.crumbs a{color:var(--blue);font-weight:700}.crumbs span{margin:0 6px;opacity:.6}
+.simple-box{margin-top:24px;padding:20px 22px;border-left:4px solid var(--blue);background:#fff;border-radius:0 14px 14px 0;box-shadow:0 10px 30px #06163210;max-width:560px}
+.simple-box b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}.simple-box p{margin:0;font-size:15px;color:var(--text)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.three .category-card p{font-size:14px;line-height:1.7}
+.chip-group{margin-bottom:26px}.chip-group h3{font-size:17px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);padding:10px 15px;border-radius:30px;color:var(--text)}
+.steps{grid-template-columns:repeat(4,1fr)}.get-list{display:grid;gap:14px;max-width:760px}.get-list div{display:flex;gap:12px;font-size:15px;color:var(--text);line-height:1.6}.get-list span{color:var(--blue);font-weight:800}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rel-card{display:block;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:.25s}.rel-card:hover{border-color:#b8d0ff;transform:translateY(-4px);box-shadow:0 12px 35px #075bff0d}.rel-card h3{font-size:17px;margin-bottom:8px}.rel-card p{font-size:13px;margin:0 0 10px}.rel-card span{font-size:12px;color:var(--blue);font-weight:800}
+.hero.hero-plain{padding:56px 0 64px;min-height:0}.hero-plain .hero-copy{max-width:760px}.hero-plain .hero-image{height:360px}@media(max-width:760px){.hero-plain .hero-image{height:240px}}
+.article{max-width:760px;margin:auto}.article p{font-size:17px;line-height:1.9;color:#34445f;margin:0 0 22px}.article-hero-img{width:100%;height:380px;object-fit:cover;border-radius:20px;margin:30px 0 38px}
+.meta-line{font-size:12px;font-weight:700;color:var(--body);display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.status-pill{display:inline-block;font-size:11px;font-weight:800;color:var(--blue);background:#edf4ff;padding:7px 13px;border-radius:30px;margin-bottom:10px}
+.note-box{background:#fff8e6;border:1px solid #f1dfa8;color:#6b5513;border-radius:14px;padding:18px 20px;font-size:14px;line-height:1.7;margin-top:28px}
+.list-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.list-cards div{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;font-weight:600;color:var(--text)}
+@media(max-width:900px){.three,.rel-grid,.steps,.list-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.three,.rel-grid,.steps,.list-cards{grid-template-columns:1fr}.article-hero-img{height:240px}.hero-plain{padding:50px 0 55px}}
+.item-link{display:flex;justify-content:space-between;gap:8px;color:inherit;transition:.2s}.item-link em{font-style:normal;color:var(--blue);opacity:0;transform:translateX(-6px);transition:.2s}.item-link:hover{color:var(--blue)}.item-link:hover em{opacity:1;transform:none}
+.item-hero-art{width:100%;height:400px;object-fit:cover;border-radius:22px;box-shadow:0 30px 70px rgba(7,40,100,.25)}
+.benefit{margin-top:22px;padding:18px 22px;border-radius:14px;background:linear-gradient(120deg,#eef5ff,#fff);border:1px solid #d6e4fb;max-width:560px}.benefit b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}.benefit p{margin:0;font-size:15px;color:var(--text)}
+.share{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:30px 0 20px;font-size:13px}.share a{padding:8px 16px;border:1px solid var(--line);border-radius:30px;font-weight:700;color:var(--navy);transition:.2s}.share a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}.author{display:flex;gap:16px;align-items:center;padding:20px;border:1px solid var(--line);border-radius:16px;background:#f8fbff;margin-bottom:24px}.author i{font-style:normal;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#075bff,#0a2a8a);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.author b{display:block;color:var(--navy)}.author span{font-size:13px;color:var(--body)}
+.sib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sib{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.25s}.sib:hover{border-color:#b8d0f7;transform:translateY(-3px);box-shadow:0 12px 30px #0a2a6012}.sib{justify-content:space-between}.sib em{font-style:normal;color:var(--blue)}.sib img{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}.sib span{font-size:13px;font-weight:700;line-height:1.35;color:var(--navy)}
+@media(max-width:900px){.sib-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:560px){.sib-grid{grid-template-columns:1fr!important}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "WhatsApp Business API Integration", "description": "Connecting your systems to the official WhatsApp Business API.", "provider": {"@type": "Organization", "name": "Astra Nexora"}}</script><link rel="stylesheet" href="/site/assets/fx.css">
+</head><body>
+<header class="anx-header"><div class="anx-nav"><a class="anx-logo" href="/" aria-label="Astra Nexora Home"><img src="/site/assets/astra-nexora-full-logo.png" alt="Astra Nexora"></a>
+<button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="anx-links" aria-label="Main navigation"><a href="/">Home</a><a href="/solutions" class="anx-active" aria-current="page">Solutions</a><a href="/products">Products</a><a href="/marketplace">Marketplace</a><a href="/digital-store">Digital Store</a><a href="/developers">Developers</a><a href="/insights">Insights</a><a href="/about">About</a><a class="anx-cta" href="/contact">Let's Talk ↗</a></nav></div></header><main><section class="hero hero-plain"><div class="container"><div class="hero-grid"><div class="hero-copy"><div class="crumbs"><a href="/">Home</a><span>›</span><a href="/solutions">Solutions</a><span>›</span><a href="/solutions/ai-automation">AI &amp; Automation</a><span>›</span>WhatsApp Business API Integration</div>
+<span class="eyebrow">SMARTER WORKFLOWS</span><h1 style="font-size:clamp(34px,4.6vw,56px)">WhatsApp Business API Integration</h1>
+<div class="simple-box"><b>In simple words</b><p>Connecting your systems to the official WhatsApp Business API.</p></div>
+<div class="benefit"><b>What it does for you</b><p>Send approved messages and manage conversations at scale.</p></div>
+<div class="hero-actions"><a class="btn" href="#enquiry">Book a consultation ↗</a><a class="btn btn-light" href="/solutions/ai-automation">Back to AI &amp; Automation</a></div></div>
+<div class="hero-visual"><img class="item-hero-art" src="/site/img/photo-1677442136019-21780ecad995.jpg" alt="Artificial intelligence and business automation technology" width="1200" height="800"></div></div></div></section>
+<section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>How we would work on WhatsApp Business API Integration</h2><p>The same four clear steps for every project, so you always know what is happening.</p></div><div class="journey-grid steps"><div class="journey-card"><div class="journey-number">01</div><h3>Discover</h3><p>We listen to your goals, customers and challenges, and look at what you have today.</p></div><div class="journey-card"><div class="journey-number">02</div><h3>Strategize</h3><p>We suggest a clear plan with priorities, so you know what happens and in what order.</p></div><div class="journey-card"><div class="journey-number">03</div><h3>Build</h3><p>We create and set up what we agreed, sharing progress so you can review it.</p></div><div class="journey-card"><div class="journey-number">04</div><h3>Improve</h3><p>We check how it is working, fix what needs fixing and suggest what to do next.</p></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Part of AI &amp; Automation</span><h2>Related in this service</h2></div><div class="sib-grid"><a class="sib" href="/solutions/ai-automation/ai-powered-lead-management"><span>AI-powered Lead Management</span><em>→</em></a><a class="sib" href="/solutions/ai-automation/automated-email-workflows"><span>Automated Email Workflows</span><em>→</em></a><a class="sib" href="/solutions/ai-automation/automated-notifications"><span>Automated Notifications</span><em>→</em></a><a class="sib" href="/solutions/ai-automation/appointment-booking-automation"><span>Appointment Booking Automation</span><em>→</em></a></div></div></section>
+<section class="section faq-section"><div class="container"><div class="section-head"><span class="eyebrow">Common questions</span><h2>Questions people ask</h2></div><div class="faq-list"><div class="faq-item"><button class="faq-question" type="button">Do I need to know technical details about WhatsApp Business API Integration?<span>+</span></button><div class="faq-answer"><p>No. We explain things in plain language and make the choices with you. You only need to know your business and your goals.</p></div></div><div class="faq-item"><button class="faq-question" type="button">How do I get started with WhatsApp Business API Integration?<span>+</span></button><div class="faq-answer"><p>Send an enquiry using the form on this page. We reply by email, ask a few questions and suggest a sensible first step.</p></div></div><div class="faq-item"><button class="faq-question" type="button">Is there any obligation in sending an enquiry?<span>+</span></button><div class="faq-answer"><p>No. An enquiry is just a conversation. You decide whether to go ahead after you hear our advice.</p></div></div></div></div></section><section class="section enquiry" id="enquiry"><div class="container"><div class="enq-card"><div class="enq-copy"><span class="eyebrow">BOOK A CONSULTATION</span><h2>Enquire about WhatsApp Business API Integration</h2><p>Tell us a little about your business and what you need. Your message comes straight to our team and we will reply with honest advice.</p>
+<ul><li>Your enquiry goes straight to our team</li><li>No obligation, just a conversation</li><li>You will get a reply by email</li></ul></div>
+<form class="enq-form" id="enquiryForm" novalidate><input type="hidden" name="page" value="/solutions/ai-automation/whatsapp-business-api-integration"><input type="hidden" name="service" value="AI &amp; Automation › WhatsApp Business API Integration">
+<div class="row"><div><label for="eqName">Your name *</label><input id="eqName" name="name" required minlength="2" maxlength="80" autocomplete="name"></div><div><label for="eqEmail">Email *</label><input id="eqEmail" name="email" type="email" required maxlength="160" autocomplete="email"></div></div>
+<div><label for="eqPhone">Phone (optional)</label><input id="eqPhone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+<div><label for="eqMsg">What would you like help with?</label><textarea id="eqMsg" name="message" maxlength="2000" placeholder="A few lines about your business and what you want to achieve"></textarea></div>
+<button class="btn" type="submit">Send enquiry ↗</button><p class="enq-note">We use your details only to reply to this enquiry.</p><div data-form-status role="status"></div></form></div></div></section>
+<a class="float-enq" href="#enquiry">Enquire now ↗</a></main><footer class="footer"><div class="container"><div class="footer-grid">
+<div class="footer-about"><a class="footer-logo" href="/"><img loading="lazy" decoding="async" src="/site/assets/astra-nexora-white-logo.png" alt="Astra Nexora"></a><p>Bringing digital thinking, creative strategy and emerging technology together to help businesses move forward.</p></div>
+<div class="footer-col"><h4>Explore</h4><a href="/">Home</a><a href="/solutions">Solutions</a><a href="/products">Products</a><a href="/marketplace">Marketplace</a><a href="/digital-store">Digital Store</a></div>
+<div class="footer-col"><h4>Company</h4><a href="/about">About Us</a><a href="/developers">Developers</a><a href="/insights">Insights</a><a href="/academy">Academy</a><a href="/contact">Contact</a></div>
+<div class="footer-col"><h4>Get in Touch</h4><a href="/contact">Start a Conversation ↗</a><a href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+</div><div class="footer-bottom"><span>© <span id="year"></span> Astra Nexora. All rights reserved.</span><span>Strategy. Creativity. Technology.</span></div></div></footer><script>
+(function(){var h=document.querySelector('.anx-header'),b=h.querySelector('.anx-menu-btn'),n=h.querySelector('.anx-links');
+b.addEventListener('click',function(){var o=n.classList.toggle('anx-open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'×':'☰'});})();
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.faq-question').forEach(function(q){q.addEventListener('click',function(){q.closest('.faq-item').classList.toggle('open')})});
+</script><script src="/site/assets/forms.js" defer></script><script src="/site/assets/fx.js" defer></script>
+</body></html>

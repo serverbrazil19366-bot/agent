@@ -17,11 +17,12 @@ const nextConfig = {
           { source: `/${p}/`, destination: `/site/${p}/index.html` },
         ]),
         { source: "/404.html", destination: "/site/404.html" },
-        ...["solutions", "products", "insights", "academy"].flatMap((g) => [
+        ...["solutions", "products", "insights", "academy", "marketplace", "digital-store"].flatMap((g) => [
           { source: `/${g}/:slug`, destination: `/site/${g}/:slug/index.html` },
           { source: `/${g}/:slug/`, destination: `/site/${g}/:slug/index.html` },
         ]),
-        { source: "/solutions/industries/:slug", destination: "/site/solutions/industries/:slug/index.html" },
+        { source: "/solutions/:a/:b", destination: "/site/solutions/:a/:b/index.html" },
+        { source: "/solutions/:a/:b/", destination: "/site/solutions/:a/:b/index.html" },
       ],
     };
   },
@@ -34,7 +35,10 @@ const nextConfig = {
         { key: "X-Frame-Options", value: "SAMEORIGIN" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       ],
-    }];
+    }, 
+    { source: "/site/img/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    { source: "/site/art/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    { source: "/site/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }];
   },
 };
 export default nextConfig;

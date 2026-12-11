@@ -19,6 +19,12 @@ class Alloc:
             if score > bs: best, bs = pid, score
         self.use(best); return best
 
+GLOBAL = Alloc(); _MEMO = {}
+def assign(key, kw, used=()):
+    """Stable photo for a key (item, tool, article...). Same key always gets the same photo."""
+    if key not in _MEMO: _MEMO[key] = GLOBAL.pick(kw, used)
+    return _MEMO[key]
+
 def local(pid, w=None): return f"/site/img/{pid}.jpg"
 
 IMG_TAG = re.compile(r"<img\b[^>]*>")

@@ -865,7 +865,7 @@ p{color:var(--body);line-height:1.8}
 }
 </style>
 
-<link rel="stylesheet" href="/site/assets/fx.css">
+<style>.market-card,.product-card{position:relative}.card-cover{position:absolute;inset:0;z-index:2}.market-link,.preview-btn{position:relative;z-index:3}a.preview-btn{display:inline-block;text-decoration:none}.market-image img,.product-image img{width:100%;height:100%;object-fit:cover}</style><link rel="stylesheet" href="/site/assets/fx.css">
 </head>
 
 <body>
@@ -953,72 +953,29 @@ p{color:var(--body);line-height:1.8}
    <h2>Discover Products Worth <span class="gradient">Exploring.</span></h2>
    <p>
     Explore selected digital tools, software and solutions.
-    Marketplace listings will be displayed after review and approval.
+    Free tools built by Astra Nexora that work right in your browser.
    </p>
   </div>
 
   <div class="market-grid">
-
    <article class="market-card reveal">
-    <div class="market-image">
-     <span class="market-badge">Featured</span>
-     <img
-      src="/site/img/photo-1460925895917-afdab827c52f.jpg"
-      alt="Business analytics software dashboard"
-      loading="lazy"
-     >
-    </div>
-    <div class="market-content">
-     <span class="market-category">Business & Productivity</span>
-     <h3>Business Tools</h3>
-     <p>Discover software and tools designed to support business operations and productivity.</p>
-     <div class="market-meta">
-      <span class="market-owner">Marketplace category</span>
-      <a href="#browse" class="market-link">Explore ↗</a>
-     </div>
-    </div>
+    <a class="card-cover" href="/marketplace/qr-code-generator" aria-label="QR Code Generator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1551650975-87deedd944c3.jpg" alt="QR Code Generator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Design &amp; Resources</span><h3>QR Code Generator</h3><p>Turn any web address, phone number or text into a QR code you can print or share.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/qr-code-generator" class="market-link">Try it ↗</a></div></div>
    </article>
-
    <article class="market-card reveal">
-    <div class="market-image">
-     <span class="market-badge">Explore</span>
-     <img
-      src="/site/img/photo-1551288049-bebda4e38f71.jpg"
-      alt="CRM and data management interface"
-      loading="lazy"
-     >
-    </div>
-    <div class="market-content">
-     <span class="market-category">Software & SaaS</span>
-     <h3>Software Solutions</h3>
-     <p>Find software platforms and digital solutions created for different industries.</p>
-     <div class="market-meta">
-      <span class="market-owner">Marketplace category</span>
-      <a href="#browse" class="market-link">Explore ↗</a>
-     </div>
-    </div>
+    <a class="card-cover" href="/marketplace/seo-snippet-preview" aria-label="SEO Snippet Preview"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1432888622747-4eb9a8efeb07.jpg" alt="SEO Snippet Preview" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Marketing &amp; Growth</span><h3>SEO Snippet Preview</h3><p>See roughly how your page title and description may look in Google results, and check their length.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/seo-snippet-preview" class="market-link">Try it ↗</a></div></div>
    </article>
-
    <article class="market-card reveal">
-    <div class="market-image">
-     <span class="market-badge">Discover</span>
-     <img
-      src="/site/img/photo-1553877522-43269d4ea984.jpg"
-      alt="Creative digital resources workspace"
-      loading="lazy"
-     >
-    </div>
-    <div class="market-content">
-     <span class="market-category">Design & Resources</span>
-     <h3>Digital Resources</h3>
-     <p>Explore useful digital assets, resources and creative tools from independent creators.</p>
-     <div class="market-meta">
-      <span class="market-owner">Marketplace category</span>
-      <a href="#browse" class="market-link">Explore ↗</a>
-     </div>
-    </div>
+    <a class="card-cover" href="/marketplace/invoice-generator" aria-label="Invoice Generator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1517842645767-c639042777db.jpg" alt="Invoice Generator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Business Tools</span><h3>Invoice Generator</h3><p>Create a neat invoice with tax in a minute and save it as a PDF from your browser.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/invoice-generator" class="market-link">Try it ↗</a></div></div>
    </article>
-
   </div>
  </div>
 </section>
@@ -1033,7 +990,7 @@ p{color:var(--body);line-height:1.8}
    <h2>Find the Right <span class="gradient">Digital Solution.</span></h2>
    <p>
     Browse products by category or search for a product.
-    Approved third-party listings will appear here.
+    Tools built by Astra Nexora are ready to use now. Third-party listings appear after review and approval.
    </p>
   </div>
 
@@ -1056,97 +1013,84 @@ p{color:var(--body);line-height:1.8}
        Replace these with approved marketplace listings from your database. -->
 
   <div class="market-grid" id="browseGrid">
-
-   <article class="market-card browse-card" data-category="software" data-name="software platforms">
-    <div class="market-image">
-     <img src="/site/img/photo-1516321318423-f06f85e504b3.jpg" alt="Software platform" loading="lazy">
-    </div>
-    <div class="market-content">
-     <span class="market-category">Software & SaaS</span>
-     <h3>Software Platforms</h3>
-     <p>Explore digital platforms and software products built for modern businesses.</p>
-     <div class="market-meta">
-      <span class="market-owner">Product category</span>
-      <span class="market-price">Explore</span>
-     </div>
-    </div>
+   <article class="market-card browse-card reveal" data-category="design" data-name="qr code generator turn any web address, phone number or text into a qr code you can print or share.">
+    <a class="card-cover" href="/marketplace/qr-code-generator" aria-label="QR Code Generator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1555066931-4365d14bab8c.jpg" alt="QR Code Generator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Design &amp; Resources</span><h3>QR Code Generator</h3><p>Turn any web address, phone number or text into a QR code you can print or share.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/qr-code-generator" class="market-link">Try it ↗</a></div></div>
    </article>
-
-   <article class="market-card browse-card" data-category="business" data-name="business productivity tools">
-    <div class="market-image">
-     <img src="/site/img/photo-1497366754035-f200968a6e72.jpg" alt="Business productivity tools" loading="lazy">
-    </div>
-    <div class="market-content">
-     <span class="market-category">Business Tools</span>
-     <h3>Business & Productivity</h3>
-     <p>Tools and applications that support everyday business activities.</p>
-     <div class="market-meta">
-      <span class="market-owner">Product category</span>
-      <span class="market-price">Explore</span>
-     </div>
-    </div>
+   <article class="market-card browse-card reveal" data-category="business" data-name="utm link builder add tracking tags to your links so google analytics shows exactly which post, ad or email brought each visitor.">
+    <a class="card-cover" href="/marketplace/utm-link-builder" aria-label="UTM Link Builder"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1557838923-2985c318be48.jpg" alt="UTM Link Builder" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Marketing &amp; Growth</span><h3>UTM Link Builder</h3><p>Add tracking tags to your links so Google Analytics shows exactly which post, ad or email brought each visitor.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/utm-link-builder" class="market-link">Try it ↗</a></div></div>
    </article>
-
-   <article class="market-card browse-card" data-category="ai" data-name="ai automation tools">
-    <div class="market-image">
-     <img src="/site/img/photo-1677442136019-21780ecad995.jpg" alt="Artificial intelligence technology" loading="lazy">
-    </div>
-    <div class="market-content">
-     <span class="market-category">AI & Automation</span>
-     <h3>AI & Automation Tools</h3>
-     <p>Discover AI-powered applications and automation products.</p>
-     <div class="market-meta">
-      <span class="market-owner">Product category</span>
-      <span class="market-price">Explore</span>
-     </div>
-    </div>
+   <article class="market-card browse-card reveal" data-category="business" data-name="seo snippet preview see roughly how your page title and description may look in google results, and check their length.">
+    <a class="card-cover" href="/marketplace/seo-snippet-preview" aria-label="SEO Snippet Preview"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1434030216411-0b793f4b4173.jpg" alt="SEO Snippet Preview" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Marketing &amp; Growth</span><h3>SEO Snippet Preview</h3><p>See roughly how your page title and description may look in Google results, and check their length.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/seo-snippet-preview" class="market-link">Try it ↗</a></div></div>
    </article>
-
-   <article class="market-card browse-card" data-category="design" data-name="design creative resources">
-    <div class="market-image">
-     <img src="/site/img/photo-1558655146-d09347e92766.jpg" alt="Creative design resources" loading="lazy">
-    </div>
-    <div class="market-content">
-     <span class="market-category">Design & Resources</span>
-     <h3>Creative Resources</h3>
-     <p>Explore digital design resources and creative assets from creators.</p>
-     <div class="market-meta">
-      <span class="market-owner">Product category</span>
-      <span class="market-price">Explore</span>
-     </div>
-    </div>
+   <article class="market-card browse-card reveal" data-category="business" data-name="invoice generator create a neat invoice with tax in a minute and save it as a pdf from your browser.">
+    <a class="card-cover" href="/marketplace/invoice-generator" aria-label="Invoice Generator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1455390582262-044cdead277a.jpg" alt="Invoice Generator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Business Tools</span><h3>Invoice Generator</h3><p>Create a neat invoice with tax in a minute and save it as a PDF from your browser.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/invoice-generator" class="market-link">Try it ↗</a></div></div>
    </article>
-
-   <article class="market-card browse-card" data-category="healthcare" data-name="healthcare technology">
-    <div class="market-image">
-     <img src="/site/img/photo-1576091160399-112ba8d25d1d.jpg" alt="Healthcare technology" loading="lazy">
-    </div>
-    <div class="market-content">
-     <span class="market-category">Healthcare</span>
-     <h3>Healthcare Technology</h3>
-     <p>Explore digital tools and software developed for healthcare businesses.</p>
-     <div class="market-meta">
-      <span class="market-owner">Product category</span>
-      <span class="market-price">Explore</span>
-     </div>
-    </div>
+   <article class="market-card browse-card reveal" data-category="business" data-name="ad roi calculator enter your ad spend and results to see roas, cost per lead, cost per customer and more.">
+    <a class="card-cover" href="/marketplace/ad-roi-calculator" aria-label="Ad ROI Calculator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1460925895917-afdab827c52f.jpg" alt="Ad ROI Calculator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Marketing &amp; Growth</span><h3>Ad ROI Calculator</h3><p>Enter your ad spend and results to see ROAS, cost per lead, cost per customer and more.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/ad-roi-calculator" class="market-link">Try it ↗</a></div></div>
    </article>
-
-   <article class="market-card browse-card" data-category="business" data-name="marketing growth tools">
-    <div class="market-image">
-     <img src="/site/img/photo-1499951360447-b19be8fe80f5.jpg" alt="Marketing and growth analytics" loading="lazy">
-    </div>
-    <div class="market-content">
-     <span class="market-category">Marketing & Growth</span>
-     <h3>Marketing Tools</h3>
-     <p>Discover resources and products designed to support digital marketing.</p>
-     <div class="market-meta">
-      <span class="market-owner">Product category</span>
-      <span class="market-price">Explore</span>
-     </div>
-    </div>
+   <article class="market-card browse-card reveal" data-category="software" data-name="word &amp; reading time counter count words, characters and sentences, estimate reading time and see your most used words.">
+    <a class="card-cover" href="/marketplace/word-counter" aria-label="Word &amp; Reading Time Counter"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1499951360447-b19be8fe80f5.jpg" alt="Word &amp; Reading Time Counter" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Software &amp; Utilities</span><h3>Word &amp; Reading Time Counter</h3><p>Count words, characters and sentences, estimate reading time and see your most used words.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/word-counter" class="market-link">Try it ↗</a></div></div>
    </article>
-
+   <article class="market-card browse-card reveal" data-category="software" data-name="strong password generator create long, random passwords that are hard to guess, using your browser&#x27;s secure random generator.">
+    <a class="card-cover" href="/marketplace/password-generator" aria-label="Strong Password Generator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1518770660439-4636190af475.jpg" alt="Strong Password Generator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Software &amp; Utilities</span><h3>Strong Password Generator</h3><p>Create long, random passwords that are hard to guess, using your browser&#x27;s secure random generator.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/password-generator" class="market-link">Try it ↗</a></div></div>
+   </article>
+   <article class="market-card browse-card reveal" data-category="business" data-name="whatsapp chat link generator create a link that opens a whatsapp chat with your number and a ready-made message.">
+    <a class="card-cover" href="/marketplace/whatsapp-link-generator" aria-label="WhatsApp Chat Link Generator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1556761175-4b46a572b786.jpg" alt="WhatsApp Chat Link Generator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Marketing &amp; Growth</span><h3>WhatsApp Chat Link Generator</h3><p>Create a link that opens a WhatsApp chat with your number and a ready-made message.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/whatsapp-link-generator" class="market-link">Try it ↗</a></div></div>
+   </article>
+   <article class="market-card browse-card reveal" data-category="business" data-name="gst calculator add gst to a price or take it out, and see the cgst, sgst and igst split.">
+    <a class="card-cover" href="/marketplace/gst-calculator" aria-label="GST Calculator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1454165804606-c3d57bc86b40.jpg" alt="GST Calculator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Business Tools</span><h3>GST Calculator</h3><p>Add GST to a price or take it out, and see the CGST, SGST and IGST split.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/gst-calculator" class="market-link">Try it ↗</a></div></div>
+   </article>
+   <article class="market-card browse-card reveal" data-category="design" data-name="colour contrast checker check whether your text and background colours are easy to read, using the wcag accessibility standard.">
+    <a class="card-cover" href="/marketplace/colour-contrast-checker" aria-label="Colour Contrast Checker"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1497366754035-f200968a6e72.jpg" alt="Colour Contrast Checker" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Design &amp; Resources</span><h3>Colour Contrast Checker</h3><p>Check whether your text and background colours are easy to read, using the WCAG accessibility standard.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/colour-contrast-checker" class="market-link">Try it ↗</a></div></div>
+   </article>
+   <article class="market-card browse-card reveal" data-category="ai" data-name="ai prompt builder fill in simple boxes and get a clear, well-structured prompt to paste into any ai assistant.">
+    <a class="card-cover" href="/marketplace/ai-prompt-builder" aria-label="AI Prompt Builder"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1677442136019-21780ecad995.jpg" alt="AI Prompt Builder" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">AI &amp; Automation</span><h3>AI Prompt Builder</h3><p>Fill in simple boxes and get a clear, well-structured prompt to paste into any AI assistant.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/ai-prompt-builder" class="market-link">Try it ↗</a></div></div>
+   </article>
+   <article class="market-card browse-card reveal" data-category="healthcare" data-name="appointment reminder message builder create polite reminder, confirmation and follow-up messages for clinics and appointment-based businesses.">
+    <a class="card-cover" href="/marketplace/appointment-reminder-builder" aria-label="Appointment Reminder Message Builder"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1576091160399-112ba8d25d1d.jpg" alt="Appointment Reminder Message Builder" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Healthcare</span><h3>Appointment Reminder Message Builder</h3><p>Create polite reminder, confirmation and follow-up messages for clinics and appointment-based businesses.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/appointment-reminder-builder" class="market-link">Try it ↗</a></div></div>
+   </article>
+   <article class="market-card browse-card reveal" data-category="software" data-name="json formatter &amp; validator paste json to check it is valid, format it neatly or minify it.">
+    <a class="card-cover" href="/marketplace/json-formatter" aria-label="JSON Formatter &amp; Validator"></a>
+    <div class="market-image"><span class="market-badge">Free</span><img src="/site/img/photo-1456324504439-367cee3b3c32.jpg" alt="JSON Formatter &amp; Validator" loading="lazy" width="600" height="375"></div>
+    <div class="market-content"><span class="market-category">Software &amp; Utilities</span><h3>JSON Formatter &amp; Validator</h3><p>Paste JSON to check it is valid, format it neatly or minify it.</p>
+     <div class="market-meta"><span class="market-owner">By Astra Nexora</span><a href="/marketplace/json-formatter" class="market-link">Try it ↗</a></div></div>
+   </article>
   </div>
 
   <div class="empty-state" id="emptyState">
@@ -1498,7 +1442,7 @@ p{color:var(--body);line-height:1.8}
 
    <div class="footer-about">
     <a class="footer-logo" href="/">
-     <img src="/site/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
+     <img loading="lazy" decoding="async" src="/site/assets/astra-nexora-white-logo.png" alt="Astra Nexora">
     </a>
     <p>
      Bringing digital thinking, creative strategy and emerging

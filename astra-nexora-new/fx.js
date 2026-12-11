@@ -20,13 +20,27 @@
     var all = [].slice.call(document.querySelectorAll(SEL)).filter(function (e) { return !e.closest(".modal,.anx-header,.hero,header,footer,.footer,.modal-box"); });
     all.forEach(function (e) { e.setAttribute("data-fx", ""); });
     var els = all.filter(function (e) { return !e.querySelector("[data-fx]"); }); /* animate the innermost items so grids stagger */
+    var SIDE = ".why-grid>*,.detail-grid>*,.tl-grid>*,.intro>*,.two-col>*,.seller-card>*,.featured-card>*,.form-layout>*,.enq-card>*,.cta-card>*,.about-grid>*,.split>*";
+    [].forEach.call(document.querySelectorAll(SIDE), function (e, i) { if (e.hasAttribute("data-fx") && e.parentNode) e.classList.add([].indexOf.call(e.parentNode.children, e) % 2 ? "fx-r" : "fx-l"); });
+    els.forEach(function (e) { if (!/fx-[lr]/.test(e.className) && /card|item|recv|pair|sib|rel-card|list-cards|kpis|tile/.test(e.className + " " + (e.parentNode.className || ""))) e.classList.add("fx-z"); });
     var count = new Map();
     els.forEach(function (e) { var p = e.parentNode, n = count.get(p) || 0; count.set(p, n + 1); e.style.setProperty("--fx-d", Math.min(n, 6) * 70 + "ms"); });
     function showAll() { els.forEach(function (e) { e.classList.add("fx-in", "fx-done"); }); }
     window.addEventListener("beforeprint", showAll);
-    if (reduce || !("IntersectionObserver" in window)) return;
+    var imgs = [].slice.call(document.querySelectorAll(".why-img,.intro-image,.featured-image,.article-hero-img,.item-hero-art,.seller-card img,.service-image,.product-visual"));
+    imgs.forEach(function (e) { if (!e.closest(".hero-visual")) { e.classList.add("fx-wipe"); } });
+    if (!reduce && !/Mobi|Android/i.test(navigator.userAgent)) {
+      [].forEach.call(document.querySelectorAll(".market-card,.product-card,.article-card,.rel-card,.category-card,.recv>div"), function (c) {
+        c.classList.add("fx-tilt");
+        c.addEventListener("mousemove", function (ev) { var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5; c.style.setProperty("--ry", (x * 7).toFixed(2) + "deg"); c.style.setProperty("--rx", (-y * 7).toFixed(2) + "deg"); });
+        c.addEventListener("mouseleave", function () { c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg"); });
+      });
+    }
+    if (reduce || !("IntersectionObserver" in window)) { imgs.forEach(function (e) { e.classList.add("fx-in"); }); return; }
+    var io2 = new IntersectionObserver(function (l) { l.forEach(function (en) { if (en.isIntersecting || en.boundingClientRect.top < 0) { (en.target.__wipe || []).forEach(function (w) { w.classList.add("fx-in"); }); io2.unobserve(en.target); } }); }, { threshold: 0.15 });
+    imgs.forEach(function (e) { var t = e.parentElement || e; (t.__wipe = t.__wipe || []).push(e); io2.observe(t); });
     var io = new IntersectionObserver(function (list) {
-      list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("fx-in"); io.unobserve(en.target); } });
+      list.forEach(function (en) { if (en.isIntersecting || en.boundingClientRect.top < 0) { en.target.classList.add("fx-in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
     els.forEach(function (e) {
       e.classList.add("fx-hide"); io.observe(e);
