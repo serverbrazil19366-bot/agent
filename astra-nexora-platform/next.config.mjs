@@ -38,6 +38,7 @@ const nextConfig = {
     }, 
     { source: "/site/img/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     { source: "/site/art/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    { source: "/site/assets/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     { source: "/site/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }];
   },
 };

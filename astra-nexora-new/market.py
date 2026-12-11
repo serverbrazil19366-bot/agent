@@ -183,6 +183,7 @@ def pdf(path, title, intro, sections, boxes=True, lines=False):
     SimpleDocTemplate(str(path), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=18 * mm, bottomMargin=18 * mm, title=title, author="Astra Nexora").build(story, onFirstPage=foot, onLaterPages=foot)
 
 # ---------------------------------------------------------------- pages
+import data_tool_extra as TX
 def tool_pages(out: Path):
     urls = []; assets = out / "assets"
     for t in MK.TOOLS:
@@ -201,6 +202,8 @@ def tool_pages(out: Path):
 <div class="hero-visual"><img class="item-hero-art" src="{tool_img(t)}" alt="{esc(t["name"])}" width="1200" height="750"></div></div></div></section>
 <section class="section" id="try"><div class="container"><div class="section-head"><span class="eyebrow">Live tool</span><h2>Use {esc(t["name"])}</h2><p>It works right here on this page. Your information stays on your device.</p></div>
 <div class="tool-wrap" data-tool="{t["slug"]}"><noscript>This tool needs JavaScript. Please enable it in your browser.</noscript></div></div></section>
+<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">In plain words</span><h2>What is this, and why use it?</h2></div><p style="font-size:17px;line-height:1.85;max-width:820px;color:#34445f">{esc(TX.T[t["slug"]][0])}</p><div class="eg" style="margin-top:22px"><small>Worked example</small><p>{esc(TX.T[t["slug"]][1])}</p></div><div class="privacy-strip" style="margin-top:20px">🔒 Private by design: everything happens inside your browser. We do not receive what you type.</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Tips</span><h2>Get better results</h2></div><div class="tips">{"".join(f"<div><b>Tip {i}</b>{esc(x)}</div>" for i, x in enumerate(TX.T[t["slug"]][2], 1))}</div></div></section>
 <section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">What it helps with</span><h2>When is this useful?</h2></div><div class="three">{uses}</div></div></section>
 <section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How to use it</span><h2>Four quick steps</h2></div><div class="journey-grid steps">{steps}</div></div></section>
 {faq(t["faq"])}

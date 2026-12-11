@@ -60,6 +60,8 @@ EXTRA_CSS = """
 .sib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sib{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.25s}.sib:hover{border-color:#b8d0f7;transform:translateY(-3px);box-shadow:0 12px 30px #0a2a6012}.sib{justify-content:space-between}.sib em{font-style:normal;color:var(--blue)}.sib img{width:54px;height:54px;border-radius:12px;object-fit:cover;flex:none}.sib span{font-size:13px;font-weight:700;line-height:1.35;color:var(--navy)}
 @media(max-width:900px){.sib-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:560px){.sib-grid{grid-template-columns:1fr!important}}
 """
+import rich as _R
+RICH_CSS = _R.CSS
 SOL_LINKS = None
 
 def nav(active=""):
@@ -95,7 +97,7 @@ def page(title, desc, body, active="", path="", image=None, jsonld=None, kind="w
 <meta property="og:title" content="{esc(title)} | Astra Nexora"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="{kind}"><meta property="og:url" content="{canon}">{og_img}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>{BASE_CSS}{EXTRA_CSS}</style>{ld}</head><body>
+<style>{BASE_CSS}{EXTRA_CSS}{RICH_CSS}</style>{ld}</head><body>
 {nav(active)}<main>{body}</main>{FOOTER}{JS}<script src="/site/assets/forms.js" defer></script></body></html>'''
 
 def crumbs(*parts):
@@ -143,10 +145,13 @@ def ALL_ARTICLES():
     import data_articles as NA
     return list(DM.ARTICLES) + list(NA.NEW)
 CATKEY = {"Artificial Intelligence": "ai", "Digital Marketing": "marketing", "Web & Software": "development", "Automation": "automation", "Business & Growth": "business", "Technology & Innovation": "technology"}
+def card_src(a):
+    slug, title, cat, mins, img0, paras = a
+    return f"https://images.unsplash.com/{img0}?auto=format&fit=crop&w=1000&q=85" if img0 else IM.local(IM.assign(("article", slug), f"{title} {cat}"))
 def insight_cards():
     out = []
     for slug, title, cat, mins, img0, paras in ALL_ARTICLES():
-        src = f"https://images.unsplash.com/{img0}?auto=format&fit=crop&w=1000&q=85" if img0 else IM.local(IM.assign(("article", slug), f"{title} {cat}"))
+        src = card_src((slug, title, cat, mins, img0, paras))
         s = re.split(r"(?<=[.!?]) ", paras[0])[0]
         out.append(f'''   <article class="article-card reveal" data-category="{CATKEY[cat]}" data-name="{esc(title.lower())}">
     <a class="card-cover" href="/insights/{slug}" aria-label="{esc(title)}"></a>
@@ -258,19 +263,27 @@ def generate(out: Path):
         who = {"leadreach": ["Small businesses that receive enquiries from many places","Teams that want a simple follow-up routine","Owners who want to see where customers come from"],
                "dentalsuite": ["Dental clinic owners and managers","Practices that want connected, simpler daily workflows","Teams who want to reduce repeated manual work"],
                "astra-store": ["Business owners looking for ready-made templates","Freelancers and creators who want to share resources","Anyone who prefers tidy, reusable tools"]}[p["slug"]]
-        fq = [("Can I buy or use it today?", "Not yet. " + p["name"] + " is at the " + p["status"].lower() + " stage. Share your interest and we will keep you informed."),
-              ("Can I influence what is built?", "Yes. Early feedback shapes the product. Tell us what would be most useful for you."),
-              ("Is the feature list final?", "No. What you see here is the direction we are exploring. Features and availability may change.")]
+        import data_product_extra as PX, rich as RH
+        X = PX.P[p["slug"]]
         demo_html = product_demo(p)
-        body = f'''<link rel="stylesheet" href="/site/assets/tools.css"><section class="hero hero-plain"><div class="container"><div class="hero-copy">{crumbs(("Products","/products"),(p["name"],""))}
-<span class="status-pill">{esc(p["status"])} · {esc(p["tag"])}</span><h1 style="font-size:clamp(38px,5vw,60px)">{esc(p["name"])}</h1><p>{esc(p["plain"])}</p>
-<div class="hero-actions"><a class="btn" href="#demo">Try the demo ↓</a><a class="btn btn-light" href="#enquiry">Share your interest ↗</a></div></div></div></section>
-<section class="section"><div class="container"><div class="intro"><div><span class="eyebrow">The problem</span><h2>Why this exists</h2><p>{esc(p["problem"])}</p></div>
-<img class="intro-image" src="{IM.local('photo-' + p['img'].replace('photo-',''))}" alt="{esc(p["name"])}" loading="lazy"></div></div></section>
+        feats = "".join(f'<div class="f-card"><div class="n">{i}</div><h3>{esc(t)}</h3><p>{esc(d)}</p><em>{esc(e)}</em></div>' for i, (t, d, e) in enumerate(X["features"], 1))
+        how = "".join(f'<div><i>0{i}</i><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, (t, d) in enumerate(X["how"], 1))
+        stories = "".join(f'<div class="story"><small>Illustrative example · {esc(a)}</small><h3>{esc(b)}</h3><p>{esc(c)}</p></div>' for a, b, c in X["stories"])
+        road = "".join(f'<div><b>{esc(k)}</b><h3 style="font-size:17px;margin:0 0 10px">{esc(t)}</h3><ul>{"".join("<li>"+esc(x)+"</li>" for x in li)}</ul></div>' for k, t, li in X["road"])
+        stats = "".join(f"<div><b>{esc(a)}</b><span>{esc(b)}</span></div>" for a, b in X["stats"])
+        mk = RH.mock(*X["mock"][:1], X["mock"][1], X["mock"][2])
+        body = f'''<link rel="stylesheet" href="/site/assets/tools.css"><section class="p-hero"><div class="container"><div>{crumbs(("Products","/products"),(p["name"],""))}
+<span class="status-pill">{esc(p["status"])} · {esc(p["tag"])}</span><h1>{esc(p["name"])}</h1><p>{esc(p["plain"])}</p>
+<div class="hero-actions"><a class="btn" href="#demo">{"Open the Digital Store ↓" if p["slug"]=="astra-store" else "Try the demo ↓"}</a><a class="btn btn-light" href="#enquiry">Share your interest ↗</a></div><div class="p-stats">{stats}</div></div>{mk}</div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">The problem</span><h2>Why {esc(p["name"])} exists</h2><p>{esc(p["problem"])}</p></div>
+<div class="vs"><div class="no"><h3>Without it</h3><ul>{"".join("<li>"+esc(t)+"</li>" for t in X["no"])}</ul></div><div class="yes"><h3>With {esc(p["name"])}</h3><ul>{"".join("<li>"+esc(t)+"</li>" for t in X["yes"])}</ul></div></div></div></section>
+<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>Three simple steps</h2></div><div class="how3">{how}</div></div></section>
 {demo_html}
-<section class="section featured"><div class="container"><div class="detail-grid"><div><div class="section-head"><span class="eyebrow">Direction</span><h2>What we are exploring</h2></div><div class="list-cards">{"".join(f"<div>{esc(t)}</div>" for t in p["ideas"])}</div></div>
-<aside class="side-box" style="background:#f3f8ff;border-color:#dbe6fb"><h3>Who it is for</h3><ul>{"".join("<li style=color:#34445f>"+esc(w)+"</li>" for w in who)}</ul></aside></div><div class="note-box"><b>Please note:</b> {esc(p["note"])}</div></div></section>
-{faq(fq)}<script src="/site/assets/demos.js" defer></script>{enquiry(p["name"], route, "SHARE YOUR INTEREST", "Interested in " + p["name"] + "?", "Tell us what you would want from it. Your feedback helps shape what we build, and your message comes straight to our team.")}'''
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What it can do</span><h2>Features, explained simply</h2><p>Each feature below says what it is, then gives a small example of how it would help day to day.</p></div><div class="f-grid">{feats}</div></div></section>
+<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">In real life</span><h2>How different businesses could use it</h2><p>These are illustrative examples to help you picture it, not customer stories.</p></div><div class="story-grid">{stories}</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Who it is for</span><h2>Built with these people in mind</h2></div><div class="three">{"".join(f'<div class="category-card"><div class="category-icon">✓</div><p>{esc(w)}</p></div>' for w in who)}</div></div></section>
+<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">Roadmap</span><h2>Where it is heading</h2><p>An honest view of the stage we are at. Plans can change as we learn.</p></div><div class="road">{road}</div><div class="note-box"><b>Please note:</b> {esc(p["note"])}</div></div></section>
+{faq(X["faq"])}<script src="/site/assets/demos.js" defer></script>{enquiry(p["name"], route, "SHARE YOUR INTEREST", "Interested in " + p["name"] + "?", "Tell us what you would want from it. Your feedback helps shape what we build, and your message comes straight to our team.")}'''
         write(out, route, page(p["name"], p["plain"], body, "Products", route, UNS.format(p["img"], 1200)))
 
     # academy
@@ -292,25 +305,21 @@ def generate(out: Path):
         write(out, route, page(a["name"] + " Learning Area", a["plain"], body, "", route))
 
     # articles
-    import data_articles as NA
-    for slug, title, cat, mins, img0, paras in ALL_ARTICLES():
+    import data_articles as NA, data_article_extra as AX, rich as RH
+    arts = ALL_ARTICLES()
+    heroes = {}
+    for slug, title, cat, mins, img0, paras in arts:
+        heroes[slug] = IM.local(alloc.pick(IM.ARTICLE_KW[slug])) if img0 else IM.local(IM.assign(("article", slug), f"{title} {cat}"))
+    for idx, (slug, title, cat, mins, img0, paras) in enumerate(arts):
         route = f'/insights/{slug}'; urls.append(route)
-        if img0:
-            img = alloc.pick(IM.ARTICLE_KW[slug]); hero = IM.local(img)
-        else:
-            hero = IM.local(IM.assign(("article", slug), f"{title} {cat}")); img = None
-        rel = [a for a in ALL_ARTICLES() if a[0] != slug and a[2] == cat][:3]; rel += [a for a in ALL_ARTICLES() if a[0] != slug and a not in rel][: 3 - len(rel)]
-        relh = "".join(f'<a class="rel-card" href="/insights/{a[0]}"><h3>{esc(a[1])}</h3><p>{esc(a[2])} · {a[3]} min read</p><span>Read article →</span></a>' for a in rel)
+        hero = heroes[slug]
+        rel = [a for a in arts if a[0] != slug and a[2] == cat][:3]; rel += [a for a in arts if a[0] != slug and a not in rel][: 3 - len(rel)]
+        rel = [a + (heroes[a[0]],) for a in rel]
+        prev, nxt = arts[idx - 1], arts[(idx + 1) % len(arts)]
         share = f'<div class="share"><b>Share:</b><a href="https://wa.me/?text={quote(title + " " + SITE + route)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(SITE + route)}" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/intent/tweet?url={quote(SITE + route)}&text={quote(title)}" target="_blank" rel="noopener">X</a></div>'
-        take = "".join(f"<li>{esc(re.split(r'(?<=[.!?]) ', t)[0])}</li>" for t in paras)
-        body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{crumbs(("Insights","/insights"),(cat,""))}
-<span class="eyebrow">{esc(cat)}</span><h1 style="font-size:clamp(34px,4.6vw,54px)">{esc(title)}</h1><div class="meta-line"><span>{mins} min read</span><span>By Astra Nexora</span></div></div></div></section>
-<section class="section"><div class="container"><article class="article"><img class="article-hero-img" src="{hero}" alt="{esc(title)}" width="1200" height="750">
-<div class="take"><b>Key takeaways</b><ul>{take}</ul></div>
-{"".join(f"<p>{esc(t)}</p>" for t in paras)}<p style="font-size:14px;color:var(--body)">This article is general information for learning purposes and is not professional, legal or financial advice.</p>
-{share}<div class="author"><i>AN</i><div><b>Astra Nexora Editorial Team</b><span>Practical, plain-language guides on digital growth, websites, automation and AI.</span></div></div><a class="btn btn-light" href="/insights">← All articles</a></article></div></section>
-<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">Keep reading</span><h2>Related articles</h2></div><div class="rel-grid">{relh}</div></div></section>
-{enquiry(title, route, "NEED HELP?", "Want help putting this into practice?", "Tell us about your business. Your message comes straight to our team and we will reply with practical suggestions.")}'''
+        enq = enquiry(title, route, "NEED HELP?", "Want help putting this into practice?", "Tell us about your business. Your message comes straight to our team and we will reply with practical suggestions.")
+        body = RH.article_body(slug, title, cat, mins, paras, hero, rel, (prev, nxt), AX.X[slug], faq, share, enq)
+        extra_faq = AX.X[slug][3]
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "image": f"{SITE}{hero}", "author": {"@type": "Organization", "name": "Astra Nexora"}, "publisher": {"@type": "Organization", "name": "Astra Nexora"}}
         write(out, route, page(title, paras[0][:155], body, "Insights", route, f"{SITE}{hero}", ld, "article"))
     (out / "_subpage_urls.json").write_text(json.dumps(urls), encoding="utf-8")

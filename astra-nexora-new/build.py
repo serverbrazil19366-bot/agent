@@ -166,10 +166,40 @@ def enhance(route: str, html: str) -> str:
         html = replace_grid(html, r'<div class="product-grid">', MKT.store_cards(limit=3, filterable=False))
         html = replace_grid(html, r'<div class="product-grid" id="resourceGrid">', MKT.store_cards())
         html = html.replace("</head>", MKT.LIST_CSS + "</head>", 1)
+    if route in ("/marketplace", "/products", "/insights", "/digital-store"):
+        import rich as RH
+        html = html.replace("</head>", "<style>" + RH.CSS + "</style></head>", 1)
+        extra = {"/marketplace": RH.marketplace_extra, "/products": RH.products_extra}.get(route)
+        if route == "/digital-store": extra = RH.store_extra
+        if extra:
+            assert "<footer" in html, route
+            html = html.replace("<footer", extra() + "<footer", 1)
+        if route == "/insights":
+            pick = ["what-is-a-crm-and-do-you-need-one", "how-small-businesses-can-start-using-ai", "seo-fundamentals-every-business-should-understand"]
+            arts = {a[0]: a for a in subpages.ALL_ARTICLES()}
+            cards = [(a[0], a[1], a[2], a[3], subpages.card_src(a)) for a in (arts[k] for k in pick)]
+            i = html.index('Explore by Topic'); j = html.rfind("<section", 0, i)
+            html = html[:j] + RH.insights_start(cards) + html[j:]
     if route == "/contact":
         m = {sv["slug"]: {"option": sv["contact"], "title": sv["short"]} for sv in DS.S}
         html = html.replace("</body>", f"<script>window.ANX_SERVICES={json.dumps(m)};</script>\n</body>", 1)
     return html
+
+FONT_CSS = ("<link rel=\"preload\" href=\"/site/assets/fonts/dm-sans.woff2\" as=\"font\" type=\"font/woff2\" crossorigin><link rel=\"preload\" href=\"/site/assets/fonts/space-grotesk.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>"
+ "<style>@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(/site/assets/fonts/dm-sans.woff2) format('woff2')}"
+ "@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(/site/assets/fonts/space-grotesk.woff2) format('woff2')}</style>")
+def selfhost_fonts() -> None:
+    """Replace render-blocking Google Fonts with two small local variable fonts."""
+    fd = OUT / "assets" / "fonts"; fd.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(HERE / "fonts" / "dm-sans-latin-wght-normal.woff2", fd / "dm-sans.woff2")
+    shutil.copyfile(HERE / "fonts" / "space-grotesk-latin-wght-normal.woff2", fd / "space-grotesk.woff2")
+    rx = re.compile(r"<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*")
+    for f in OUT.rglob("*.html"):
+        t = f.read_text(encoding="utf-8")
+        if "fonts.googleapis.com" not in t: continue
+        t = rx.sub("", t)
+        t = t.replace("<style>", FONT_CSS + "<style>", 1) if "<style>" in t else t.replace("</head>", FONT_CSS + "</head>", 1)
+        f.write_text(t, encoding="utf-8")
 
 def prune() -> None:
     """Remove images no page uses any more, and the old generated art folder."""
@@ -211,6 +241,7 @@ def main() -> None:
     text = "".join(f.read_text(encoding="utf-8", errors="ignore") for f in OUT.rglob("*.html"))
     for pid in set(re.findall(r"/site/img/(photo-[\w-]+)\.jpg", text)):
         if not (OUT / "img" / f"{pid}.jpg").exists() and (HERE / "images" / f"{pid}.jpg").exists(): shutil.copyfile(HERE / "images" / f"{pid}.jpg", OUT / "img" / f"{pid}.jpg")
+    selfhost_fonts()
     optimise()
     prune()
     print(f"built {len(PAGES)} pages + {len(urls)} sub-pages -> {OUT}")
