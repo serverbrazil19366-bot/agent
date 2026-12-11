@@ -1458,7 +1458,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 /* RESOURCE FILTER AND SEARCH */
 
 const filterButtons=document.querySelectorAll('.filter-btn');
-const resourceCards=document.querySelectorAll('.resource-card');
+const resourceCards=document.querySelectorAll('.resource-card[data-name]');
 const searchInput=document.getElementById('resourceSearch');
 const emptyState=document.getElementById('emptyState');
 
