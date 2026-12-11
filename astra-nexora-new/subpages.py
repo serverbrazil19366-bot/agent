@@ -1,7 +1,7 @@
 """Generates the service, product, industry, academy and article sub-pages into public/site."""
 import json, re, html as H
 from pathlib import Path
-import data_services as DS, data_misc as DM
+import data_services as DS, data_misc as DM, data_services_extra as DX
 
 HERE = Path(__file__).parent
 import os
@@ -14,6 +14,18 @@ def slugify(t): return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 BASE_CSS = re.search(r"<style>(.*?)</style>", (HERE / "source/Products/products.html").read_text(encoding="utf-8"), re.S).group(1)
 EXTRA_CSS = """
+.section{padding:66px 0}.section-head{margin-bottom:30px}.cta{padding:60px 0}
+.glance{background:#fff;border-bottom:1px solid var(--line)}.glance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.glance-grid div{padding:22px 24px;border-right:1px solid var(--line)}.glance-grid div:last-child{border:0}.glance-grid b{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}.glance-grid span{font-size:14px;color:var(--text);font-weight:600;line-height:1.5}
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}.why-grid h2{margin:12px 0 16px}.why-grid>div>p{font-size:16px;margin:0 0 24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px;background:#fff}.pair div{padding:16px 18px;font-size:14px;line-height:1.65}.pair .p{background:#fff5f3;color:#8a3a2a;font-weight:700}.pair .s{color:#34445f}.pair small{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;margin-bottom:4px;opacity:.75}
+.why-img{width:100%;height:100%;min-height:380px;object-fit:cover;border-radius:20px;position:sticky;top:100px}
+.check-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 28px}.check-cols div{font-size:14px;color:var(--text);padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #eef2f8;line-height:1.5}.check-cols div:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+.group-title{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.group-title h3{font-size:18px}.group-title i{flex:1;height:1px;background:var(--line)}
+.recv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.recv div{padding:26px;border:1px solid var(--line);border-radius:16px;background:#fff}.recv b{display:block;font-family:'Space Grotesk';font-size:30px;color:var(--cyan);margin-bottom:10px}.recv p{margin:0;font-size:15px;color:var(--text);line-height:1.6}
+.step-do{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff20;font-size:12px;color:#8ce8ff}
+@media(max-width:900px){.glance-grid{grid-template-columns:1fr 1fr}.glance-grid div{border-bottom:1px solid var(--line)}.why-grid{grid-template-columns:1fr}.why-img{position:static;min-height:260px;height:260px}.check-cols,.recv{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.section{padding:52px 0}.glance-grid,.check-cols,.recv,.pair{grid-template-columns:1fr}.glance-grid div{border-right:0}}
+
 .crumbs{font-size:12px;color:var(--body);margin-bottom:18px}.crumbs a{color:var(--blue);font-weight:700}.crumbs span{margin:0 6px;opacity:.6}
 .simple-box{margin-top:24px;padding:20px 22px;border-left:4px solid var(--blue);background:#fff;border-radius:0 14px 14px 0;box-shadow:0 10px 30px #06163210;max-width:560px}
 .simple-box b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}.simple-box p{margin:0;font-size:15px;color:var(--text)}
@@ -98,20 +110,31 @@ def generate(out: Path):
         sv = dict(sv); sv.update(title=x["title"], label=x["label"], intro=x["intro"], image=x["image"], alt=x["alt"], groups=x["groups"]); by_slug[sv["slug"]] = sv
     for sv in by_slug.values():
         route = f'/solutions/{sv["slug"]}'; urls.append(route)
-        groups = "".join(f'<div class="chip-group">{"<h3>"+esc(g["title"])+"</h3>" if g["title"] else ""}<div class="chips">{"".join("<span>"+esc(i)+"</span>" for i in g["items"])}</div></div>' for g in sv["groups"])
-        steps = "".join(f'<div class="journey-card"><div class="journey-number">0{i}</div><h3>{n}</h3><p>{esc(t)}</p></div>' for i, (n, t) in enumerate(DS.STEPS, 1))
+        x = DX.X[sv["slug"]]
+        groups = "".join(f'<div class="chip-group">{"<div class=group-title><h3>"+esc(g["title"])+"</h3><i></i></div>" if g["title"] else ""}<div class="check-cols">{"".join("<div>"+esc(i)+"</div>" for i in g["items"])}</div></div>' for g in sv["groups"])
+        do = {"Discover": "You share your goals and context.", "Strategize": "You review and approve the plan.", "Build": "You give feedback along the way.", "Improve": "You tell us what to adjust next."}
+        steps = "".join(f'<div class="journey-card"><div class="journey-number">0{i}</div><h3>{n}</h3><p>{esc(t)}</p><div class="step-do">You: {do[n]}</div></div>' for i, (n, t) in enumerate(DS.STEPS, 1))
         rel = "".join(f'<a class="rel-card" href="/solutions/{r}"><h3>{esc(by_slug[r]["title"])}</h3><p>{esc(by_slug[r]["plain"])}</p><span>Learn more →</span></a>' for r in sv["related"])
+        pairs = "".join(f'<div class="pair"><div class="p"><small>The problem</small>{esc(a)}</div><div class="s"><small>How we help</small>{esc(b)}</div></div>' for a, b in x["problems"])
+        why_img = by_slug[sv["related"][0]]["image"]
+        glance = [("Best for", sv["for_you"][0].rstrip(".")), ("What we do", sv["plain"].split(",")[0].rstrip(".")), ("How we work", "Four clear steps, shared at every stage"), ("Next step", "A conversation about your business")]
+        gl = "".join(f"<div><b>{a}</b><span>{esc(b)}</span></div>" for a, b in glance)
+        recv = "".join(f"<div><b>0{i}</b><p>{esc(t)}</p></div>" for i, t in enumerate(sv["get"], 1))
+        faqs = sv["faq"] + [f for f in DX.EXTRA_FAQ if f[0] not in [q for q, _ in sv["faq"]]][: max(0, 5 - len(sv["faq"]))]
         body = f'''<section class="hero hero-plain"><div class="container"><div class="hero-grid"><div class="hero-copy">{crumbs(("Solutions","/solutions"),(sv["title"],""))}
 <span class="eyebrow">{esc(sv["label"])}</span><h1 style="font-size:clamp(38px,5vw,60px)">{esc(sv["title"])}</h1><p>{esc(sv["intro"])}</p>
 <div class="simple-box"><b>In simple words</b><p>{esc(sv["plain"])}</p></div>
 <div class="hero-actions"><a class="btn" href="/contact?service={esc(sv["slug"])}">Talk to us about this ↗</a><a class="btn btn-light" href="/solutions">All solutions</a></div></div>
 <div class="hero-visual"><img class="hero-image" src="{sv["image"]}" alt="{esc(sv["alt"])}"><div class="hero-image-overlay"></div></div></div></div></section>
+<section class="glance"><div class="container glance-grid">{gl}</div></section>
+<section class="section"><div class="container why-grid"><div><span class="eyebrow">Why it matters</span><h2>Why {esc(sv["short"])} matters for your business</h2><p>{esc(x["why"])}</p>{pairs}</div>
+<img class="why-img" src="{why_img}" alt="" loading="lazy"></div></section>
+<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">What we can do</span><h2>What this service can include</h2><p>These are the areas we can help with. We agree together which ones fit your business, so you only pay attention to what matters to you.</p></div>{groups}</div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Is this for you?</span><h2>You may need this if…</h2></div>
 <div class="three">{"".join(f'<div class="category-card"><div class="category-icon">✓</div><p>{esc(t)}</p></div>' for t in sv["for_you"])}</div></div></section>
-<section class="section featured"><div class="container"><div class="section-head"><span class="eyebrow">What we can do</span><h2>What this service can include</h2><p>These are the areas we can help with. We agree together which ones fit your business.</p></div>{groups}</div></section>
-<section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>Four simple steps</h2><p>Every project follows the same clear path, so you always know what is happening.</p></div><div class="journey-grid steps">{steps}</div></div></section>
-<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What you get</span><h2>What you receive</h2></div><div class="get-list">{"".join(f"<div><span>✓</span>{esc(t)}</div>" for t in sv["get"])}</div></div></section>
-{sectors(sv)}{faq(sv["faq"])}
+<section class="section journey"><div class="container"><div class="section-head"><span class="eyebrow">How it works</span><h2>Four simple steps</h2><p>Every project follows the same clear path, so you always know what is happening and what we need from you.</p></div><div class="journey-grid steps">{steps}</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">What you get</span><h2>What you receive</h2></div><div class="recv">{recv}</div></div></section>
+{sectors(sv)}{faq(faqs)}
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Related</span><h2>You may also need</h2></div><div class="rel-grid">{rel}</div></div></section>
 {cta("Ready to talk about "+sv["short"]+"?", "Tell us about your business and what you want to achieve. We will reply with honest advice on how we can help.", "Talk to us about this", "/contact?service="+sv["slug"])}'''
         ld = {"@context": "https://schema.org", "@type": "Service", "name": sv["title"], "description": sv["plain"], "provider": {"@type": "Organization", "name": "Astra Nexora"}}
