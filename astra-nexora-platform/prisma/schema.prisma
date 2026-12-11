@@ -1,0 +1,544 @@
+// Astra Nexora platform schema (PostgreSQL).
+// Money is stored in minor units (paise) as integers. Commission rates live in PlatformSetting, never in code.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleName {
+  CUSTOMER
+  SELLER
+  FREELANCER
+  ADMIN
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum ProductType {
+  DIGITAL
+  PHYSICAL // reserved for a later phase; not exposed in the UI yet
+}
+
+enum ProductStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  ARCHIVED
+}
+
+enum CategoryKind {
+  PRODUCT
+  SERVICE
+  FREELANCER
+  PROJECT
+  BLOG
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  CREATED
+  CAPTURED
+  FAILED
+  REFUNDED
+}
+
+enum ProjectStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  FREELANCER_ASSIGNED
+  IN_PROGRESS
+  PENDING_REVIEW
+  COMPLETED
+  CANCELLED
+}
+
+enum AssignmentStatus {
+  OFFERED
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum PayoutStatus {
+  REQUESTED
+  APPROVED
+  PAID
+  REJECTED
+}
+
+enum LedgerAccount {
+  PLATFORM
+  SELLER
+  FREELANCER
+}
+
+enum TokenKind {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  passwordHash    String
+  name            String
+  phone           String?
+  status          UserStatus @default(ACTIVE)
+  emailVerifiedAt DateTime?
+  failedLogins    Int       @default(0)
+  lockedUntil     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  roles             UserRole[]
+  sellerProfile     SellerProfile?
+  freelancerProfile FreelancerProfile?
+  orders            Order[]
+  projects          Project[]
+  reviews           Review[]
+  notifications     Notification[]
+  tokens            EmailToken[]
+  subscriptions     UserSubscription[]
+  payouts           Payout[]
+  cartItems         CartItem[]
+  auditLogs         AuditLog[]
+}
+
+model UserRole {
+  userId String
+  role   RoleName
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+}
+
+model EmailToken {
+  id        String    @id @default(cuid())
+  userId    String
+  kind      TokenKind
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, kind])
+}
+
+model Category {
+  id       String       @id @default(cuid())
+  kind     CategoryKind
+  name     String
+  slug     String
+  parentId String?
+  position Int          @default(0)
+  active   Boolean      @default(true)
+  parent   Category?    @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[]   @relation("CategoryTree")
+  products Product[]
+
+  @@unique([kind, slug])
+}
+
+model SellerProfile {
+  id          String         @id @default(cuid())
+  userId      String         @unique
+  storeName   String
+  storeSlug   String         @unique
+  about       String?
+  status      ApprovalStatus @default(PENDING)
+  createdAt   DateTime       @default(now())
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products    Product[]
+}
+
+model FreelancerProfile {
+  id             String         @id @default(cuid())
+  userId         String         @unique
+  slug           String         @unique
+  headline       String
+  category       String
+  about          String
+  skills         String[]
+  services       String[]
+  experienceYears Int           @default(0)
+  pricingType    String         @default("project") // hourly | project
+  rateMinor      Int?
+  availability   String         @default("available") // available | busy | unavailable
+  location       String?
+  links          Json?
+  status         ApprovalStatus @default(PENDING)
+  verified       Boolean        @default(false)
+  featuredUntil  DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  portfolio      PortfolioItem[]
+  assignments    ProjectAssignment[]
+
+  @@index([status, category])
+}
+
+model PortfolioItem {
+  id            String            @id @default(cuid())
+  freelancerId  String
+  title         String
+  description   String?
+  url           String?
+  imageKey      String?
+  createdAt     DateTime          @default(now())
+  freelancer    FreelancerProfile @relation(fields: [freelancerId], references: [id], onDelete: Cascade)
+
+  @@index([freelancerId])
+}
+
+model Product {
+  id          String        @id @default(cuid())
+  sellerId    String
+  categoryId  String?
+  title       String
+  slug        String        @unique
+  summary     String
+  description String
+  type        ProductType   @default(DIGITAL)
+  priceMinor  Int
+  currency    String        @default("INR")
+  status      ProductStatus @default(DRAFT)
+  featuredUntil DateTime?
+  rejectionNote String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  seller      SellerProfile @relation(fields: [sellerId], references: [id])
+  category    Category?     @relation(fields: [categoryId], references: [id])
+  images      ProductImage[]
+  files       DigitalFile[]
+  reviews     Review[]
+  orderItems  OrderItem[]
+  cartItems   CartItem[]
+
+  @@index([status, categoryId])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  storageKey String
+  alt       String?
+  position  Int     @default(0)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model DigitalFile {
+  id         String  @id @default(cuid())
+  productId  String
+  storageKey String  // private bucket key; never exposed directly
+  fileName   String
+  sizeBytes  Int
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model CartItem {
+  userId    String
+  productId String
+  quantity  Int     @default(1)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  number     String      @unique
+  userId     String
+  status     OrderStatus @default(PENDING_PAYMENT)
+  totalMinor Int
+  currency   String      @default("INR")
+  createdAt  DateTime    @default(now())
+  user       User        @relation(fields: [userId], references: [id])
+  items      OrderItem[]
+  payments   Payment[]
+  invoice    Invoice?
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id               String  @id @default(cuid())
+  orderId          String
+  productId        String
+  titleSnapshot    String
+  priceMinor       Int
+  commissionMinor  Int     @default(0) // snapshot of platform cut at purchase time
+  sellerId         String
+  order            Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product          Product @relation(fields: [productId], references: [id])
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String?
+  projectId         String?
+  provider          String        @default("razorpay")
+  providerOrderId   String        @unique
+  providerPaymentId String?       @unique
+  status            PaymentStatus @default(CREATED)
+  amountMinor       Int
+  currency          String        @default("INR")
+  createdAt         DateTime      @default(now())
+  order             Order?        @relation(fields: [orderId], references: [id])
+  webhookEvents     WebhookEvent[]
+}
+
+model WebhookEvent {
+  id         String   @id // provider event id, makes webhooks idempotent
+  paymentId  String?
+  type       String
+  receivedAt DateTime @default(now())
+  payment    Payment? @relation(fields: [paymentId], references: [id])
+}
+
+model LedgerEntry {
+  id          String        @id @default(cuid())
+  account     LedgerAccount
+  ownerId     String?       // seller / freelancer user id; null for PLATFORM
+  amountMinor Int           // positive = credit, negative = debit
+  kind        String        // sale, commission, refund, payout, project_fee ...
+  refType     String
+  refId       String
+  createdAt   DateTime      @default(now())
+
+  @@index([account, ownerId])
+  @@index([refType, refId])
+}
+
+model Payout {
+  id          String       @id @default(cuid())
+  userId      String
+  account     LedgerAccount
+  amountMinor Int
+  status      PayoutStatus @default(REQUESTED)
+  note        String?
+  approvedBy  String?
+  createdAt   DateTime     @default(now())
+  user        User         @relation(fields: [userId], references: [id])
+}
+
+model Project {
+  id            String        @id @default(cuid())
+  ref           String        @unique // human readable, e.g. AN-2026-0001
+  customerId    String?
+  contactName   String
+  contactEmail  String
+  contactPhone  String?
+  company       String?
+  title         String
+  category      String
+  description   String
+  budget        String?
+  timeline      String?
+  links         String?
+  extra         String?
+  status        ProjectStatus @default(SUBMITTED)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  customer      User?         @relation(fields: [customerId], references: [id])
+  assignments   ProjectAssignment[]
+  updates       ProjectUpdate[]
+  attachments   ProjectAttachment[]
+
+  @@index([status, category])
+}
+
+model ProjectAssignment {
+  id           String           @id @default(cuid())
+  projectId    String
+  freelancerId String
+  status       AssignmentStatus @default(OFFERED)
+  agreedMinor  Int?
+  commissionPct Decimal?        @db.Decimal(5, 2) // snapshot of rate agreed at assignment
+  createdAt    DateTime         @default(now())
+  respondedAt  DateTime?
+  project      Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  freelancer   FreelancerProfile @relation(fields: [freelancerId], references: [id])
+
+  @@unique([projectId, freelancerId])
+}
+
+model ProjectUpdate {
+  id        String   @id @default(cuid())
+  projectId String
+  authorId  String?
+  message   String
+  internal  Boolean  @default(false) // internal notes are never shown to the customer
+  fromStatus ProjectStatus?
+  toStatus   ProjectStatus?
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+}
+
+model ProjectAttachment {
+  id        String  @id @default(cuid())
+  projectId String
+  url       String
+  label     String?
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String?
+  rating    Int
+  body      String?
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  product   Product? @relation(fields: [productId], references: [id])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model SubscriptionPlan {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  audience    String   // seller | freelancer | customer | hosting
+  priceMinor  Int
+  interval    String   @default("month")
+  features    String[]
+  active      Boolean  @default(true)
+  subscriptions UserSubscription[]
+}
+
+model UserSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  planId    String
+  status    String   @default("active")
+  renewsAt  DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  plan      SubscriptionPlan @relation(fields: [planId], references: [id])
+}
+
+model ServiceEnquiry {
+  id        String   @id @default(cuid())
+  service   String
+  name      String
+  email     String
+  phone     String?
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model PortfolioSite {
+  id          String   @id @default(cuid())
+  customerName String
+  customerEmail String
+  subdomain   String?  @unique
+  customDomain String?
+  plan        String
+  hostingStatus String @default("setup") // setup | live | suspended
+  renewsAt    DateTime?
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+model Invoice {
+  id          String   @id @default(cuid())
+  number      String   @unique
+  orderId     String?  @unique
+  amountMinor Int
+  issuedAt    DateTime @default(now())
+  order       Order?   @relation(fields: [orderId], references: [id])
+}
+
+model Coupon {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  percentOff Int?
+  amountOffMinor Int?
+  expiresAt DateTime?
+  maxUses   Int?
+  used      Int       @default(0)
+  active    Boolean   @default(true)
+}
+
+model BlogPost {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  title     String
+  summary   String
+  body      String
+  category  String
+  published Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  topic     String?
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  detail    Json?
+  createdAt DateTime @default(now())
+  actor     User?    @relation(fields: [actorId], references: [id])
+
+  @@index([entity, entityId])
+}
+
+model PlatformSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

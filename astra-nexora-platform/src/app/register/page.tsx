@@ -1,0 +1,19 @@
+import Link from "next/link";
+import { register } from "../actions/auth";
+import { Flash } from "@/components/Shell";
+
+export const metadata = { title: "Create account" };
+export default async function Register({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const sp = await searchParams;
+  return (<section className="section"><div className="wrap">
+    <h1>Create your account</h1><Flash error={sp.error} />
+    <form className="stack" action={register}>
+      <label>Full name<input name="name" autoComplete="name" required minLength={2} maxLength={80} /></label>
+      <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+      <label>Phone (optional)<input name="phone" type="tel" autoComplete="tel" maxLength={25} /></label>
+      <label>Password<input name="password" type="password" autoComplete="new-password" required minLength={10} /></label>
+      <p className="muted">At least 10 characters. We will email you a link to confirm your address.</p>
+      <button className="btn" type="submit">Create account</button>
+      <p className="muted">Already registered? <Link href="/login">Sign in</Link></p>
+    </form></div></section>);
+}
