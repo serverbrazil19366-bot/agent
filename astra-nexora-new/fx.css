@@ -1,0 +1,35 @@
+/* Site-wide motion: scroll reveals, hover lifts, hero entrances, progress bar. Respects reduced-motion. */
+html.fx-on{scroll-behavior:smooth;scroll-padding-top:96px}
+.fx-hide,html.fx-on .reveal.fx-hide{opacity:0!important;visibility:visible!important;transform:translateY(30px)!important}
+.fx-hide.fx-in,html.fx-on .reveal.fx-hide.fx-in{opacity:1!important;transform:none!important;opacity:1;transform:none;transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--fx-d,0ms),transform .75s cubic-bezier(.2,.7,.2,1) var(--fx-d,0ms)}
+.fx-hide.fx-in.fx-done,html.fx-on .reveal.fx-hide.fx-in.fx-done{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease,background .35s ease}
+.fx-on .category-card:hover,.fx-on .rel-card:hover,.fx-on .detail-item:hover,.fx-on .process-card:hover,.fx-on .service-card:hover,.fx-on .market-card:hover,.fx-on .article-card:hover,.fx-on .insight-card:hover,.fx-on .resource-card:hover,.fx-on .area-card:hover,.fx-on .benefit-card:hover,.fx-on .support-card:hover,.fx-on .cap-card:hover,.fx-on .type-card:hover,.fx-on .path-card:hover,.fx-on .product-card:hover,.fx-on .recv>div:hover,.fx-on .list-cards>div:hover{transform:translateY(-6px)!important;box-shadow:0 18px 44px rgba(7,91,255,.12);border-color:#b8d0ff}
+.fx-on .journey-card{transition:transform .35s ease,background .35s ease,border-color .35s ease}.fx-on .journey-card:hover{transform:translateY(-6px);background:#ffffff14;border-color:#55cfff66}
+.service-image,.product-visual,.cta-image,.hero-visual{overflow:hidden}
+.fx-on .service-image img,.fx-on .product-visual img,.fx-on .cta-image img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.fx-on .service-row:hover .service-image img,.fx-on .product-card:hover .product-visual img,.fx-on .cta-image:hover img{transform:scale(1.06)}
+.fx-on .hero-copy:not(.reveal)>*{animation:fxUp .85s cubic-bezier(.2,.7,.2,1) both}
+.fx-on .hero-copy:not(.reveal)>*:nth-child(2){animation-delay:.08s}.fx-on .hero-copy:not(.reveal)>*:nth-child(3){animation-delay:.16s}.fx-on .hero-copy:not(.reveal)>*:nth-child(4){animation-delay:.24s}.fx-on .hero-copy:not(.reveal)>*:nth-child(5){animation-delay:.32s}.fx-on .hero-copy:not(.reveal)>*:nth-child(n+6){animation-delay:.4s}
+.fx-on .hero-visual:not(.reveal){animation:fxImg 1.2s cubic-bezier(.2,.7,.2,1) .15s both}
+.fx-on main{animation:fxFade .6s ease both}
+.fx-on .faq-item.open .faq-answer,.fx-on .support-faq-item.open .support-faq-answer{animation:fxOpen .35s ease both}
+.fx-on .enquiry:target .enq-card{animation:fxGlow 1.6s ease}
+.fx-on .btn,.fx-on .anx-cta,.fx-on .fx-book,.fx-on .float-enq{position:relative;overflow:hidden;isolation:isolate}
+.fx-on .btn::after,.fx-on .anx-cta::after,.fx-on .fx-book::after,.fx-on .float-enq::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s ease;pointer-events:none}
+.fx-on .btn:hover::after,.fx-on .anx-cta:hover::after,.fx-on .fx-book:hover::after,.fx-on .float-enq:hover::after{transform:translateX(130%)}
+.fx-on .float-enq{position:fixed;animation:fxPulse 2.8s ease-in-out infinite}
+.anx-header{transition:box-shadow .3s ease}.anx-header.fx-scrolled{box-shadow:0 10px 30px rgba(6,22,50,.12)}
+.fx-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:20000;background:linear-gradient(90deg,#075BFF,#08B9EF);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.fx-top{position:fixed;left:20px;bottom:20px;z-index:9000;width:44px;height:44px;border-radius:50%;border:1px solid #cfdcf3;background:#fff;color:#075BFF;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(6,22,50,.14);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.fx-top.show{opacity:1;transform:none;pointer-events:auto}.fx-top:hover{background:#075BFF;color:#fff}
+.service-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:6px}
+.fx-book{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:30px;background:#075BFF;color:#fff!important;font-size:12px;font-weight:800;text-decoration:none;border:1px solid #075BFF;transition:transform .25s,box-shadow .25s}
+.fx-book:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(7,91,255,.3)}
+@keyframes fxUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fxFade{from{opacity:0}to{opacity:1}}
+@keyframes fxImg{from{opacity:0;transform:translateY(24px) scale(1.04)}to{opacity:1;transform:none}}
+@keyframes fxOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes fxGlow{0%{box-shadow:0 0 0 0 rgba(7,91,255,.5)}60%{box-shadow:0 0 0 18px rgba(7,91,255,0)}100%{box-shadow:0 20px 60px rgba(16,49,100,.08)}}
+@keyframes fxPulse{0%,100%{box-shadow:0 12px 30px #075bff55,0 0 0 0 rgba(7,91,255,.45)}50%{box-shadow:0 12px 30px #075bff55,0 0 0 12px rgba(7,91,255,0)}}
+@media (prefers-reduced-motion:reduce){html.fx-on{scroll-behavior:auto}.fx-hide{opacity:1;transform:none}.fx-on *,.fx-on *::before,.fx-on *::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){.fx-top{left:12px;bottom:12px}}

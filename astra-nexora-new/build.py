@@ -83,12 +83,12 @@ def enhance(route: str, html: str) -> str:
     """Page-specific links from the overview pages to the new sub-pages."""
     if route == "/solutions":
         slugs = iter(sv["slug"] for sv in DS.S)
-        html, n = re.subn(r'<a href="/#contact" class="service-link">.*?</a>', lambda m: f'<a href="/solutions/{next(slugs)}" class="service-link">Learn more about this service ↗</a>', html, flags=re.S)
+        html, n = re.subn(r'<a href="/#contact" class="service-link">.*?</a>', lambda m: (lambda sl: f'<div class="service-actions"><a href="/solutions/{sl}" class="service-link">Learn more about this service ↗</a><a href="/solutions/{sl}#enquiry" class="fx-book">Book a consultation</a></div>')(next(slugs)), html, flags=re.S)
         assert n == len(DS.S), f"expected {len(DS.S)} service links, found {n}"
     if route == "/products":
         for p in DM.PRODUCTS:
             key = p["slug"].replace("-", "")
-            html = html.replace(f'data-product="{key}">Explore Product Details ↗</button>', f'data-product="{key}">Quick look ↗</button> &nbsp; <a class="text-btn" href="/products/{p["slug"]}">Full details →</a>')
+            html = html.replace(f'data-product="{key}">Explore Product Details ↗</button>', f'data-product="{key}">Quick look ↗</button> &nbsp; <a class="text-btn" href="/products/{p["slug"]}">Full details →</a> &nbsp; <a class="fx-book" href="/products/{p["slug"]}#enquiry">Share interest</a>')
     if route == "/insights":
         titles = {a[1]: a[0] for a in DM.ARTICLES}
         def art(m):
@@ -101,7 +101,7 @@ def enhance(route: str, html: str) -> str:
         html = html.replace("</head>", "<style>a.article-read,a.read-link{text-decoration:none;display:inline-block;cursor:pointer}</style></head>", 1)
     if route == "/academy":
         slugs = iter(a["slug"] for a in DM.ACADEMY)
-        html = re.sub(r"<span>Explore subject area ↗</span>", lambda m: f'<a href="/academy/{next(slugs, "")}"><span>Explore subject area ↗</span></a>', html)
+        html = re.sub(r"<span>Explore subject area ↗</span>", lambda m: (lambda sl: f'<a href="/academy/{sl}"><span>Explore subject area ↗</span></a> <a class="fx-book" style="margin-left:8px" href="/academy/{sl}#enquiry">Enquire</a>')(next(slugs, "")), html)
     if route == "/contact":
         m = {sv["slug"]: {"option": sv["contact"], "title": sv["short"]} for sv in DS.S}
         html = html.replace("</body>", f"<script>window.ANX_SERVICES={json.dumps(m)};</script>\n</body>", 1)
@@ -112,6 +112,7 @@ def main() -> None:
     for s, r in FILES.items():
         shutil.copyfile(SRC / s, PLATFORM / "public" / r.lstrip("/"))
     shutil.copyfile(HERE / "forms.js", OUT / "assets" / "forms.js")
+    for n in ("fx.css", "fx.js"): shutil.copyfile(HERE / n, OUT / "assets" / n)
     for src, route in PAGES.items():
         html = (SRC / src).read_text(encoding="utf-8")
         html = ATTR.sub(lambda m: rewrite(src, m), html)
@@ -130,6 +131,8 @@ def main() -> None:
     alloc = IM.Alloc()
     for f in OUT.rglob('*.html'):
         t = f.read_text(encoding='utf-8'); n = IM.dedupe_page(t, alloc)
+        if 'assets/fx.js' not in n:
+            n = n.replace('</head>', '<link rel="stylesheet" href="/site/assets/fx.css">\n</head>', 1).replace('</body>', '<script src="/site/assets/fx.js" defer></script>\n</body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')
     print(f"built {len(PAGES)} pages + {len(urls)} sub-pages -> {OUT}")
 
