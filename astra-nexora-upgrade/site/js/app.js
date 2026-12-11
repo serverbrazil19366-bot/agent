@@ -15,7 +15,7 @@
     if (!tg || !nav) return;
     nav.classList.toggle("is-open", open);
     tg.setAttribute("aria-expanded", String(open));
-    tg.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    tg.setAttribute("aria-label", open ? "Close menu" : "Open menu"); tg.textContent = open ? "Close" : "Menu";
     document.documentElement.classList.toggle("nx-lock", open);
   }
   if (tg && nav) {

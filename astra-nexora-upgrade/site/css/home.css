@@ -22,7 +22,7 @@ html {
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "DM Sans", sans-serif;
   color: var(--text);
   background: #fff;
   overflow-x: hidden;
@@ -113,7 +113,7 @@ button {
 
 .brand-name small {
   display: block;
-  font: 600 8px "Inter";
+  font: 600 8px "DM Sans";
   letter-spacing: 1.6px;
   color: #7D8BA0;
   margin-top: 4px;

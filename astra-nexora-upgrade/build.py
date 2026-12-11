@@ -120,14 +120,11 @@ def header(active):
 <div class="nx-progress" aria-hidden="true"></div>
 <header class="nx-header" id="top">
  <div class="nx-bar">
-  <a class="nx-brand" href="/" aria-label="Astra Nexora, home">
-   <img src="/img/brand/an-mark.webp" width="40" height="40" alt="">
-   <span class="nx-word"><b>ASTRA NE<i>X</i>ORA</b><small>The next era in digital marketing</small></span>
-  </a>
-  <button class="nx-toggle" type="button" aria-expanded="false" aria-controls="nx-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <a class="nx-brand" href="/" aria-label="Astra Nexora, home"><img src="/img/brand/an-logo.webp" width="150" height="62" alt="Astra Nexora, the next era in digital marketing"></a>
+  <button class="nx-toggle" type="button" aria-expanded="false" aria-controls="nx-nav" aria-label="Open menu">Menu</button>
   <nav class="nx-nav" id="nx-nav" aria-label="Main navigation">
    {"".join(links)}
-   <a class="nx-cta" href="/contact/">Let&rsquo;s Talk <span aria-hidden="true">&#8599;</span></a>
+   <a class="nx-cta" href="/contact/">Let&rsquo;s Talk</a>
   </nav>
  </div>
 </header>'''
@@ -163,9 +160,7 @@ def footer():
   </div>
  </div>
 </footer>
-<a class="nx-wa" href="https://wa.me/{WHATSAPP}?text=Hi%20Astra%20Nexora%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
- <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.300L3 29l7.400-2c1.800 1 3.800 1.500 5.800 1.500 6.900 0 12.500-5.600 12.500-12.500S22.900 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10.400 10.400 0 1 1 9 5.100zm5.700-7.800c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.100-1.200 2.800s1.200 3.200 1.400 3.500c.2.200 2.400 3.700 5.800 5.100.8.400 1.500.6 2 .7.800.3 1.600.2 2.200.1.700-.1 1.900-.8 2.200-1.500.3-.8.300-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg>
-</a>'''
+<a class="nx-wa" href="https://wa.me/{WHATSAPP}?text=Hi%20Astra%20Nexora%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>'''
 
 
 def head(old, url, title, desc, key):
@@ -198,7 +193,7 @@ def head(old, url, title, desc, key):
 <link rel="apple-touch-icon" href="/img/brand/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="form-endpoint" content="">'''
 
 
@@ -230,9 +225,9 @@ def patch_products(body):
     body = body.replace("<span>Lead Management</span><span>Follow-up Workflow</span><span>Customer Engagement</span>",
                         "<span>Google Maps leads</span><span>WhatsApp &amp; email outreach</span><span>One reply inbox</span>")
     # modal footer: enquire + visit
-    body = body.replace('<a class="btn" href="/contact/" id="modalContact">Enquire About This Product ↗</a>',
-                        '<div class="modal-actions"><a class="btn" href="/contact/" id="modalContact">Enquire About This Product ↗</a>'
-                        '<a class="btn btn-light" href="%s" id="modalVisit" target="_blank" rel="noopener" hidden>Visit LeadReach ↗</a></div>' % LEADREACH_URL)
+    body = body.replace('<a class="btn" href="/contact/" id="modalContact">Enquire About This Product</a>',
+                        '<div class="modal-actions"><a class="btn" href="/contact/" id="modalContact">Enquire About This Product</a>'
+                        '<a class="btn btn-light" href="%s" id="modalVisit" target="_blank" rel="noopener" hidden>Visit LeadReach</a></div>' % LEADREACH_URL)
     return body
 
 
@@ -260,7 +255,29 @@ def patch_marketplace(body):
     return body
 
 
+CAT_PHOTOS = ["1454165804606-c3d57bc86b40", "1551288049-bebda4e38f71", "1485827404703-89b55fcc595e",
+              "1576091160399-112ba8d25d1d", "1460925895917-afdab827c52f", "1498050108023-c5249f4df085"]
+
+
+def strip_icons(body):
+    it = iter(CAT_PHOTOS)
+    body = re.sub(r'<div class="category-icon">[^<]*</div>',
+                  lambda m: '<img class="category-photo" src="/img/%s.webp" alt="" loading="lazy" width="600" height="400">' % next(it), body)
+    body = re.sub(r'<div class="(?:info-icon|detail-icon)">[^<]*</div>\s*', '', body)
+    body = re.sub(r'<span>[\u2197\u2192]</span>', '', body)
+    body = re.sub(r'\s*[\u2197\u2192](?=\s*(?:<|$))', '', body)
+    body = body.replace('<span>\u2713</span>', '')
+    body = re.sub(r'<div class="check">', '<div class="check tick">', body)
+    body = re.sub(r'<div>(?=Websites and digital|Software and application|AI and automation|Product design|Practical digital|Ready-to-use|Useful tools|Submit your own|Showcase product|Share your website|Get listed|Business-specific|Website and platform|Workflow and process|Product planning)', '<div class="tick">', body)
+    body = re.sub(r'<span>[\u25f7\u25c9] ', '<span>', body)
+    body = re.sub(r'<svg.*?</svg>\s*', '', body, flags=re.S)
+    body = body.replace('Chennai, Tamil Nadu, India', 'Ramanathapuram, Tamil Nadu, India')
+    body = body.replace('>×</button>', '>Close</button>')
+    return body
+
+
 def patch_misc(body):
+    body = strip_icons(body)
     body = body.replace('placeholder="https://example.com"', 'placeholder="https://"')
     body = body.replace('placeholder="https://demo.example.com"', 'placeholder="https://"')
     body = body.replace('placeholder="https://yourportfolio.com"', 'placeholder="https://"')
@@ -272,7 +289,7 @@ def patch_misc(body):
 
 
 def sub_css(s):
-    s = s.replace("'DM Sans'", "'Inter'").replace('"DM Sans"', '"Inter"').replace("Manrope", "Inter")
+    s = s.replace("Manrope", "DM Sans")
     return s
 
 
@@ -332,13 +349,11 @@ def build():
         extra_js = ""
         if key == "products":
             extra_js = "<script>window.PRODUCT_INFO=%s;</script>" % json.dumps(prod_info)
-        if key == "home":
-            extra_js = '<script src="/js/globe.js" defer></script>'
         h = head(old, url, title, desc, key)
         # home: add canvas globe into hero visual
         if key == "home":
             body = body.replace('<div class="hero-image-wrap reveal">',
-                                '<div class="hero-image-wrap reveal"><canvas class="hero-globe" aria-hidden="true"></canvas>', 1)
+                                '<div class="hero-image-wrap reveal">', 1)
         page = f'''<!doctype html>
 <html lang="en">
 <head>
