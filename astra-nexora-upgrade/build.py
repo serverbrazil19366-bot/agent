@@ -7,6 +7,7 @@ SEO tags, sitemap/robots. Original files in ./source are never modified.
 
     python3 build.py
 """
+import content
 import html as H
 import json
 import os
@@ -316,6 +317,8 @@ def build():
         title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).strip()
         dm = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
         desc = H.unescape(dm.group(1)) if dm else title
+        if key in content.SEO:
+            title, desc = content.SEO[key]
         styles = re.findall(r"<style>(.*?)</style>", s, re.S)
         # body region
         b0 = s.find("</header>") + len("</header>")
@@ -328,6 +331,9 @@ def build():
         body = re.sub(r"<main(?![^>]*\bid=)", '<main id="main"', body, count=1)
         if 'id="main"' not in body:
             body = '<div id="main">' + body + "</div>"
+        body, _missing = content.apply_text(key, body)
+        if _missing:
+            print("  content not matched on", key, [m[:40] for m in _missing])
         body = fix_unsplash(body)
         body = fix_attrs(old, body)
         body = patch_misc(body)
