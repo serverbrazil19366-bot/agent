@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { register } from "../actions/auth";
-import { Flash } from "@/components/Shell";
+import { Flash, AuthSide } from "@/components/Shell";
 
 export const metadata = { title: "Create account" };
 export default async function Register({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const sp = await searchParams;
-  return (<section className="section"><div className="wrap">
-    <h1>Create your account</h1><Flash error={sp.error} />
+  return (<section className="section"><div className="wrap auth"><AuthSide />
+    <div className="auth-card"><h1>Create your free account</h1><p>One account for projects, downloads and selling.</p><Flash error={sp.error} />
     <form className="stack" action={register}>
       <label>Full name<input name="name" autoComplete="name" required minLength={2} maxLength={80} /></label>
       <label>Email<input name="email" type="email" autoComplete="email" required /></label>
@@ -15,5 +15,5 @@ export default async function Register({ searchParams }: { searchParams: Promise
       <p className="muted">At least 10 characters. We will email you a link to confirm your address.</p>
       <button className="btn" type="submit">Create account</button>
       <p className="muted">Already registered? <Link href="/login">Sign in</Link></p>
-    </form></div></section>);
+    </form></div></div></section>);
 }

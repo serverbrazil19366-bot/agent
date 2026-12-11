@@ -152,13 +152,18 @@ def _faq(items):
 def _sec(eyebrow, h2, sub, inner, cls=""):
     return f'<section class="section {cls}"><div class="container"><div class="section-head"><span class="eyebrow">{esc(eyebrow)}</span><h2>{esc(h2)}</h2>{"<p>"+esc(sub)+"</p>" if sub else ""}</div>{inner}</div></section>'
 
+
+def community(sec):
+    empty = '<div class="cl-empty"><h3>Be the first to list here</h3><p>This space is for products, tools and resources from independent creators. Every seller and listing is reviewed by our team before it goes live, so visitors can trust what they find.</p><div class="row"><a class="btn" href="/sell">Apply to sell ↗</a><a class="btn btn-light" href="/register">Create a free account</a></div></div>'
+    return _sec("From the community", "Listings from independent creators", "Approved by our team before they appear.", f'<div data-community="{sec}">{empty}</div>')
+
 def marketplace_extra():
     steps = [("Choose a tool","Browse by category or search. Every tool says in one line what it does."),("Read how it helps","Each page explains when to use it, with a worked example."),("Use it instantly","It runs in your browser. No sign-up, no install, nothing to pay."),("Ask for more","Want it branded or built into your site? Send an enquiry from any tool page.")]
     s = "".join(f'<div class="m-step"><b>0{i}</b><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for i, (a, b) in enumerate(steps, 1))
     why = [("Free and honest","Our tools are free to use. We explain what each does and what it cannot do."),("Private by design","Your text, numbers and files are processed inside your browser and are not uploaded."),("Made for real jobs","Each tool solves a task small businesses actually have: invoices, tracking links, QR codes, reminders.")]
     w = "".join(f"<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>" for a, b in why)
     faq = [("Do I need an account?","No. Open a tool and use it."),("Are the tools really free?","Yes. They are free to use. We may offer paid custom versions for your business if you ask."),("Is my data uploaded anywhere?","No. Everything runs on your device. Closing the page clears it."),("Can I list my own tool or product here?","The marketplace will accept third-party listings after a review process. Use the contact form to register your interest."),("What if the tool I need is missing?","Tell us. Many of these tools started as requests.")]
-    return (_sec("How it works", "From problem to answer in four steps", "", f'<div class="m-hero2">{s}</div>') +
+    return (community("marketplace") + _sec("How it works", "From problem to answer in four steps", "", f'<div class="m-hero2">{s}</div>') +
             _sec("Why use these tools", "Simple, private and free", "", f'<div class="m-why">{w}</div>', "featured") +
             _sec("Questions", "Marketplace questions answered", "", _faq(faq)) + FAQ_JS)
 
@@ -181,5 +186,5 @@ def store_extra():
     steps = [("Browse","Look through resources by what you want to do: marketing, finance, operations, creative."),("Read what is inside","Every page lists what you get, who it suits and how to use it."),("Download","One click. Files open in Excel, Google Sheets, Word or any PDF reader."),("Make it yours","Edit the file, add your logo and details, and start using it.")]
     s = "".join(f'<div class="m-step"><b>0{i}</b><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for i, (a, b) in enumerate(steps, 1))
     faq = [("Are the downloads free?","Yes. Everything in the store today is free to download."),("Do I need to sign up?","No account or email address is needed."),("Can I edit and reuse them?","Yes, for your own business. Please do not resell them as your own."),("Will paid resources be added?","Possibly in future. They will be clearly marked and announced first."),("Can I request a resource?","Yes. Use the contact form and tell us what you need.")]
-    return (_sec("How it works", "Find, download, use", "", f'<div class="m-hero2">{s}</div>') +
+    return (community("store") + _sec("How it works", "Find, download, use", "", f'<div class="m-hero2">{s}</div>') +
             _sec("Questions", "Digital Store questions answered", "", _faq(faq)) + FAQ_JS)

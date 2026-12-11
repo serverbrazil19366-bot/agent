@@ -36,3 +36,6 @@ Visitors, tool uses, downloads, newsletter sign-ups, enquiries, enquiry-to-clien
 - Income depends on traffic and trust, which take months. No revenue figures are promised anywhere on the site.
 - Payments, email delivery and hosting need the owner's accounts and keys; the code is prepared but cannot be activated without them.
 - Legal pages need review by a qualified professional before launch.
+
+## Hub loop that works today (tested end to end)
+Register, apply to sell, submit a listing, admin approves seller and listing, listing appears on the public Marketplace or Digital Store page, header shows the signed-in name. Free downloads for signed-in users are protected. Paid checkout is the next block (needs Razorpay keys).

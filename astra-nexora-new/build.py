@@ -223,7 +223,7 @@ def main() -> None:
     for s, r in FILES.items():
         shutil.copyfile(SRC / s, PLATFORM / "public" / r.lstrip("/"))
     shutil.copyfile(HERE / "forms.js", OUT / "assets" / "forms.js")
-    for n in ("fx.css", "fx.js"): shutil.copyfile(HERE / n, OUT / "assets" / n)
+    for n in ("fx.css", "fx.js", "account.js"): shutil.copyfile(HERE / n, OUT / "assets" / n)
     for src, route in PAGES.items():
         html = (SRC / src).read_text(encoding="utf-8")
         html = ATTR.sub(lambda m: rewrite(src, m), html)
@@ -255,6 +255,10 @@ def main() -> None:
     for f in OUT.rglob('*.html'):
         t = f.read_text(encoding='utf-8'); n = IM.dedupe_page(t, alloc)
         n = n.replace('href="/#contact"', 'href="/contact"')
+        if 'data-account' not in n and '<a class="anx-cta"' in n:
+            n = n.replace('<a class="anx-cta"', '<a class="anx-signin" data-account href="/login">Sign in</a><a class="anx-cta"', 1)
+        if 'assets/account.js' not in n:
+            n = n.replace('</body>', '<script src="/site/assets/account.js" defer></script></body>', 1)
         if '<footer' in n and '/advertise' not in n:
             k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/advertise">Advertise</a>', 1)
         if 'assets/fx.js' not in n:

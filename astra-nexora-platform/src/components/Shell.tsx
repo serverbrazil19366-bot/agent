@@ -39,3 +39,9 @@ export function Flash({ error, ok }: { error?: string; ok?: string }) {
   if (ok) return <div className="flash ok" role="status">{ok}</div>;
   return null;
 }
+
+export function AuthSide() {
+  return (<aside className="auth-side"><span className="tag">Astra Nexora hub</span><h2>Tools, templates and a community in one place</h2>
+    <ul><li>Download free templates and checklists</li><li>Use free business tools in your browser</li><li>Submit a project and track it live</li><li>Apply to sell your own tool or resource</li></ul>
+    <p className="muted">We use your details only to run your account. No spam.</p></aside>);
+}

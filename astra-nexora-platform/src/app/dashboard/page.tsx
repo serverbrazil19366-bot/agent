@@ -23,8 +23,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     {sp.welcome && <Flash ok="Account created. Check your email for a confirmation link." />}
     <Flash ok={sp.ok} error={sp.error} />
     {!u.emailVerified && <p className="notice">Your email is not confirmed yet.</p>}
-    <div className="row" style={{ margin: "16px 0" }}><Link className="btn" href="/projects/submit">Submit a project</Link>
-      <Link className="btn ghost" href="/become-a-freelancer">Freelancer profile</Link></div>
+    <div className="qlinks">
+      <Link href="/projects/submit"><b>Submit a project</b><span>Tell us what you need built</span></Link>
+      <Link href="/marketplace"><b>Free tools</b><span>13 tools that run in your browser</span></Link>
+      <Link href="/digital-store"><b>Free downloads</b><span>Templates, trackers and checklists</span></Link>
+      <Link href="/sell"><b>Sell on Astra Nexora</b><span>List your tool or resource</span></Link>
+      <Link href="/become-a-freelancer"><b>Freelancer profile</b><span>Join the developer network</span></Link>
+    </div>
     <h2>My projects</h2>
     {projects.length === 0 ? <p>No projects yet.</p> : (
       <table><thead><tr><th>Reference</th><th>Title</th><th>Status</th><th>Submitted</th></tr></thead><tbody>
