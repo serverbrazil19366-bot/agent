@@ -14,6 +14,7 @@ const schemas = {
   productForm: z.object({ ownerName: z.string().trim().min(2).max(80), ownerEmail: email, companyName: t(120), productName: z.string().trim().min(2).max(120), productCategory: t(80), productPrice: t(60), productDescription: z.string().trim().min(10).max(4000), productFeatures: t(3000), websiteLink: t(300), demoLink: t(300), additionalInfo: t(2000), permission: t(20) }),
   partnerForm: z.object({ name: z.string().trim().min(2).max(80), email, phone: t(30), company: z.string().trim().min(2).max(120), website: t(300), partnership: t(120), message: z.string().trim().min(10).max(4000) }),
   enquiryForm: z.object({ name: z.string().trim().min(2).max(80), email, phone: t(30), message: t(2000), page: t(200), service: t(160) }),
+  advertiseForm: z.object({ name: z.string().trim().min(2).max(80), email, company: t(120), placement: t(120), message: z.string().trim().min(10).max(3000) }),
   newsletterForm: z.object({ email }),
 } as const;
 type FormId = keyof typeof schemas;
@@ -23,7 +24,7 @@ const label: Record<string, string> = {
   productPrice: "Price", productDescription: "Description", productFeatures: "Features", websiteLink: "Website", demoLink: "Demo",
   additionalInfo: "Additional info", github: "GitHub", portfolio: "Portfolio",
 };
-const TOPIC: Record<string, string> = { contactForm: "Contact enquiry", developerForm: "Developer registration", productForm: "Marketplace submission", partnerForm: "Partnership enquiry", enquiryForm: "Page enquiry" };
+const TOPIC: Record<string, string> = { advertiseForm: "Advertise / partner enquiry", contactForm: "Contact enquiry", developerForm: "Developer registration", productForm: "Marketplace submission", partnerForm: "Partnership enquiry", enquiryForm: "Page enquiry" };
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";

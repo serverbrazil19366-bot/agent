@@ -8,7 +8,7 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   experimental: { serverActions: { bodySizeLimit: "30mb" } },
   async rewrites() {
-    const pages = ["solutions", "products", "marketplace", "digital-store", "developers", "insights", "about", "contact", "privacy", "terms", "academy", "partnerships", "resources", "support-center"];
+    const pages = ["solutions", "products", "marketplace", "digital-store", "developers", "insights", "about", "contact", "privacy", "terms", "academy", "partnerships", "advertise", "resources", "support-center"];
     return {
       beforeFiles: [
         { source: "/", destination: "/site/index.html" },

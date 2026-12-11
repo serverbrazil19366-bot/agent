@@ -1,7 +1,7 @@
 /* Posts the page forms to /api/forms. Runs in the capture phase so it replaces the
    old browser-only handlers that shipped with the design. */
 (function () {
-  var IDS = ["contactForm", "developerForm", "productForm", "partnerForm", "newsletterForm", "enquiryForm"];
+  var IDS = ["contactForm", "developerForm", "productForm", "partnerForm", "newsletterForm", "enquiryForm", "advertiseForm"];
   function status(form) {
     var el = form.querySelector("[data-form-status]") || document.getElementById("formStatus");
     if (!el || (el.closest("form") !== form && !form.contains(el) && form.parentNode && !form.parentNode.contains(el))) el = null;

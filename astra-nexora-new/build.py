@@ -180,6 +180,16 @@ def enhance(route: str, html: str) -> str:
             cards = [(a[0], a[1], a[2], a[3], subpages.card_src(a)) for a in (arts[k] for k in pick)]
             i = html.index('Explore by Topic'); j = html.rfind("<section", 0, i)
             html = html[:j] + RH.insights_start(cards) + html[j:]
+    if route in ("/about", "/developers", "/digital-store", "/marketplace"):
+        import pages_extra as PE
+        html = html.replace("</head>", "<style>" + PE.CSS + "</style></head>", 1)
+        if route == "/about":
+            html = re.sub(r'<!-- CTA -->\s*<section class="cta">.*?</section>', "", html, flags=re.S)
+            html = html.replace("</main>", PE.about_extra() + "</main>", 1)
+        if route == "/developers":
+            html = html.replace("<footer", PE.developers_extra() + "<footer", 1) if "</main>" not in html else html.replace("</main>", PE.developers_extra() + "</main>", 1)
+        if route == "/digital-store":
+            html = html.replace("<footer", PE.store_more() + "<footer", 1) if False else html.replace("<footer", PE.store_more() + "<footer", 1)
     if route == "/contact":
         m = {sv["slug"]: {"option": sv["contact"], "title": sv["short"]} for sv in DS.S}
         html = html.replace("</body>", f"<script>window.ANX_SERVICES={json.dumps(m)};</script>\n</body>", 1)
@@ -230,11 +240,23 @@ def main() -> None:
     urls, _ = subpages.generate(OUT)
     import market as MKT
     urls += MKT.tool_pages(OUT) + MKT.store_pages(OUT)
+    import pages_extra as PE, zipfile
+    adv = subpages.page("Advertise and partner with us", "Reach small business owners and founders with honest, clearly labelled placements on Astra Nexora.",
+        f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{subpages.crumbs(("Advertise",""))}<span class="eyebrow">PARTNER WITH US</span><h1 style="font-size:clamp(38px,5vw,60px)">Advertise and partner with Astra Nexora</h1><p>Astra Nexora is a growing hub of free tools, templates, guides and products for small businesses. If your product helps them, let's talk about reaching them honestly.</p><div class="hero-actions"><a class="btn" href="#enquiry">Send an enquiry ↗</a><a class="btn btn-light" href="/marketplace">See the Marketplace</a></div></div></div></section><style>{PE.CSS}</style>
+{PE.advertise_page_body(None)}''', "", "/advertise")
+    subpages.write(OUT, "/advertise", adv); urls.append("/advertise")
+    dl = OUT / "downloads"
+    with zipfile.ZipFile(dl / "astra-nexora-starter-kit.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(dl.iterdir()):
+            if f.suffix in (".xlsx", ".pdf", ".docx"): z.write(f, f.name)
     (OUT / "_subpage_urls.json").write_text(json.dumps(urls), encoding="utf-8")
     localise_images()
     alloc = IM.Alloc()
     for f in OUT.rglob('*.html'):
         t = f.read_text(encoding='utf-8'); n = IM.dedupe_page(t, alloc)
+        n = n.replace('href="/#contact"', 'href="/contact"')
+        if '<footer' in n and '/advertise' not in n:
+            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/advertise">Advertise</a>', 1)
         if 'assets/fx.js' not in n:
             n = n.replace('</head>', '<link rel="stylesheet" href="/site/assets/fx.css">\n</head>', 1).replace('</body>', '<script src="/site/assets/fx.js" defer></script>\n</body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')
