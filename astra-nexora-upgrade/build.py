@@ -337,6 +337,7 @@ def build():
             body = '<div id="main">' + body + "</div>"
         body, _missing = content.apply_text(key, body)
         body = content.add_faq(key, body)
+        body = content.add_cta(key, body)
         body = content.fix_links(body)
         if _missing:
             print("  content not matched on", key, [m[:40] for m in _missing])

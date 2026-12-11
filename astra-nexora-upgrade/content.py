@@ -204,3 +204,19 @@ def add_faq(key, body):
 
 def fix_links(body):
     return body.replace('href="https://www.linkedin.com/" target="_blank"', 'href="https://www.linkedin.com/company/astra-nexora/" target="_blank"')
+
+
+CTA = {
+ "marketplace": ("Live now", "Browse approved listings, or apply to sell your own product.", [("Browse listings", "/browse?section=marketplace"), ("Become a seller", "/sell")]),
+ "store": ("Live now", "Free resources from approved sellers are available to download. Paid checkout is not open yet.", [("Browse resources", "/browse?section=store"), ("Sell a resource", "/sell")]),
+ "developers": ("Join now", "Create an account and apply as a freelancer. Profiles are reviewed before they appear in the directory.", [("Apply as a freelancer", "/become-a-freelancer"), ("See freelancers", "/freelancers")]),
+ "solutions": ("Start a project", "Describe your project online and we will review it and match it with a suitable freelancer or our own team.", [("Submit a project", "/projects/submit"), ("Track a project", "/projects/track")]),
+}
+
+def add_cta(key, body):
+    if key not in CTA: return body
+    eyebrow, text, links = CTA[key]
+    btns = "".join('<a class="btn %s" href="%s">%s</a>' % ("" if i == 0 else "btn-light", u, H.escape(l)) for i, (l, u) in enumerate(links))
+    html = ('<section class="an-cta"><div class="an-cta-in"><span class="eyebrow">%s</span><p>%s</p><div class="an-cta-btns">%s</div></div></section>') % (H.escape(eyebrow), H.escape(text), btns)
+    i = body.find("</section>")
+    return body[:i + 10] + html + body[i + 10:] if i > 0 else html + body

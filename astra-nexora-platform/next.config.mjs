@@ -6,6 +6,7 @@ const nextConfig = {
   webpack(config) { config.resolve.alias["@"] = path.join(root, "src"); return config; },
   poweredByHeader: false,
   skipTrailingSlashRedirect: true,
+  experimental: { serverActions: { bodySizeLimit: "30mb" } },
   async rewrites() {
     const pages = ["solutions", "products", "marketplace", "digital-store", "developers", "insights", "about", "contact", "privacy", "terms"];
     return {

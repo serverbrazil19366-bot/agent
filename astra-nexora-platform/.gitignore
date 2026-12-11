@@ -3,3 +3,4 @@ node_modules
 .env
 data/outbox
 *.log
+storage

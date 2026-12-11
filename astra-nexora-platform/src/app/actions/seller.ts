@@ -1,0 +1,99 @@
+"use server";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { requireUser, requireRole } from "@/lib/auth";
+import { saveFile, IMAGE_TYPES, FILE_EXT } from "@/lib/storage";
+import { slugify } from "@/lib/validators";
+import { audit } from "@/lib/audit";
+import { rateLimit } from "@/lib/rate-limit";
+import { MARKET_CATS, STORE_CATS } from "@/lib/catalog";
+
+const enc = (s: string) => encodeURIComponent(s);
+
+export async function applySeller(fd: FormData) {
+  const u = await requireUser("/sell");
+  const storeName = String(fd.get("storeName") || "").trim(); const about = String(fd.get("about") || "").trim();
+  if (storeName.length < 3 || storeName.length > 80) redirect("/sell?error=" + enc("Store name must be 3 to 80 characters."));
+  if (about.length < 30) redirect("/sell?error=" + enc("Tell us a little more about what you sell (30+ characters)."));
+  if (fd.get("consent") !== "on") redirect("/sell?error=" + enc("Please accept the seller terms (draft, pending legal review)."));
+  const existing = await db.sellerProfile.findUnique({ where: { userId: u.id } });
+  if (existing) { await db.sellerProfile.update({ where: { id: existing.id }, data: { storeName, about } }); redirect("/seller?ok=" + enc("Store details updated")); }
+  let slug = slugify(storeName); let n = 1;
+  while (await db.sellerProfile.findUnique({ where: { storeSlug: slug } })) slug = `${slugify(storeName)}-${++n}`;
+  await db.sellerProfile.create({ data: { userId: u.id, storeName, storeSlug: slug, about } });
+  await db.userRole.upsert({ where: { userId_role: { userId: u.id, role: "SELLER" } }, update: {}, create: { userId: u.id, role: "SELLER" } });
+  await audit(u.id, "seller.apply", "SellerProfile", slug);
+  redirect("/seller?ok=" + enc("Application received. You can add products now; they go live after admin review."));
+}
+
+const productSchema = z.object({
+  title: z.string().trim().min(4).max(120), summary: z.string().trim().min(10).max(200),
+  description: z.string().trim().min(40).max(5000), section: z.enum(["marketplace", "store"]),
+  categoryName: z.string().trim().max(60), link: z.string().trim().max(300).optional().or(z.literal("")),
+  price: z.coerce.number().min(0).max(1000000),
+});
+
+export async function createProduct(fd: FormData) {
+  const u = await requireRole("SELLER", "/seller");
+  const seller = await db.sellerProfile.findUnique({ where: { userId: u.id } });
+  if (!seller || seller.status === "REJECTED" || seller.status === "SUSPENDED") redirect("/seller?error=" + enc("Your seller account cannot add products."));
+  if (!rateLimit(`prod:${u.id}`, 20, 60 * 60_000)) redirect("/seller/products/new?error=" + enc("Too many uploads. Try later."));
+  const parsed = productSchema.safeParse(Object.fromEntries(fd));
+  if (!parsed.success) redirect("/seller/products/new?error=" + enc(parsed.error.issues[0].message));
+  const d = parsed.data;
+  if (d.link && !/^https?:\/\//i.test(d.link)) redirect("/seller/products/new?error=" + enc("Link must start with http:// or https://"));
+  if (!(d.section === "marketplace" ? MARKET_CATS : STORE_CATS).includes(d.categoryName)) redirect("/seller/products/new?error=" + enc("Choose a category."));
+  const img = fd.get("image") as File | null; const file = fd.get("file") as File | null;
+  let imageKey: string | null = null;
+  if (img && img.size > 0) {
+    const ext = IMAGE_TYPES[img.type];
+    if (!ext || img.size > 3 * 1024 * 1024) redirect("/seller/products/new?error=" + enc("Image must be PNG, JPG or WebP, up to 3 MB."));
+    imageKey = saveFile(Buffer.from(await img.arrayBuffer()), ext);
+  }
+  let fileInfo: { key: string; name: string; size: number } | null = null;
+  if (file && file.size > 0) {
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    if (!FILE_EXT.includes(ext) || file.size > 25 * 1024 * 1024) redirect("/seller/products/new?error=" + enc("File type not allowed or larger than 25 MB."));
+    fileInfo = { key: saveFile(Buffer.from(await file.arrayBuffer()), ext), name: file.name.slice(0, 120), size: file.size };
+  }
+  if (d.section === "store" && !fileInfo) redirect("/seller/products/new?error=" + enc("Store resources need a file to download."));
+  if (d.section === "marketplace" && !d.link) redirect("/seller/products/new?error=" + enc("Marketplace listings need a product link."));
+  let slug = slugify(d.title); let n = 1;
+  while (await db.product.findUnique({ where: { slug } })) slug = `${slugify(d.title)}-${++n}`;
+  await db.product.create({
+    data: {
+      sellerId: seller.id, title: d.title, slug, summary: d.summary, description: d.description, section: d.section,
+      categoryName: d.categoryName, link: d.link || null, priceMinor: Math.round(d.price * 100), status: "PENDING_REVIEW",
+      images: imageKey ? { create: { storageKey: imageKey, alt: d.title } } : undefined,
+      files: fileInfo ? { create: { storageKey: fileInfo.key, fileName: fileInfo.name, sizeBytes: fileInfo.size } } : undefined,
+    },
+  });
+  await audit(u.id, "product.create", "Product", slug);
+  redirect("/seller?ok=" + enc("Submitted for review"));
+}
+
+export async function adminReviewSeller(fd: FormData) {
+  const a = await requireRole("ADMIN", "/admin/sellers");
+  const id = String(fd.get("id")); const d = String(fd.get("decision"));
+  const status = ({ approve: "APPROVED", reject: "REJECTED", suspend: "SUSPENDED" } as const)[d as "approve"];
+  if (!status) redirect("/admin/sellers");
+  await db.sellerProfile.update({ where: { id }, data: { status } });
+  await audit(a.id, `seller.${d}`, "SellerProfile", id);
+  redirect("/admin/sellers?ok=" + enc("Updated"));
+}
+
+export async function adminReviewProduct(fd: FormData) {
+  const a = await requireRole("ADMIN", "/admin/products");
+  const id = String(fd.get("id")); const d = String(fd.get("decision")); const note = String(fd.get("note") || "").slice(0, 500);
+  const p = await db.product.findUnique({ where: { id }, include: { seller: true } });
+  if (!p) redirect("/admin/products");
+  if (d === "publish") {
+    if (p.seller.status !== "APPROVED") redirect("/admin/products?error=" + enc("Approve the seller first."));
+    await db.product.update({ where: { id }, data: { status: "PUBLISHED", rejectionNote: null } });
+  } else if (d === "reject") await db.product.update({ where: { id }, data: { status: "REJECTED", rejectionNote: note || "Does not meet listing guidelines." } });
+  else if (d === "archive") await db.product.update({ where: { id }, data: { status: "ARCHIVED" } });
+  await db.notification.create({ data: { userId: p.seller.userId, title: `Product ${d === "publish" ? "published" : d}`, body: p.title, href: "/seller" } });
+  await audit(a.id, `product.${d}`, "Product", id);
+  redirect("/admin/products?ok=" + enc("Updated"));
+}

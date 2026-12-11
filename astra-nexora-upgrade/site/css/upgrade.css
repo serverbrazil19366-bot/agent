@@ -124,3 +124,11 @@ button.read-link:focus-visible{outline:3px solid #08B9EF;outline-offset:3px}
 .an-accountbar{background:#F5F8FD;border-bottom:1px solid #E6ECF4;font:500 14px/1.4 "DM Sans",sans-serif;color:#526078}
 .an-accountbar div{width:min(1180px,92%);margin:0 auto;padding:8px 0;display:flex;gap:16px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .an-accountbar a,.an-accountbar button{color:#075BFF;font:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer}
+
+.an-cta{background:#061632;color:#fff;padding:34px 0}
+.an-cta-in{width:min(1100px,92%);margin:0 auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.an-cta .eyebrow{color:#08B9EF;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:block}
+.an-cta p{margin:6px 0 0;font-size:17px;color:#dbe6fb;max-width:640px}
+.an-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.an-cta .btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#075BFF;color:#fff;font-weight:700;border:1px solid #075BFF;text-decoration:none}
+.an-cta .btn.btn-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}

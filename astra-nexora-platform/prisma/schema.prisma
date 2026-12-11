@@ -228,6 +228,9 @@ model Product {
   status      ProductStatus @default(DRAFT)
   featuredUntil DateTime?
   rejectionNote String?
+  section     String        @default("marketplace") // marketplace | store
+  categoryName String?
+  link        String?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
   seller      SellerProfile @relation(fields: [sellerId], references: [id])
