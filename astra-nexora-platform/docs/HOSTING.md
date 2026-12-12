@@ -41,3 +41,17 @@ Put Caddy or nginx in front, or use your host's certificate feature. Portfolio s
 - Add your real photo and team photos, real projects and (with permission) client testimonials.
 - Sign in as admin and check Admin > Sellers, Products, Freelancers, Reviews, Payouts.
 - Back up the database daily.
+
+## 7. Turning on Razorpay (when you are ready)
+The site is already wired. You only add keys and one webhook.
+1. In the Razorpay dashboard, copy **Key Id** and **Key Secret** (use Test mode first).
+2. Add a webhook: URL `https://astranexora.com/api/pay/webhook`, events `payment.captured`, `order.paid`, `payment.failed`. Set a secret.
+3. Put these in `.env` and restart:
+   ```
+   RAZORPAY_KEY_ID=...
+   RAZORPAY_KEY_SECRET=...
+   RAZORPAY_WEBHOOK_SECRET=...
+   ```
+4. Buyers now see **Pay online** on `/orders`. Payment is checked on the server (signature), and the webhook confirms it even if the buyer closes the tab. The download unlocks only after that.
+5. Without the keys, the manual UPI flow keeps working, so nothing breaks.
+6. After a real sale, `/admin/payouts` shows what each seller is owed.

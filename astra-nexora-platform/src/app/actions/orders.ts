@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { requireUser, requireRole } from "@/lib/auth";
 import { audit } from "@/lib/audit";
 import { getSetting } from "@/lib/settings";
+import { settleOrder } from "@/lib/pay";
 
 const enc = (s: string) => encodeURIComponent(s);
 
@@ -31,9 +32,7 @@ export async function adminOrder(fd: FormData) {
   const o = await db.order.findUnique({ where: { id }, include: { items: { include: { product: { include: { seller: true } } } } } });
   if (!o) redirect("/admin/orders?error=" + enc("Order not found"));
   if (d === "paid" && o.status === "PENDING_PAYMENT") {
-    await db.order.update({ where: { id }, data: { status: "PAID" } });
-    await db.notification.create({ data: { userId: o.userId, title: "Payment confirmed", body: `${o.number} is paid. Your download is ready.`, href: "/orders" } });
-    for (const it of o.items) await db.notification.create({ data: { userId: it.product.seller.userId, title: "You made a sale", body: `${it.titleSnapshot} (${o.number})`, href: "/seller/sales" } });
+    await settleOrder(id);
   } else if (d === "cancel" && o.status === "PENDING_PAYMENT") {
     await db.order.update({ where: { id }, data: { status: "CANCELLED" } });
     await db.notification.create({ data: { userId: o.userId, title: "Order cancelled", body: o.number, href: "/orders" } });
