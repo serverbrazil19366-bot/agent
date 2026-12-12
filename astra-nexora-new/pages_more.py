@@ -23,7 +23,7 @@ def ld_faq(items):
 
 FAQ = [
  ("Who is Astra Nexora?", "Astra Nexora is a small digital team based in Ramanathapuram, Tamil Nadu, India, run by Saktheeswaran S. We build websites, automation and software, and we publish free tools, templates and guides."),
- ("Are the tools really free?", "Yes. All 16 browser tools and the 13 downloadable resources are free. You do not need an account for the tools. Some downloads ask you to sign in."),
+ ("Are the tools really free?", "Yes. All 32 browser tools and the 13 downloadable resources are free. You do not need an account for the tools. Some downloads ask you to sign in."),
  ("Is my data safe when I use the tools?", "The tools calculate inside your browser. What you type is not sent to our server. See the How we work page for the full explanation."),
  ("How do you earn money?", "From client projects, from a small share of paid Marketplace sales and from clearly labelled advertising. Free items stay free."),
  ("How much does a website or automation project cost?", "It depends on the size of the work, so we do not publish fixed prices. Send a short brief and we reply with a written quote. The Pricing page explains what changes the cost."),
@@ -72,7 +72,7 @@ def pages():
     body = hero("/pricing","Pricing","PRICING","Fair prices, agreed in writing before we start","We do not publish made-up price lists. Every project is different, so you get a written quote based on your actual scope. Here is how it works.", cta) \
         + sec("Ways to pay","Three ways to work with us","",'<div class="pl2">'+"".join(numcard(i,a,b) for i,(a,b) in enumerate(models,1))+'</div>') \
         + sec("What changes the price","Five things that decide your quote","",'<div class="pl2">'+"".join(numcard(i,a,b) for i,(a,b) in enumerate(factors,1))+'</div>',alt=True) \
-        + sec("Free","What is always free","16 browser tools, 13 downloadable templates and every guide. No card needed.",'<div class="xcta"><a class="btn" href="/marketplace">Open the free tools ↗</a> <a class="btn btn-light" href="/digital-store">Free downloads</a></div>') \
+        + sec("Free","What is always free","32 browser tools, 13 downloadable templates and every guide. No card needed.",'<div class="xcta"><a class="btn" href="/marketplace">Open the free tools ↗</a> <a class="btn btn-light" href="/digital-store">Free downloads</a></div>') \
         + sec("Promises","Our pricing promises","",'<div class="rules"><div><b>Written quote first.</b> You know the price before work starts.</div><div><b>No hidden extras.</b> Anything outside the scope is quoted separately and agreed first.</div><div><b>Advance, not full payment.</b> We normally ask for part payment up front and the rest on delivery.</div><div><b>No result guarantees.</b> We cannot promise rankings or sales, and we will not pretend to.</div></div>',alt=True)
     out["/pricing"] = (SP.page("Pricing", "How Astra Nexora prices websites, automation and marketing work. Written quotes, no hidden extras.", body, "", "/pricing"))
 
@@ -107,14 +107,14 @@ def pages():
     out["/glossary"] = SP.page("Glossary", "Plain-English meanings of common website, marketing and software terms.", body, "", "/glossary")
 
     # Our work
-    cards = "".join([card("photo-1551288049-bebda4e38f71","This hub","Astra Nexora itself: 330+ pages, 16 free tools, 13 downloads and a working marketplace with seller and admin tools. Built and run by our team.",("See How we work","/how-we-work")),
-        card("photo-1460925895917-afdab827c52f","16 free browser tools","From a QR generator to an EMI calculator. Each tool runs in your browser and has a plain-language explanation.",("Open the tools","/marketplace")),
+    cards = "".join([card("photo-1551288049-bebda4e38f71","This hub","Astra Nexora itself: 340+ pages, 32 free tools, 13 downloads and a working marketplace with seller and admin tools. Built and run by our team.",("See How we work","/how-we-work")),
+        card("photo-1460925895917-afdab827c52f","32 free browser tools","From a QR generator to an EMI calculator. Each tool runs in your browser and has a plain-language explanation.",("Open the tools","/marketplace")),
         card("photo-1516321318423-f06f85e504b3","Astra Booking (in development)","A planned booking system for service businesses: appointments, reminders and follow-ups. Early stage, not yet released.",("Read the plan","/products/astra-booking")),
         card("photo-1557838923-2985c318be48","LeadReach (in development)","A planned tool to find and organise business leads. Early stage, not yet released.",("Read the plan","/products/leadreach"))])
     body = hero("/our-work","Our work","WORK","What we have built so far","We would rather show a few real things than invent a long client list. Here is what exists today.", '<a class="btn" href="/contact">Start a project ↗</a>') \
         + sec("Today","Built and live","", f'<div class="xg4" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">{cards}</div>') \
         + sec("Client projects","Coming here with permission","Client case studies will be added only with the client's written permission and with real results. Until then, we will not publish made-up ones. If you would like to be our next project, we would be glad to work with you.",'<div class="xcta"><a class="btn" href="/book-a-call">Book a call ↗</a></div>',alt=True)
-    out["/our-work"] = SP.page("Our work", "What Astra Nexora has actually built: this hub, 16 free tools, and two products in development.", body, "", "/our-work")
+    out["/our-work"] = SP.page("Our work", "What Astra Nexora has actually built: this hub, 32 free tools, and two products in development.", body, "", "/our-work")
 
     # What's new
     ev = [("Latest","Quick add for admins","Admins can add tools and resources quickly. An assistant drafts the text and a person reviews it before publishing."),("Latest","Order flow, purchases and sales pages","Buyers can place orders and see downloads. Sellers see their sales. Admin confirms payments by hand."),("Latest","Global search and notifications","Press the slash key anywhere to search the site. Signed-in users get a notification bell."),("Latest","Three new tools","EMI Calculator, Business Name Ideas and Quick Proposal Writer."),("Earlier","How we work page","A plain explanation of how we earn, handle data and review listings."),("Earlier","Accounts, seller and freelancer flows","Register, apply to sell, list a product, and apply as a freelancer."),("Earlier","Advertise page, Starter Kit and 27 guides","Honest advertising options, a one-click zip of every free download and in-depth guides.")]

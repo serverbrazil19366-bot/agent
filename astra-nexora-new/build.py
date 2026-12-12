@@ -211,6 +211,16 @@ def selfhost_fonts() -> None:
         t = t.replace("<style>", FONT_CSS + "<style>", 1) if "<style>" in t else t.replace("</head>", FONT_CSS + "</head>", 1)
         f.write_text(t, encoding="utf-8")
 
+def _knock_out_white(im):
+    """The supplied logo sits on an off-white box. Make near-white pixels transparent so it blends into any background."""
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]; m = min(r, g, b)
+            if m >= 238: px[x, y] = (r, g, b, 0)
+            elif m > 205: px[x, y] = (r, g, b, int(a * (238 - m) / 33))
+    return im
+
 def polish() -> None:
     """Final speed and SEO pass: smaller logos, explicit image sizes (no layout jump), canonical, social image, Organization data."""
     from PIL import Image
@@ -219,6 +229,7 @@ def polish() -> None:
         f = OUT / "assets" / f"{name}.png"
         if not f.exists(): continue
         im = Image.open(f).convert("RGBA")
+        if "white" not in name: im = _knock_out_white(im)
         if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         im.save(OUT / "assets" / f"{name}.webp", "WEBP", quality=88, method=6)
         for h in list(OUT.rglob("*.html")) + list(OUT.rglob("*.css")):
@@ -326,12 +337,14 @@ def main() -> None:
     for f in OUT.rglob('*.html'):
         t = f.read_text(encoding='utf-8'); n = IM.dedupe_page(t, alloc)
         n = n.replace('href="/#contact"', 'href="/contact"')
+        if 'href="/freelancers"' not in n.split('<main')[0]:
+            n = re.sub(r'(<a href="/digital-store"[^>]*>Digital Store</a>)', r'\1<a href="/freelancers">Freelancers</a>', n, count=1)
         if 'data-account' not in n and '<a class="anx-cta"' in n:
             n = n.replace('<a class="anx-cta"', '<a class="anx-signin" data-account href="/login">Sign in</a><a class="anx-cta"', 1)
         if 'assets/account.js' not in n:
             n = n.replace('</body>', '<script src="/site/assets/account.js" defer></script></body>', 1)
         if '<footer' in n and '/advertise' not in n:
-            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>' + "".join(f'<a href="{h}">{l}</a>' for h, l in __import__("pages_more").LINKS[:6]), 1)
+            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/freelancers">Find freelancers</a><a href="/become-a-freelancer">Become a freelancer</a><a href="/sell">Sell on Astra Nexora</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>' + "".join(f'<a href="{h}">{l}</a>' for h, l in __import__("pages_more").LINKS[:6]), 1)
         if 'assets/fx.js' not in n:
             n = n.replace('</head>', '<link rel="stylesheet" href="/site/assets/fx.css">\n</head>', 1).replace('</body>', '<script src="/site/assets/fx.js" defer></script>\n</body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')

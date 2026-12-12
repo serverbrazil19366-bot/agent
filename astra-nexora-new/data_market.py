@@ -59,7 +59,7 @@ TOOLS = [
   plain="Create polite reminder, confirmation and follow-up messages for appointment-based businesses.",
   uses=["Reduce no-shows with a friendly reminder","Send confirmations in a consistent tone","Open the message directly in WhatsApp"],
   steps=["Enter your business and customer names","Add the date and time","Choose the message type","Copy it or open it in WhatsApp"],
-  faq=[("Can this send messages automatically?","No, this tool prepares the text. Automatic sending is part of our Service Business Booking Automation service."),("Is it safe to include treatment details?","Keep medical details out of messages and get permission before contacting patients."),("Can I change the wording?","Yes. Copy the message and edit it freely.")]),
+  faq=[("Can this send messages automatically?","No, this tool prepares the text. Automatic sending is part of our Service Business Booking Automation service."),("Is it safe to include private details?","Keep private details out of messages and get permission before contacting customers."),("Can I change the wording?","Yes. Copy the message and edit it freely.")]),
  dict(slug="json-formatter", name="JSON Formatter & Validator", cat="software", catname="Software & Utilities", icon="code", tag="Developer tool",
   plain="Paste JSON to check it is valid, format it neatly or minify it.",
   uses=["Debug API responses","Tidy configuration files","Check data before sending it to another system"],
@@ -70,3 +70,5 @@ TOOLS = [
 
 from data_tools_more import MORE as _MORE
 TOOLS.extend(_MORE)
+from data_tools_more2 import MORE2 as _MORE2
+TOOLS.extend(_MORE2)

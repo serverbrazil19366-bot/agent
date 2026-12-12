@@ -8,7 +8,7 @@ export default async function NewProduct({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   await requireRole("SELLER", "/seller/products/new");
   return (<section className="section"><div className="wrap">
-    <h1>Add a product</h1><p>Listings are reviewed before they appear. Paid checkout is not open yet: a price above zero is shown as "checkout coming soon".</p>
+    <h1>Add a product</h1><p>We review every listing by hand before it appears, usually within 1 to 2 working days. You will get a bell notification either way. Paid products are delivered to buyers only after we confirm their payment.</p>
     <Flash error={sp.error} />
     <form className="stack" action={createProduct} encType="multipart/form-data">
       <label>Title<input name="title" required minLength={4} maxLength={120} /></label>

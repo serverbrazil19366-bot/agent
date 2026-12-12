@@ -17,6 +17,8 @@ STORE_HINT = {"content-calendar-30-day": "social media planning", "lead-tracker-
  "seo-checklist-small-business": "seo website audit search", "website-launch-checklist": "web development website", "social-media-posting-guide": "social media marketing instagram",
  "brand-guidelines-starter": "graphic design brand identity", "client-onboarding-questionnaire": "business professionals meeting partnership", "business-proposal-template": "business professionals discussing partnership",
  "email-templates-pack": "customer engagement support communication"}
+from data_tools_more2 import HINTS as _H2
+TOOL_HINT.update(_H2)
 _PH = {}
 def _fill():
     if _PH: return

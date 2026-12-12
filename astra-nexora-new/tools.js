@@ -58,7 +58,7 @@
   };
 
   T["seo-snippet-preview"] = function (r) {
-    r.innerHTML = '<div class="tl-grid"><div>' + field("s1", "Page title", "text", "Best Dental Clinic in Chennai | Smile Care", 'maxlength="120"') + field("s2", "Page address", "text", "https://smilecare.example/services") +
+    r.innerHTML = '<div class="tl-grid"><div>' + field("s1", "Page title", "text", "Best Cake Shop in Madurai | Sweet Home", 'maxlength="120"') + field("s2", "Page address", "text", "https://smilecare.example/services") +
       area("s3", "Meta description", "Gentle family dentistry with online booking, clear pricing explained before treatment, and evening appointments.", 4) +
       '<p class="tl-hint">Google may rewrite titles and descriptions. Treat these lengths as a guide, not a rule.</p></div>' +
       '<div class="tl-out"><label>How it may look on Google</label><div class="serp" id="serp"></div><div class="tl-meters" id="meters"></div></div></div>';
@@ -160,8 +160,8 @@
   };
 
   T["ai-prompt-builder"] = function (r) {
-    r.innerHTML = '<div class="tl-grid"><div>' + field("m1", "Act as… (role)", "text", "an experienced digital marketing consultant") + area("m2", "What do you want done? *", "Write 5 Instagram captions for a dental clinic promoting teeth cleaning.", 3) + area("m3", "Background / context", "Local clinic in Chennai, friendly family audience.", 3) +
-      '<div class="tl-row">' + field("m4", "Tone", "text", "warm and reassuring") + field("m5", "Format", "text", "numbered list, under 40 words each") + '</div>' + area("m6", "Rules / things to avoid", "Do not make medical claims. No exaggerated promises.", 2) + '</div><div class="tl-out"><label>Your prompt</label><pre class="tl-result prompt" id="mout"></pre><div class="tl-actions"><button class="tl-btn" id="mcopy">Copy prompt</button></div><p class="tl-hint">Paste it into any AI assistant. Always read and edit the answer before you use it. Do not paste private customer data.</p></div></div>';
+    r.innerHTML = '<div class="tl-grid"><div>' + field("m1", "Act as… (role)", "text", "an experienced digital marketing consultant") + area("m2", "What do you want done? *", "Write 5 Instagram captions for a bakery promoting its new eggless cakes.", 3) + area("m3", "Background / context", "Local bakery in Madurai, friendly family audience.", 3) +
+      '<div class="tl-row">' + field("m4", "Tone", "text", "warm and friendly") + field("m5", "Format", "text", "numbered list, under 40 words each") + '</div>' + area("m6", "Rules / things to avoid", "No exaggerated promises. Keep each caption honest.", 2) + '</div><div class="tl-out"><label>Your prompt</label><pre class="tl-result prompt" id="mout"></pre><div class="tl-actions"><button class="tl-btn" id="mcopy">Copy prompt</button></div><p class="tl-hint">Paste it into any AI assistant. Always read and edit the answer before you use it. Do not paste private customer data.</p></div></div>';
     on(r, "input", function () {
       var g = function (i) { return $(r, "#" + i).value.trim(); }, o = [];
       if (g("m1")) o.push("Act as " + g("m1") + "."); o.push("Task: " + (g("m2") || "…")); if (g("m3")) o.push("Context: " + g("m3")); if (g("m4")) o.push("Tone: " + g("m4")); if (g("m5")) o.push("Format: " + g("m5")); if (g("m6")) o.push("Rules: " + g("m6")); o.push("If anything is unclear, ask me questions before answering.");
@@ -171,12 +171,12 @@
   };
 
   T["appointment-reminder-builder"] = function (r) {
-    r.innerHTML = '<div class="tl-grid"><div><div class="tl-row">' + field("n1", "Clinic / business name", "text", "Smile Care Dental") + field("n2", "Patient / customer name", "text", "Priya") + '</div><div class="tl-row">' + field("n3", "Date", "text", "Monday, 14 April") + field("n4", "Time", "text", "5:30 PM") + '</div>' +
-      '<div class="tl-f"><label for="n5">Message type</label><select id="n5"><option value="rem">Reminder (day before)</option><option value="con">Booking confirmation</option><option value="res">Reschedule request</option><option value="fol">Follow-up after visit</option><option value="mis">Missed appointment</option></select></div>' + field("n6", "Phone for the patient (with country code, optional)", "tel", "", 'placeholder="919876543210"') + '</div>' +
-      '<div class="tl-out"><label>Message</label><pre class="tl-result prompt" id="nout"></pre><div class="tl-actions"><button class="tl-btn" id="ncopy">Copy</button><a class="tl-btn ghost" id="nwa" target="_blank" rel="noopener">Open in WhatsApp ↗</a></div><p class="tl-hint">Get the patient’s permission before messaging them, and keep medical details out of messages.</p></div></div>';
+    r.innerHTML = '<div class="tl-grid"><div><div class="tl-row">' + field("n1", "Business name", "text", "Sweet Home Salon") + field("n2", "Customer name", "text", "Priya") + '</div><div class="tl-row">' + field("n3", "Date", "text", "Monday, 14 April") + field("n4", "Time", "text", "5:30 PM") + '</div>' +
+      '<div class="tl-f"><label for="n5">Message type</label><select id="n5"><option value="rem">Reminder (day before)</option><option value="con">Booking confirmation</option><option value="res">Reschedule request</option><option value="fol">Follow-up after visit</option><option value="mis">Missed appointment</option></select></div>' + field("n6", "Customer phone (with country code, optional)", "tel", "", 'placeholder="919876543210"') + '</div>' +
+      '<div class="tl-out"><label>Message</label><pre class="tl-result prompt" id="nout"></pre><div class="tl-actions"><button class="tl-btn" id="ncopy">Copy</button><a class="tl-btn ghost" id="nwa" target="_blank" rel="noopener">Open in WhatsApp ↗</a></div><p class="tl-hint">Get the customer’s permission before messaging them, and keep private details out of messages.</p></div></div>';
     on(r, "input", function () {
-      var c = $(r, "#n1").value || "our clinic", p = $(r, "#n2").value || "there", d = $(r, "#n3").value, t = $(r, "#n4").value, k = $(r, "#n5").value, when = d + (t ? " at " + t : "");
-      var M = { rem: "Hello " + p + ", this is a friendly reminder of your appointment at " + c + " on " + when + ". Please reply YES to confirm, or let us know if you need to change the time. Thank you!", con: "Hello " + p + ", your appointment at " + c + " is confirmed for " + when + ". We look forward to seeing you. Reply here if anything changes.", res: "Hello " + p + ", we need to move your appointment at " + c + " (" + when + "). Sorry for the inconvenience. Could you tell us which other times suit you? We will confirm quickly.", fol: "Hello " + p + ", thank you for visiting " + c + ". We hope you are comfortable. If you have any questions after your visit, just reply to this message and we will help.", mis: "Hello " + p + ", we missed you at " + c + " on " + when + ". If you would still like to be seen, reply here and we will find a new time that suits you." };
+      var c = $(r, "#n1").value || "our shop", p = $(r, "#n2").value || "there", d = $(r, "#n3").value, t = $(r, "#n4").value, k = $(r, "#n5").value, when = d + (t ? " at " + t : "");
+      var M = { rem: "Hello " + p + ", this is a friendly reminder of your booking at " + c + " on " + when + ". Please reply YES to confirm, or let us know if you need to change the time. Thank you!", con: "Hello " + p + ", your booking at " + c + " is confirmed for " + when + ". We look forward to seeing you. Reply here if anything changes.", res: "Hello " + p + ", we need to move your booking at " + c + " (" + when + "). Sorry for the inconvenience. Could you tell us which other times suit you? We will confirm quickly.", fol: "Hello " + p + ", thank you for visiting " + c + ". We hope you are comfortable. If you have any questions after your visit, just reply to this message and we will help.", mis: "Hello " + p + ", we missed you at " + c + " on " + when + ". If you would still like to be seen, reply here and we will find a new time that suits you." };
       $(r, "#nout").textContent = M[k]; var ph = $(r, "#n6").value.replace(/\D/g, ""), a = $(r, "#nwa"); a.href = "https://wa.me/" + ph + "?text=" + encodeURIComponent(M[k]); a.style.display = ph.length > 6 ? "" : "none";
     });
     copyBtn(r, "#ncopy", function () { return $(r, "#nout").textContent; });
@@ -226,6 +226,178 @@
     on(r, "input", function () { $(r, "#po").textContent = txt(); });
     copyBtn(r, "#pcopy", txt);
     $(r, "#pprint").addEventListener("click", function () { var w = window.open("", "_blank"); if (!w) return; w.document.write("<pre style='font:15px/1.7 sans-serif;white-space:pre-wrap;max-width:680px;margin:40px auto'>" + esc(txt()) + "</pre>"); w.document.close(); w.print(); });
+  };
+
+  /* ---- more tools ---- */
+  function sel(id, label, opts) { return '<div class="tl-f"><label for="' + id + '">' + label + '</label><select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("") + "</select></div>"; }
+  function out(id, big) { return '<div class="tl-result" id="' + id + '"' + (big ? ' style="font-size:28px;font-weight:800"' : "") + "></div>"; }
+  function rs(n) { return "Rs " + money(n); }
+
+  T["percentage-calculator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + sel("pc0", "What do you want to find?", [["a", "X percent of Y"], ["b", "X is what percent of Y"], ["c", "Percent change from X to Y"]]) + '<div class="tl-row">' + field("pc1", "X", "number", "20") + field("pc2", "Y", "number", "500") + "</div></div>" + '<div class="tl-out"><label>Answer</label>' + out("pco", 1) + '<p class="tl-hint" id="pcd"></p></div></div>';
+    on(r, "input", function () {
+      var m = $(r, "#pc0").value, x = num($(r, "#pc1").value), y = num($(r, "#pc2").value), a, d;
+      if (m === "a") { a = x / 100 * y; d = x + "% of " + y + " = " + a.toFixed(2); a = a.toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
+      else if (m === "b") { if (!y) { $(r, "#pco").textContent = "Y cannot be 0"; return; } a = (x / y * 100).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "%"; d = x + " is " + a + " of " + y; }
+      else { if (!x) { $(r, "#pco").textContent = "X cannot be 0"; return; } var c = (y - x) / Math.abs(x) * 100; a = (c >= 0 ? "+" : "") + c.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "%"; d = "From " + x + " to " + y + " is a " + (c >= 0 ? "rise" : "fall") + " of " + Math.abs(c).toFixed(2) + "%"; }
+      $(r, "#pco").textContent = a; $(r, "#pcd").textContent = d;
+    });
+  };
+
+  T["profit-margin-calculator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("pm1", "Cost per item (Rs)", "number", "400", 'min="0"') + field("pm2", "Selling price (Rs)", "number", "600", 'min="0"') + field("pm3", "Or target margin (%): fills the price", "number", "", 'min="0" max="95"') + '</div><div class="tl-out"><label>Result</label><div class="kpis" id="pmo"></div></div></div>';
+    on(r, "input", function () {
+      var c = num($(r, "#pm1").value), p = num($(r, "#pm2").value), t = num($(r, "#pm3").value);
+      if (t > 0 && t < 100 && c > 0) p = c / (1 - t / 100);
+      var pr = p - c, mg = p ? pr / p * 100 : 0, mk = c ? pr / c * 100 : 0;
+      $(r, "#pmo").innerHTML = '<div class="hi"><small>Selling price</small><b>' + rs(p) + "</b></div><div><small>Profit per item</small><b>" + rs(pr) + "</b></div><div><small>Margin</small><b>" + mg.toFixed(1) + "%</b></div><div><small>Markup</small><b>" + mk.toFixed(1) + "%</b></div>";
+    });
+  };
+
+  T["discount-calculator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("dc1", "Original price (Rs)", "number", "2000") + '<div class="tl-row">' + field("dc2", "Discount 1 (%)", "number", "20") + field("dc3", "Discount 2 (%)", "number", "10") + "</div>" + field("dc4", "GST to add after discount (%)", "number", "0") + '</div><div class="tl-out"><label>Result</label><div class="kpis" id="dco"></div></div></div>';
+    on(r, "input", function () {
+      var p = num($(r, "#dc1").value), a = num($(r, "#dc2").value), b = num($(r, "#dc3").value), g = num($(r, "#dc4").value), f = p * (1 - a / 100) * (1 - b / 100), tot = f * (1 + g / 100);
+      $(r, "#dco").innerHTML = '<div class="hi"><small>You pay</small><b>' + rs(tot) + "</b></div><div><small>You save</small><b>" + rs(p - f) + "</b></div><div><small>Total discount</small><b>" + (p ? ((p - f) / p * 100).toFixed(1) : 0) + "%</b></div><div><small>GST added</small><b>" + rs(tot - f) + "</b></div>";
+    });
+  };
+
+  T["age-date-calculator"] = function (r) {
+    var today = new Date().toISOString().slice(0, 10);
+    r.innerHTML = '<div class="tl-grid"><div>' + sel("ad0", "What do you want to find?", [["age", "Age from a birth date"], ["diff", "Days between two dates"], ["add", "Date after adding days"]]) + field("ad1", "Date", "date", "2000-01-01") + '<div id="ad2w">' + field("ad2", "Second date / days to add", "date", today) + '</div><div id="ad3w" hidden>' + field("ad3", "Days to add", "number", "45") + '</div></div><div class="tl-out"><label>Result</label>' + out("ado", 1) + '<p class="tl-hint" id="add"></p></div></div>';
+    on(r, "input", function () {
+      var m = $(r, "#ad0").value, d1 = new Date($(r, "#ad1").value), d2 = new Date($(r, "#ad2").value), o = $(r, "#ado"), dd = $(r, "#add");
+      $(r, "#ad2w").hidden = m === "add"; $(r, "#ad3w").hidden = m !== "add"; dd.textContent = "";
+      if (isNaN(d1)) { o.textContent = "Pick a date."; return; }
+      if (m === "add") { var n = new Date(d1); n.setDate(n.getDate() + Math.round(num($(r, "#ad3").value))); o.textContent = n.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); return; }
+      if (isNaN(d2)) { o.textContent = "Pick the second date."; return; }
+      if (m === "diff") { var days = Math.round((d2 - d1) / 864e5); o.textContent = Math.abs(days) + " days"; dd.textContent = "About " + (Math.abs(days) / 7).toFixed(1) + " weeks"; return; }
+      var y = d2.getFullYear() - d1.getFullYear(), mo = d2.getMonth() - d1.getMonth(), dy = d2.getDate() - d1.getDate();
+      if (dy < 0) { mo--; dy += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); } if (mo < 0) { y--; mo += 12; }
+      o.textContent = y + " years, " + mo + " months, " + dy + " days"; dd.textContent = "Calculated up to the second date.";
+    });
+  };
+
+  T["text-case-converter"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + area("tc1", "Your text", "welcome to our shop in madurai", 6) + '<div class="tl-actions" id="tcb"></div></div><div class="tl-out"><label>Result</label><pre class="tl-result" id="tco" style="white-space:pre-wrap"></pre><div class="tl-actions"><button class="tl-btn" id="tcc">Copy</button></div></div></div>';
+    var small = "a an and as at but by for in of on or the to".split(" ");
+    var F = { "UPPER CASE": function (s) { return s.toUpperCase(); }, "lower case": function (s) { return s.toLowerCase(); },
+      "Title Case": function (s) { return s.toLowerCase().replace(/\b[\w']+/g, function (w, i) { return i > 0 && small.indexOf(w) > -1 ? w : w.charAt(0).toUpperCase() + w.slice(1); }); },
+      "Sentence case": function (s) { return s.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); },
+      "camelCase": function (s) { var w = s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean); return w.map(function (x, i) { return i ? x.charAt(0).toUpperCase() + x.slice(1) : x; }).join(""); },
+      "snake_case": function (s) { return s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join("_"); },
+      "kebab-case": function (s) { return s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join("-"); } };
+    var cur = "Title Case", box = $(r, "#tcb");
+    Object.keys(F).forEach(function (k) { var b = document.createElement("button"); b.type = "button"; b.className = "tl-btn ghost"; b.textContent = k; b.onclick = function () { cur = k; run(); }; box.appendChild(b); });
+    function run() { $(r, "#tco").textContent = F[cur]($(r, "#tc1").value); }
+    $(r, "#tc1").addEventListener("input", run); run(); copyBtn(r, "#tcc", function () { return $(r, "#tco").textContent; });
+  };
+
+  T["image-compressor"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div><div class="tl-f"><label for="ic1">Choose an image (JPG, PNG or WebP)</label><input id="ic1" type="file" accept="image/*"></div><div class="tl-row">' + field("ic2", "Max width (px)", "number", "1200", 'min="100" max="6000"') + field("ic3", "Quality (10 to 100)", "number", "75", 'min="10" max="100"') + "</div>" + sel("ic4", "Format", [["image/jpeg", "JPEG"], ["image/webp", "WebP"]]) + '<div class="tl-actions"><button class="tl-btn" id="icd" disabled>Download</button></div></div><div class="tl-out"><label>Result</label><p class="tl-hint" id="icm">Choose an image to start. It never leaves your device.</p><img id="icp" alt="Compressed preview" style="max-width:100%;border-radius:12px;display:none"></div></div>';
+    var img = null, blob = null, name = "image";
+    function run() {
+      if (!img) return; var w = Math.min(img.naturalWidth, Math.max(100, num($(r, "#ic2").value))), h = Math.round(img.naturalHeight * w / img.naturalWidth), c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+      var type = $(r, "#ic4").value; c.toBlob(function (b) { if (!b) return; blob = b; var u = URL.createObjectURL(b), p = $(r, "#icp"); p.src = u; p.style.display = "block"; $(r, "#icd").disabled = false; $(r, "#icm").innerHTML = "New size: <b>" + w + " x " + h + " px, " + (b.size / 1024).toFixed(0) + " KB</b>"; }, type, Math.min(1, Math.max(.1, num($(r, "#ic3").value) / 100)));
+    }
+    $(r, "#ic1").addEventListener("change", function (e) { var f = e.target.files[0]; if (!f) return; name = f.name.replace(/\.[^.]+$/, ""); var i = new Image(); i.onload = function () { img = i; $(r, "#icm").textContent = "Original: " + i.naturalWidth + " x " + i.naturalHeight + " px, " + (f.size / 1024).toFixed(0) + " KB"; run(); }; i.src = URL.createObjectURL(f); });
+    ["ic2", "ic3", "ic4"].forEach(function (id) { $(r, "#" + id).addEventListener("input", run); });
+    $(r, "#icd").addEventListener("click", function () { if (!blob) return; var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name + "-small." + ($(r, "#ic4").value === "image/webp" ? "webp" : "jpg"); a.click(); });
+  };
+
+  T["typing-speed-test"] = function (r) {
+    var P = ["Good customer service means answering quickly, speaking clearly and fixing problems without making people ask twice.", "A simple website that loads fast and shows your phone number at the top will bring more calls than a fancy one.", "Write down three tasks each morning and finish the hardest one first before you check any messages."];
+    r.innerHTML = '<div class="tl-grid"><div><div class="tl-result" id="tp" style="font-size:17px;line-height:1.8"></div><div class="tl-f"><label for="tt">Start typing here</label><textarea id="tt" rows="4" autocomplete="off" spellcheck="false"></textarea></div><div class="tl-actions"><button class="tl-btn ghost" id="tr">New passage</button></div></div><div class="tl-out"><label>Your result</label><div class="kpis" id="to"><div class="hi"><small>Time left</small><b>60s</b></div></div></div></div>';
+    var text, start = 0, timer = null, done = false;
+    function load() { text = P[Math.floor(Math.random() * P.length)]; $(r, "#tp").textContent = text; $(r, "#tt").value = ""; $(r, "#tt").disabled = false; start = 0; done = false; clearInterval(timer); $(r, "#to").innerHTML = '<div class="hi"><small>Time left</small><b>60s</b></div>'; }
+    function stats(final) { var v = $(r, "#tt").value, ok = 0; for (var i = 0; i < v.length; i++) if (v[i] === text[i]) ok++; var el = Math.max(1, (Date.now() - start) / 1000), wpm = Math.round(ok / 5 / (el / 60)), acc = v.length ? Math.round(ok / v.length * 100) : 100; $(r, "#to").innerHTML = '<div class="hi"><small>' + (final ? "Final speed" : "Speed") + "</small><b>" + wpm + " wpm</b></div><div><small>Accuracy</small><b>" + acc + "%</b></div><div><small>Time left</small><b>" + Math.max(0, 60 - Math.round(el)) + "s</b></div>"; }
+    function finish() { done = true; clearInterval(timer); $(r, "#tt").disabled = true; stats(true); }
+    $(r, "#tt").addEventListener("input", function () { if (done) return; if (!start) { start = Date.now(); timer = setInterval(function () { if (Date.now() - start >= 60000) finish(); else stats(false); }, 500); } stats(false); if ($(r, "#tt").value.length >= text.length) finish(); });
+    $(r, "#tr").addEventListener("click", load); load();
+  };
+
+  T["unit-converter"] = function (r) {
+    var U = { Length: { cm: .01, m: 1, km: 1000, inch: .0254, foot: .3048, yard: .9144, mile: 1609.344 }, Weight: { g: .001, kg: 1, tonne: 1000, oz: .0283495, lb: .453592 }, Area: { "sq m": 1, "sq ft": .092903, "sq yd": .836127, acre: 4046.86, hectare: 10000, cent: 40.4686 }, Volume: { ml: .001, litre: 1, "cu m": 1000, "fl oz": .0295735, gallon: 3.78541 }, Speed: { "km/h": 1, mph: 1.609344, "m/s": 3.6, knot: 1.852 }, Temperature: { Celsius: 1, Fahrenheit: 1, Kelvin: 1 } };
+    r.innerHTML = '<div class="tl-grid"><div>' + sel("u0", "Kind", Object.keys(U).map(function (k) { return [k, k]; })) + field("u1", "Value", "number", "72") + '<div class="tl-row"><div class="tl-f"><label for="u2">From</label><select id="u2"></select></div><div class="tl-f"><label for="u3">To</label><select id="u3"></select></div></div></div><div class="tl-out"><label>Result</label>' + out("uo", 1) + '<p class="tl-hint" id="ud"></p></div></div>';
+    function fill() { var k = $(r, "#u0").value, o = Object.keys(U[k]).map(function (x) { return "<option>" + x + "</option>"; }).join(""); $(r, "#u2").innerHTML = o; $(r, "#u3").innerHTML = o; $(r, "#u3").selectedIndex = 1; }
+    function conv() {
+      var k = $(r, "#u0").value, v = num($(r, "#u1").value), a = $(r, "#u2").value, b = $(r, "#u3").value, res;
+      if (k === "Temperature") { var c = a === "Celsius" ? v : a === "Fahrenheit" ? (v - 32) * 5 / 9 : v - 273.15; res = b === "Celsius" ? c : b === "Fahrenheit" ? c * 9 / 5 + 32 : c + 273.15; }
+      else res = v * U[k][a] / U[k][b];
+      $(r, "#uo").textContent = Number(res.toPrecision(6)).toLocaleString("en-IN", { maximumFractionDigits: 6 }) + " " + b; $(r, "#ud").textContent = v + " " + a + " =";
+    }
+    $(r, "#u0").addEventListener("change", function () { fill(); conv(); }); ["u1", "u2", "u3"].forEach(function (i) { $(r, "#" + i).addEventListener("input", conv); $(r, "#" + i).addEventListener("change", conv); }); fill(); conv();
+  };
+
+  T["investment-calculator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("iv1", "Monthly investment (Rs)", "number", "5000") + field("iv2", "Lump sum now (Rs, optional)", "number", "0") + '<div class="tl-row">' + field("iv3", "Yearly return (%)", "number", "12", 'step="0.1"') + field("iv4", "Years", "number", "10", 'min="1" max="50"') + '</div><p class="tl-hint">Illustration only. Returns are not guaranteed and this is not financial advice.</p></div><div class="tl-out"><label>Estimated value</label><div class="kpis" id="ivo"></div></div></div>';
+    on(r, "input", function () {
+      var m = num($(r, "#iv1").value), L = num($(r, "#iv2").value), R = num($(r, "#iv3").value) / 1200, n = Math.round(num($(r, "#iv4").value) * 12), fv = L * Math.pow(1 + R, n) + (R === 0 ? m * n : m * ((Math.pow(1 + R, n) - 1) / R) * (1 + R)), inv = m * n + L;
+      $(r, "#ivo").innerHTML = '<div class="hi"><small>Future value</small><b>' + rs(fv) + "</b></div><div><small>You invest</small><b>" + rs(inv) + "</b></div><div><small>Estimated gain</small><b>" + rs(fv - inv) + "</b></div>";
+    });
+  };
+
+  T["meta-tags-generator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("mt1", "Page title", "text", "Fresh Cakes in Madurai | Sweet Home", 'maxlength="120"') + area("mt2", "Description", "Order birthday and wedding cakes in Madurai. Eggless options and same-day delivery.", 3) + field("mt3", "Page address", "url", "https://example.com/cakes") + field("mt4", "Image address (optional)", "url", "") + '</div><div class="tl-out"><label>HTML to copy</label><pre class="tl-result mono" id="mto" style="white-space:pre-wrap"></pre><p class="tl-hint" id="mth"></p><div class="tl-actions"><button class="tl-btn" id="mtc">Copy</button></div></div></div>';
+    on(r, "input", function () {
+      var t = $(r, "#mt1").value.trim(), d = $(r, "#mt2").value.trim(), u = $(r, "#mt3").value.trim(), i = $(r, "#mt4").value.trim(), h = [];
+      h.push("<title>" + esc(t) + "</title>", '<meta name="description" content="' + esc(d) + '">'); if (u) h.push('<link rel="canonical" href="' + esc(u) + '">');
+      h.push('<meta property="og:title" content="' + esc(t) + '">', '<meta property="og:description" content="' + esc(d) + '">'); if (u) h.push('<meta property="og:url" content="' + esc(u) + '">'); if (i) h.push('<meta property="og:image" content="' + esc(i) + '">'); h.push('<meta name="twitter:card" content="' + (i ? "summary_large_image" : "summary") + '">');
+      $(r, "#mto").textContent = h.join("\n"); $(r, "#mth").textContent = "Title: " + t.length + " characters (aim for 50 to 60). Description: " + d.length + " (aim for 120 to 160).";
+    });
+    copyBtn(r, "#mtc", function () { return $(r, "#mto").textContent; });
+  };
+
+  T["colour-converter"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("cv1", "Pick a colour", "color", "#075bff") + field("cv2", "Or type a HEX code", "text", "#075BFF", 'maxlength="7"') + '</div><div class="tl-out"><label>Codes (click to copy)</label><div id="cvo" class="tl-chips"></div><label style="margin-top:14px">Shades</label><div id="cvs" style="display:flex;border-radius:12px;overflow:hidden"></div></div></div>';
+    function toHsl(rr, g, b) { rr /= 255; g /= 255; b /= 255; var mx = Math.max(rr, g, b), mn = Math.min(rr, g, b), h = 0, s = 0, l = (mx + mn) / 2; if (mx !== mn) { var d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === rr ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - rr) / d + 2 : (rr - g) / d + 4; h *= 60; } return [Math.round(h), Math.round(s * 100), Math.round(l * 100)]; }
+    function hex(h, s, l) { s /= 100; l /= 100; var a = s * Math.min(l, 1 - l), f = function (n) { var k = (n + h / 30) % 12, c = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1); return Math.round(255 * c).toString(16).padStart(2, "0"); }; return "#" + f(0) + f(8) + f(4); }
+    function render(hx) { if (!/^#[0-9a-f]{6}$/i.test(hx)) return; var R = parseInt(hx.substr(1, 2), 16), G = parseInt(hx.substr(3, 2), 16), B = parseInt(hx.substr(5, 2), 16), H = toHsl(R, G, B), codes = [hx.toUpperCase(), "rgb(" + R + ", " + G + ", " + B + ")", "hsl(" + H[0] + ", " + H[1] + "%, " + H[2] + "%)"];
+      $(r, "#cvo").innerHTML = codes.map(function (c) { return '<button type="button" class="tl-chip">' + esc(c) + "</button>"; }).join(""); $$($(r, "#cvo"), "button").forEach(function (b) { b.onclick = function () { fallback(b.textContent); var o = b.textContent; b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = o; }, 1000); }; });
+      $(r, "#cvs").innerHTML = [92, 80, 65, 50, 38, 26, 16].map(function (l) { var c = hex(H[0], H[1], l); return '<button type="button" title="' + c + '" data-c="' + c + '" style="flex:1;height:54px;border:0;background:' + c + ';cursor:pointer"></button>'; }).join(""); $$($(r, "#cvs"), "button").forEach(function (b) { b.onclick = function () { $(r, "#cv2").value = b.dataset.c.toUpperCase(); $(r, "#cv1").value = b.dataset.c; render(b.dataset.c); }; }); }
+    $(r, "#cv1").addEventListener("input", function (e) { $(r, "#cv2").value = e.target.value.toUpperCase(); render(e.target.value); }); $(r, "#cv2").addEventListener("input", function (e) { var v = e.target.value.trim(); if (v && v[0] !== "#") v = "#" + v; if (/^#[0-9a-f]{6}$/i.test(v)) { $(r, "#cv1").value = v.toLowerCase(); render(v); } }); render("#075bff");
+  };
+
+  T["slug-maker"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("sg1", "Page title", "text", "How to Price Your Services in 2026!") + '<label class="check"><input type="checkbox" id="sg2" checked> <span>Drop small words (a, the, of)</span></label></div><div class="tl-out"><label>Slug</label><pre class="tl-result mono" id="sgo"></pre><div class="tl-actions"><button class="tl-btn" id="sgc">Copy</button></div></div></div>';
+    var stop = "a an the of and or to for in on at is are".split(" ");
+    on(r, "input", function () { var w = $(r, "#sg1").value.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9\s-]/g, " ").split(/[\s-]+/).filter(Boolean); if ($(r, "#sg2").checked) { var f = w.filter(function (x) { return stop.indexOf(x) < 0; }); if (f.length) w = f; } $(r, "#sgo").textContent = w.join("-"); });
+    copyBtn(r, "#sgc", function () { return $(r, "#sgo").textContent; });
+  };
+
+  T["freelance-rate-calculator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("fr1", "Monthly income you want (Rs)", "number", "60000") + field("fr2", "Monthly costs: tools, internet, software (Rs)", "number", "6000") + '<div class="tl-row">' + field("fr3", "Billable hours per week", "number", "20") + field("fr4", "Weeks off per year", "number", "4") + "</div>" + field("fr5", "Tax to set aside (%)", "number", "15") + '</div><div class="tl-out"><label>Rate you need</label><div class="kpis" id="fro"></div><p class="tl-hint">A planning aid, not tax advice. Billable hours are fewer than hours worked because finding clients and admin are unpaid.</p></div></div>';
+    on(r, "input", function () {
+      var inc = num($(r, "#fr1").value), c = num($(r, "#fr2").value), h = num($(r, "#fr3").value), w = 52 - num($(r, "#fr4").value), t = num($(r, "#fr5").value) / 100, gross = (inc + c) / (1 - Math.min(t, .9)), hrs = h * w / 12;
+      if (hrs <= 0) { $(r, "#fro").innerHTML = ""; return; } var hr = gross / hrs;
+      $(r, "#fro").innerHTML = '<div class="hi"><small>Hourly rate</small><b>' + rs(hr) + "</b></div><div><small>Day rate (6 hours)</small><b>" + rs(hr * 6) + "</b></div><div><small>Month before tax and costs</small><b>" + rs(gross) + "</b></div><div><small>Billable hours a month</small><b>" + hrs.toFixed(0) + "</b></div>";
+    });
+  };
+
+  T["break-even-calculator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("be1", "Fixed costs per month (Rs)", "number", "40000") + '<div class="tl-row">' + field("be2", "Price per unit (Rs)", "number", "500") + field("be3", "Variable cost per unit (Rs)", "number", "300") + '</div></div><div class="tl-out"><label>Result</label><div class="kpis" id="beo"></div><p class="tl-hint" id="bed"></p></div></div>';
+    on(r, "input", function () {
+      var f = num($(r, "#be1").value), p = num($(r, "#be2").value), v = num($(r, "#be3").value), cm = p - v;
+      if (cm <= 0) { $(r, "#beo").innerHTML = ""; $(r, "#bed").textContent = "The price must be higher than the variable cost per unit."; return; }
+      var u = Math.ceil(f / cm); $(r, "#beo").innerHTML = '<div class="hi"><small>Units to sell</small><b>' + u.toLocaleString("en-IN") + "</b></div><div><small>Revenue needed</small><b>" + rs(u * p) + "</b></div><div><small>Profit per unit</small><b>" + rs(cm) + "</b></div>"; $(r, "#bed").textContent = "Every unit above " + u + " adds " + rs(cm) + " of profit.";
+    });
+  };
+
+  T["pomodoro-timer"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div><div class="tl-row">' + field("po1", "Focus (minutes)", "number", "25", 'min="1" max="120"') + field("po2", "Break (minutes)", "number", "5", 'min="1" max="60"') + '</div><div class="tl-actions"><button class="tl-btn" id="pos">Start</button><button class="tl-btn ghost" id="por">Reset</button></div></div><div class="tl-out"><label id="pol">Ready</label><div class="tl-result" id="poo" style="font-size:54px;font-weight:800;letter-spacing:.04em">25:00</div><p class="tl-hint" id="pod">Blocks done today: 0</p></div></div>';
+    var left = 0, mode = "focus", timer = null, count = parseInt(localStorage.getItem("an_pomo_" + new Date().toDateString()) || "0", 10) || 0;
+    function show() { var m = Math.floor(left / 60), s = left % 60; $(r, "#poo").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; document.title = (timer ? $(r, "#poo").textContent + " | " : "") + "Pomodoro Focus Timer"; $(r, "#pod").textContent = "Blocks done today: " + count; }
+    function beep() { try { var a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.frequency.value = 660; o.connect(a.destination); o.start(); setTimeout(function () { o.stop(); }, 350); } catch (e) {} }
+    function tick() { left--; if (left <= 0) { beep(); if (mode === "focus") { count++; localStorage.setItem("an_pomo_" + new Date().toDateString(), count); mode = "break"; left = Math.max(1, num($(r, "#po2").value)) * 60; $(r, "#pol").textContent = "Break time"; } else { mode = "focus"; left = Math.max(1, num($(r, "#po1").value)) * 60; $(r, "#pol").textContent = "Focus"; } } show(); }
+    $(r, "#pos").addEventListener("click", function () { if (timer) { clearInterval(timer); timer = null; this.textContent = "Resume"; show(); return; } if (!left) { mode = "focus"; left = Math.max(1, num($(r, "#po1").value)) * 60; } $(r, "#pol").textContent = mode === "focus" ? "Focus" : "Break time"; timer = setInterval(tick, 1000); this.textContent = "Pause"; show(); });
+    $(r, "#por").addEventListener("click", function () { clearInterval(timer); timer = null; left = Math.max(1, num($(r, "#po1").value)) * 60; mode = "focus"; $(r, "#pos").textContent = "Start"; $(r, "#pol").textContent = "Ready"; show(); });
+    left = 25 * 60; show();
+  };
+
+  T["email-signature-generator"] = function (r) {
+    r.innerHTML = '<div class="tl-grid"><div>' + field("es1", "Name", "text", "Priya Selvam") + field("es2", "Role", "text", "UI designer") + '<div class="tl-row">' + field("es3", "Phone", "text", "+91 98765 43210") + field("es4", "Email", "email", "priya@example.com") + "</div>" + field("es5", "Website", "text", "example.com") + field("es6", "Colour", "color", "#075bff") + '</div><div class="tl-out"><label>Preview</label><div id="eso" style="background:#fff;border:1px solid #e6ecf4;border-radius:12px;padding:18px"></div><div class="tl-actions"><button class="tl-btn" id="esc">Copy signature</button></div><p class="tl-hint">After copying, paste it into the Signature box in your email settings.</p></div></div>';
+    on(r, "input", function () { var g = function (i) { return esc($(r, "#" + i).value.trim()); }, c = $(r, "#es6").value, w = g("es5"); $(r, "#eso").innerHTML = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#333;line-height:1.5;border-left:4px solid ' + c + ';padding-left:12px"><b style="font-size:16px;color:#111">' + g("es1") + '</b><br><span style="color:' + c + '">' + g("es2") + "</span><br>" + g("es3") + "<br>" + g("es4") + (w ? '<br><a href="https://' + w.replace(/^https?:\/\//, "") + '" style="color:' + c + '">' + w + "</a>" : "") + "</div>"; });
+    $(r, "#esc").addEventListener("click", function () { var b = this, n = $(r, "#eso"), rg = document.createRange(); rg.selectNodeContents(n); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); try { document.execCommand("copy"); } catch (e) {} s.removeAllRanges(); var o = b.textContent; b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = o; }, 1500); });
   };
 
   var el = document.querySelector("[data-tool]");

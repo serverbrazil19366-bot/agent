@@ -95,3 +95,5 @@ html.pf-embed .nx-header,html.pf-embed .an-accountbar,html.pf-embed .nx-footer,h
 .pf .pf-hero.pf-cover h1{color:#fff}
 .pf .pf-hero.pf-cover .pf-btn{background:#fff;color:var(--ac)}
 .pf .pf-hero.pf-cover .pf-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.pf .pf-hero p,.pf .pf-hero .pf-head,.pf .pf-hero .pf-meta,.pf .pf-hero .pf-kicker{color:inherit}
+.pf .pf-hero .pf-head{opacity:.95}.pf .pf-hero .pf-meta,.pf .pf-hero .pf-kicker{opacity:.85}

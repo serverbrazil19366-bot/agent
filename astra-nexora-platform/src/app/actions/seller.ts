@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { requireUser, requireRole } from "@/lib/auth";
 import { saveFile, IMAGE_TYPES, FILE_EXT } from "@/lib/storage";
 import { slugify } from "@/lib/validators";
-import { audit } from "@/lib/audit";
+import { audit, notifyAdmins } from "@/lib/audit";
 import { rateLimit } from "@/lib/rate-limit";
 import { MARKET_CATS, STORE_CATS } from "@/lib/catalog";
 
@@ -24,6 +24,7 @@ export async function applySeller(fd: FormData) {
   await db.sellerProfile.create({ data: { userId: u.id, storeName, storeSlug: slug, about } });
   await db.userRole.upsert({ where: { userId_role: { userId: u.id, role: "SELLER" } }, update: {}, create: { userId: u.id, role: "SELLER" } });
   await audit(u.id, "seller.apply", "SellerProfile", slug);
+  await notifyAdmins("New seller application", storeName, "/admin/sellers");
   redirect("/seller?ok=" + enc("Application received. You can add products now; they go live after admin review."));
 }
 
@@ -70,7 +71,8 @@ export async function createProduct(fd: FormData) {
     },
   });
   await audit(u.id, "product.create", "Product", slug);
-  redirect("/seller?ok=" + enc("Submitted for review"));
+  await notifyAdmins("Product waiting for review", d.title, "/admin/products");
+  redirect("/seller?ok=" + enc("Submitted. We review it by hand and you will get a bell notification when it is live or needs changes."));
 }
 
 export async function adminReviewSeller(fd: FormData) {
@@ -78,7 +80,8 @@ export async function adminReviewSeller(fd: FormData) {
   const id = String(fd.get("id")); const d = String(fd.get("decision"));
   const status = ({ approve: "APPROVED", reject: "REJECTED", suspend: "SUSPENDED" } as const)[d as "approve"];
   if (!status) redirect("/admin/sellers");
-  await db.sellerProfile.update({ where: { id }, data: { status } });
+  const sp = await db.sellerProfile.update({ where: { id }, data: { status } });
+  await db.notification.create({ data: { userId: sp.userId, title: status === "APPROVED" ? "Your seller account is approved" : `Seller account ${String(status).toLowerCase()}`, body: status === "APPROVED" ? "You can now add products and they can go live after review." : "Contact us if you think this is a mistake.", href: "/seller" } });
   await audit(a.id, `seller.${d}`, "SellerProfile", id);
   redirect("/admin/sellers?ok=" + enc("Updated"));
 }

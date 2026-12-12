@@ -49,3 +49,6 @@ T = {
  "A freelance designer fills in the client name, 'logo and brand colours', Rs 15,000 and 10 days. The tool produces a one-page proposal with scope, price, timeline and next steps. She prints it to PDF and attaches it to her email.",
  ["State what is not included as clearly as what is","Give a date until which the price is valid","Ask for an advance before work starts"]),
 }
+
+from data_tools_more2 import EXTRA as _X2
+T.update(_X2)

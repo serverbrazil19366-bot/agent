@@ -110,7 +110,7 @@ X = {
  ["Why it helps", "Reminders and confirmations", "Intake and follow-up", "Keep it human and private", "Start small"],
  ["Count how many appointments are missed each month","Set up automatic reminders","Add a simple online booking form","Send a follow-up message after visits","Check privacy rules for customer information"],
  ["Sending sensitive details in unsecured messages","Making cancellation difficult","Not testing messages before sending"],
- [("Do reminders really reduce no-shows?","Many practices find they help, though results vary."),("Is it safe for customer data?","Only if you use secure tools and follow the privacy rules that apply to you."),("Can small clinics afford this?","Often yes. Start with reminders, which are inexpensive.")]),
+ [("Do reminders really reduce no-shows?","Many businesses find they help, though results vary."),("Is it safe for customer data?","Only if you use secure tools and follow the privacy rules that apply to you."),("Can small shops afford this?","Often yes. Start with reminders, which are inexpensive.")]),
 "how-to-get-more-customer-reviews-honestly": (
  ["Why reviews matter", "Ask at the right moment", "Make it easy", "Reply to every review", "What never to do"],
  ["Decide when customers are happiest, such as after a good result","Send a short thank-you with a direct review link","Offer a QR code in your shop or on receipts","Reply to every review within a few days","Learn from criticism and fix the cause"],

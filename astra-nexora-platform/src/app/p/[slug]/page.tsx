@@ -5,7 +5,7 @@ import { getUser } from "@/lib/auth";
 import { placeOrder } from "../../actions/orders";
 
 async function get(slug: string) {
-  return db.product.findFirst({ where: { slug, status: "PUBLISHED" }, include: { images: true, files: true, seller: { select: { storeName: true } } } });
+  return db.product.findFirst({ where: { slug, status: "PUBLISHED" }, include: { images: true, files: true, seller: { select: { storeName: true, status: true } } } });
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = await get((await params).slug);
@@ -17,7 +17,7 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
   return (<section className="section"><div className="wrap">
     <p className="muted"><Link href={`/browse?section=${p.section}`}>Back to listings</Link></p>
     <h1>{p.title}</h1><p className="lead">{p.summary}</p>
-    <p><span className="tag">{p.categoryName}</span> by {p.seller.storeName}</p>
+    <p><span className="tag">{p.categoryName}</span> by {p.seller.storeName} {p.seller.status === "APPROVED" && <span className="tag live">Reviewed seller</span>}</p>
     {p.images[0] && <img src={`/api/media/${p.images[0].storageKey}`} alt={p.title} style={{ maxWidth: 640, width: "100%", borderRadius: 14 }} />}
     <p style={{ whiteSpace: "pre-wrap" }}>{p.description}</p>
     <div className="row">

@@ -25,7 +25,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     {!u.emailVerified && <p className="notice">Your email is not confirmed yet.</p>}
     <div className="qlinks">
       <Link href="/projects/submit"><b>Submit a project</b><span>Tell us what you need built</span></Link>
-      <Link href="/marketplace"><b>Free tools</b><span>16 tools that run in your browser</span></Link>
+      <Link href="/marketplace"><b>Free tools</b><span>32 tools that run in your browser</span></Link>
       <Link href="/digital-store"><b>Free downloads</b><span>Templates, trackers and checklists</span></Link>
       <Link href="/orders"><b>My purchases</b><span>Orders and downloads</span></Link>
       <Link href="/sell"><b>Sell on Astra Nexora</b><span>List your tool or resource</span></Link>
