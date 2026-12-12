@@ -89,8 +89,8 @@ def optimise() -> None:
     for f in (OUT / "img").glob("*.jpg"):
         b = f.stat().st_size
         im = Image.open(f).convert("RGB")
-        if im.width > 1280: im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
-        im.save(f, "JPEG", quality=72, optimize=True, progressive=True); saved += b - f.stat().st_size
+        if im.width > 1000: im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
+        im.save(f, "JPEG", quality=70, optimize=True, progressive=True); saved += b - f.stat().st_size
     for f in (OUT / "assets").glob("*.png"):
         if f.stat().st_size < 300_000: continue
         im = Image.open(f)
@@ -211,6 +211,51 @@ def selfhost_fonts() -> None:
         t = t.replace("<style>", FONT_CSS + "<style>", 1) if "<style>" in t else t.replace("</head>", FONT_CSS + "</head>", 1)
         f.write_text(t, encoding="utf-8")
 
+def polish() -> None:
+    """Final speed and SEO pass: smaller logos, explicit image sizes (no layout jump), canonical, social image, Organization data."""
+    from PIL import Image
+    import json as _j
+    for name, w in (("astra-nexora-full-logo", 480), ("astra-nexora-white-logo", 480)):
+        f = OUT / "assets" / f"{name}.png"
+        if not f.exists(): continue
+        im = Image.open(f).convert("RGBA")
+        if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        im.save(OUT / "assets" / f"{name}.webp", "WEBP", quality=88, method=6)
+        for h in list(OUT.rglob("*.html")) + list(OUT.rglob("*.css")):
+            s = h.read_text(encoding="utf-8")
+            if f.name in s: h.write_text(s.replace(f.name, f"{name}.webp"), encoding="utf-8")
+        f.unlink()
+    fo = OUT / "assets" / "saktheeswaran-founder.jpg"
+    if fo.exists():
+        im = Image.open(fo).convert("RGB")
+        if im.width > 800: im = im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS)
+        im.save(fo, "JPEG", quality=76, optimize=True, progressive=True)
+    dims = {}
+    def size(src):
+        if src in dims: return dims[src]
+        p = OUT / src.replace("/site/", "", 1) if src.startswith("/site/") else None
+        try: dims[src] = Image.open(p).size if p and p.exists() else None
+        except Exception: dims[src] = None
+        return dims[src]
+    tag = re.compile(r"<img\b([^>]*)>")
+    org = {"@context": "https://schema.org", "@type": "Organization", "name": "Astra Nexora", "url": "https://astranexora.com", "logo": "https://astranexora.com/site/assets/astra-nexora-full-logo.webp", "founder": {"@type": "Person", "name": "Saktheeswaran S"}, "address": {"@type": "PostalAddress", "addressLocality": "Ramanathapuram", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}
+    for f in OUT.rglob("*.html"):
+        t = f.read_text(encoding="utf-8"); o = t
+        def fix(m):
+            a = m.group(1)
+            if "width=" in a: return m.group(0)
+            s = re.search(r'src="([^"]+)"', a); d = size(s.group(1)) if s else None
+            return f'<img{a} width="{d[0]}" height="{d[1]}">' if d else m.group(0)
+        t = tag.sub(fix, t)
+        route = "/" + f.parent.relative_to(OUT).as_posix(); route = "/" if route == "/." else route
+        if 'rel="canonical"' not in t and "</head>" in t:
+            t = t.replace("</head>", f'<link rel="canonical" href="https://astranexora.com{route if route != "/" else ""}"></head>', 1)
+        if 'og:image' not in t and "</head>" in t:
+            t = t.replace("</head>", '<meta property="og:image" content="https://astranexora.com/site/assets/astra-nexora-full-logo.webp"><meta name="twitter:card" content="summary"></head>', 1)
+        if route in ("/", "/about") and "Organization" not in t and "</head>" in t:
+            t = t.replace("</head>", '<script type="application/ld+json">' + _j.dumps(org) + "</script></head>", 1)
+        if t != o: f.write_text(t, encoding="utf-8")
+
 def build_search_index() -> None:
     import re as _re, html as _h
     out = []
@@ -296,6 +341,7 @@ def main() -> None:
     selfhost_fonts()
     optimise()
     prune()
+    polish()
     build_search_index()
     print(f"built {len(PAGES)} pages + {len(urls)} sub-pages -> {OUT}")
 
