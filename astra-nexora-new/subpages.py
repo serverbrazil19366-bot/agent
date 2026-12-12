@@ -137,7 +137,7 @@ def product_demo(p):
         import data_store as ST
         cards = "".join(f'<a class="sib" href="/digital-store/{r["slug"]}"><img src="{IM.local(IM.assign(("store", r["slug"]), r["name"] + " " + r["plain"]))}" alt="" loading="lazy" width="54" height="54"><span>{esc(r["name"])}</span></a>' for r in ST.RES[:6])
         return f'''<section class="section" id="demo"><div class="container"><div class="section-head"><span class="eyebrow">Live now</span><h2>Try it today in the Digital Store</h2><p>Astra Store grows out of our Digital Store. You can already download real templates, checklists and planners there, for free.</p></div><div class="sib-grid" style="grid-template-columns:repeat(3,1fr)">{cards}</div><p style="margin-top:22px"><a class="btn" href="/digital-store#browse">Open the Digital Store ↗</a></p></div></section>'''
-    sub = {"leadreach": "Add a lead, move it through the stages and watch overdue follow-ups get flagged.", "dentalsuite": "Book appointment slots and preview the reminder message a patient would receive."}[p["slug"]]
+    sub = {"leadreach": "Add a lead, move it through the stages and watch overdue follow-ups get flagged.", "astra-booking": "Book appointment slots and preview the reminder message a customer would receive."}[p["slug"]]
     return f'''<section class="section" id="demo"><div class="container"><div class="section-head"><span class="eyebrow">Interactive demo</span><h2>Try the idea yourself</h2><p>{sub} This is a simple demonstration of the direction, not the finished product.</p></div><div class="tool-wrap" data-demo="{p["slug"]}"><noscript>The demo needs JavaScript.</noscript></div></div></section>'''
 
 from urllib.parse import quote
@@ -261,7 +261,7 @@ def generate(out: Path):
     for p in DM.PRODUCTS:
         route = f'/products/{p["slug"]}'; urls.append(route)
         who = {"leadreach": ["Small businesses that receive enquiries from many places","Teams that want a simple follow-up routine","Owners who want to see where customers come from"],
-               "dentalsuite": ["Dental clinic owners and managers","Practices that want connected, simpler daily workflows","Teams who want to reduce repeated manual work"],
+               "astra-booking": ["Consultants, tutors, studios and salons","Businesses that want connected, simpler daily workflows","Teams who want to reduce repeated manual work"],
                "astra-store": ["Business owners looking for ready-made templates","Freelancers and creators who want to share resources","Anyone who prefers tidy, reusable tools"]}[p["slug"]]
         import data_product_extra as PX, rich as RH
         X = PX.P[p["slug"]]

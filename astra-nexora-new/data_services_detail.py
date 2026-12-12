@@ -51,7 +51,7 @@ D = {
 "customer-engagement": dict(
  approach=[("Map the customer path","From first enquiry to repeat purchase."),("Choose the touchpoints","Where a helpful message would make a difference."),("Set up tools and templates","Messaging, email and feedback tools."),("Review","See what customers respond to and refine.")],
  mistakes=["Contacting customers only to sell","Slow replies","Never asking for feedback"],
- example="A clinic wants patients to return. We would plan friendly reminders, an easy feedback form and quick answer templates for common questions."),
+ example="A salon wants customers to return. We would plan friendly reminders, an easy feedback form and quick answer templates for common questions."),
 "digital-transformation": dict(
  approach=[("Review today's way of working","Who does what, with which tools and paperwork."),("Prioritise","Rank changes by benefit and effort."),("Introduce step by step","One change at a time with training."),("Measure","Check time saved and errors reduced.")],
  mistakes=["Buying software before understanding the problem","Changing everything at once","Leaving the team out"],
@@ -59,7 +59,7 @@ D = {
 "industry-solutions": dict(
  approach=[("Learn your sector","Customers, language and constraints."),("Choose relevant services","Marketing, websites and workflows suited to the sector."),("Deliver with care","Content and systems that respect how your sector works."),("Improve","Adjust based on what your customers respond to.")],
  mistakes=["Using generic messages","Ignoring sector rules and customer expectations","Copying other industries"],
- example="A clinic needs patients to find it locally and book easily. We would improve local search visibility, build a clear service website, and set up simple appointment enquiries."),
+ example="A local business needs customers to find it nearby and book easily. We would improve local search visibility, build a clear service website, and set up simple appointment enquiries."),
 "emerging-technology": dict(
  approach=[("Explain","What the technology does, in plain words."),("Find a small use","One low-risk idea relevant to your business."),("Test","A quick proof of concept."),("Decide","Continue, adjust or stop based on what you learned.")],
  mistakes=["Following hype","Investing before testing","Ignoring privacy and security"],

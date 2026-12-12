@@ -62,7 +62,7 @@ def about_extra():
     return sec("What we stand for", "Four promises we try to keep", "These are the habits behind how we work, in simple words.", f'<div class="xg4">{v}</div>') + cta
 
 def developers_extra():
-    how = [("Show what you do","Share your skills and a few links to real work. A short profile is enough to start."),("Be found by the right people","Businesses and teams looking for specific skills can reach out through us."),("Work on real projects","When a project fits your skills, we introduce you and agree expectations in writing."),("Grow together","Share ideas, swap tips and help shape tools like LeadReach and DentalSuite.")]
+    how = [("Show what you do","Share your skills and a few links to real work. A short profile is enough to start."),("Be found by the right people","Businesses and teams looking for specific skills can reach out through us."),("Work on real projects","When a project fits your skills, we introduce you and agree expectations in writing."),("Grow together","Share ideas, swap tips and help shape tools like LeadReach and Astra Booking.")]
     h = "".join(numcard(i, a, b) for i, (a, b) in enumerate(how, 1))
     rules = [("Honest profiles","Only list skills and projects you can talk about. Quality matters more than quantity."),("Respect for clients","Clear communication, realistic timelines and no surprises."),("Fair terms","Terms are agreed before work starts. Joining the network does not guarantee paid work."),("Privacy","Your details are used to reply to you and match you with opportunities, not sold.")]
     r = "".join(f"<div><b>{esc(a)}.</b> {esc(b)}</div>" for a, b in rules)

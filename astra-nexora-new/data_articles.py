@@ -55,11 +55,11 @@ NEW = [
  "WordPress is flexible and widely supported. It suits business websites, blogs and many online shops, and you can edit content yourself. It needs regular updates and good hosting to stay fast and secure.",
  "Shopify is built for selling. Hosting, payments and security are handled for you, so you can focus on products. You pay a subscription and work within the platform’s structure.",
  "A custom website offers complete control and can match unusual processes, but it costs more to build and maintain. Choose it when your needs cannot be met by existing platforms. Whatever you choose, make sure you own your domain and content."]),
-("automation-ideas-for-clinics-and-appointment-based-businesses","Automation Ideas for Clinics and Appointment-Based Businesses","Automation",5,None,[
- "Clinics, salons and consultants spend a lot of time on repeated messages: confirmations, reminders and follow-ups. These are ideal tasks to automate.",
+("automation-ideas-for-appointment-based-businesses","Automation Ideas for Appointment-Based Businesses","Automation",5,None,[
+ "Salons, tutors and consultants spend a lot of time on repeated messages: confirmations, reminders and follow-ups. These are ideal tasks to automate.",
  "Online booking lets customers pick a time without a phone call. Automatic confirmations and reminders reduce no-shows. A short follow-up after the visit helps with feedback and review requests.",
  "Forms can send enquiry details directly to a shared sheet or CRM, and notify the right person instantly. A simple chatbot can answer questions about timings and location while staff are busy.",
- "Keep people in charge of sensitive matters. Avoid including medical details in messages, get permission before contacting patients, and follow the privacy rules that apply to you."]),
+ "Keep people in charge of sensitive matters. Avoid including sensitive details in messages, get permission before contacting customers, and follow the privacy rules that apply to you."]),
 ("how-to-get-more-customer-reviews-honestly","How to Get More Customer Reviews, Honestly","Digital Marketing",4,None,[
  "Reviews help new customers decide whether to trust you. A steady stream of genuine reviews also supports your local search visibility.",
  "The simplest method is to ask. Send a short, polite message after a job is done, with a direct link to your review page. Make it easy: one tap, no sign-ups.",

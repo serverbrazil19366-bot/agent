@@ -32,7 +32,7 @@ FAQ = [
  ("How do paid purchases work today?", "Online card payment is not switched on yet. You place an order, pay using the details shown, and we confirm the payment by hand. Your download unlocks after that."),
  ("Can freelancers join?", "Yes. Apply from the Become a freelancer page. Profiles are reviewed before they appear."),
  ("Do you work with clients outside Tamil Nadu?", "Yes. Most work happens online, so location does not matter. We communicate in English and Tamil."),
- ("Are DentalSuite and LeadReach available?", "They are early products in development. The pages show the planned direction. We mark clearly what is live and what is planned."),
+ ("Are Astra Booking and LeadReach available?", "They are early products in development. The pages show the planned direction. We mark clearly what is live and what is planned."),
  ("How do I report a problem or a wrong listing?", "Use the contact page. A person reads every message."),
  ("Can I delete my account and data?", "Yes. Write to us from the contact page and we delete your account and messages."),
  ("Do you give guarantees on search rankings or sales?", "No. Nobody honestly can. We promise clear work, honest reporting and no tricks."),
@@ -109,7 +109,7 @@ def pages():
     # Our work
     cards = "".join([card("photo-1551288049-bebda4e38f71","This hub","Astra Nexora itself: 330+ pages, 16 free tools, 13 downloads and a working marketplace with seller and admin tools. Built and run by our team.",("See How we work","/how-we-work")),
         card("photo-1460925895917-afdab827c52f","16 free browser tools","From a QR generator to an EMI calculator. Each tool runs in your browser and has a plain-language explanation.",("Open the tools","/marketplace")),
-        card("photo-1576091160399-112ba8d25d1d","DentalSuite (in development)","A planned system for dental clinics: appointments, reminders and patient records. Early stage, not yet released.",("Read the plan","/products/dentalsuite")),
+        card("photo-1516321318423-f06f85e504b3","Astra Booking (in development)","A planned booking system for service businesses: appointments, reminders and follow-ups. Early stage, not yet released.",("Read the plan","/products/astra-booking")),
         card("photo-1557838923-2985c318be48","LeadReach (in development)","A planned tool to find and organise business leads. Early stage, not yet released.",("Read the plan","/products/leadreach"))])
     body = hero("/our-work","Our work","WORK","What we have built so far","We would rather show a few real things than invent a long client list. Here is what exists today.", '<a class="btn" href="/contact">Start a project ↗</a>') \
         + sec("Today","Built and live","", f'<div class="xg4" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">{cards}</div>') \

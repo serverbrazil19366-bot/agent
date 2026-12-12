@@ -32,12 +32,12 @@
     draw();
   };
 
-  D.dentalsuite = function (r) {
-    var K = "anx_demo_dental", slots = []; for (var h = 9; h < 17; h++) { slots.push(h + ":00"); slots.push(h + ":30"); }
-    var seed = {}; seed[day(0)] = { "10:00": { p: "Rahul", t: "Check-up" }, "11:30": { p: "Divya", t: "Cleaning" } };
+  D["astra-booking"] = function (r) {
+    var K = "anx_demo_booking", slots = []; for (var h = 9; h < 17; h++) { slots.push(h + ":00"); slots.push(h + ":30"); }
+    var seed = {}; seed[day(0)] = { "10:00": { p: "Rahul", t: "Session" }, "11:30": { p: "Divya", t: "Cleaning" } };
     var B = load(K, seed), cur = day(0);
     r.innerHTML = '<div class="demo-note">Sample appointment book. Click a free slot to book it, then preview the reminder message. Nothing leaves your browser.</div>' +
-      '<div class="dental"><div><div class="tl-row"><div class="tl-f"><label for="dd">Date</label><input id="dd" type="date" value="' + cur + '"></div><div class="tl-f"><label for="dc">Clinic name</label><input id="dc" value="Smile Care Dental"></div></div><div class="slots" id="sl"></div></div>' +
+      '<div class="booking"><div><div class="tl-row"><div class="tl-f"><label for="dd">Date</label><input id="dd" type="date" value="' + cur + '"></div><div class="tl-f"><label for="dc">Business name</label><input id="dc" value="Smile Care Booking"></div></div><div class="slots" id="sl"></div></div>' +
       '<div class="tl-out"><label>Booking</label><div id="bk" class="tl-result" style="min-height:90px">Select a free slot.</div><label style="margin-top:14px">Reminder message preview</label><pre class="tl-result prompt" id="rm">–</pre><div class="tl-actions"><button class="tl-btn" id="rc" type="button">Copy message</button><button class="tl-btn ghost" id="rr" type="button">Reset sample</button></div></div></div>';
     var sel = null;
     function msg(t, p, tr, c) { return "Hello " + p + ", this is a reminder of your " + tr.toLowerCase() + " appointment at " + c + " on " + cur + " at " + t + ". Reply YES to confirm or tell us if you need to change the time."; }
@@ -46,7 +46,7 @@
       $(r, "#sl").innerHTML = slots.map(function (t) { var b = d[t]; return '<button type="button" class="slot' + (b ? " busy" : "") + (sel === t ? " sel" : "") + '" data-t="' + t + '">' + t + (b ? "<small>" + esc(b.p) + "</small>" : "<small>Free</small>") + "</button>"; }).join("");
       var bk = $(r, "#bk"), c = $(r, "#dc").value;
       if (sel && d[sel]) { bk.innerHTML = "<b>" + sel + "</b> · " + esc(d[sel].p) + " · " + esc(d[sel].t) + '<br><button class="tl-btn ghost" id="cx" type="button" style="margin-top:10px">Cancel this booking</button>'; $(r, "#rm").textContent = msg(sel, d[sel].p, d[sel].t, c); }
-      else if (sel) { bk.innerHTML = '<form id="bf" class="demo-form" style="grid-template-columns:1fr"><b>Book ' + sel + '</b><input name="p" placeholder="Patient name" required maxlength="50"><select name="t"><option>Check-up</option><option>Cleaning</option><option>Filling</option><option>Consultation</option><option>Follow-up</option></select><button class="tl-btn">Confirm booking</button></form>'; $(r, "#rm").textContent = "–"; }
+      else if (sel) { bk.innerHTML = '<form id="bf" class="demo-form" style="grid-template-columns:1fr"><b>Book ' + sel + '</b><input name="p" placeholder="Customer name" required maxlength="50"><select name="t"><option>Session</option><option>Cleaning</option><option>Filling</option><option>Consultation</option><option>Follow-up</option></select><button class="tl-btn">Confirm booking</button></form>'; $(r, "#rm").textContent = "–"; }
       else { bk.textContent = "Select a free slot."; $(r, "#rm").textContent = "–"; }
       save(K, B);
     }

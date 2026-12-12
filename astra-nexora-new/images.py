@@ -53,7 +53,7 @@ ARTICLE_KW = {"how-ai-is-changing-the-way-businesses-work":"artificial intellige
  "why-workflow-automation-matters-for-growing-teams":"automation technology components","understanding-digital-transformation-for-businesses":"business collaboration team digital product",
  "technology-trends-shaping-the-digital-market":"technology innovation developers","seo-fundamentals-every-business-should-understand":"seo search engine optimisation",
  "planning-a-software-product-from-idea-to-launch":"software development code","connecting-business-tools-through-integrations":"connected business systems productivity"}
-INDUSTRY_KW = {"healthcare":"healthcare technology","dental-clinics":"healthcare digital software interface","manufacturing":"robotics technology hardware","education":"students learning classroom",
+INDUSTRY_KW = {"startups":"startup team laptop","agencies-freelancers":"freelancer workspace laptop","manufacturing":"robotics technology hardware","education":"students learning classroom",
  "professional-services":"professionals meeting partnership","retail-ecommerce":"shopping store commerce"}
 ACADEMY_KW = {"digital-marketing":"digital marketing analytics learning","seo-search":"search engine optimisation","web-development":"web developer code","ai-automation":"artificial intelligence technology",
  "creative-skills":"creative design workspace","business-growth":"business planning strategy beginner"}

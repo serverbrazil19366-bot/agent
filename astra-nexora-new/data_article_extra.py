@@ -106,11 +106,11 @@ X = {
  ["List what the site must do in the first year","Check if a ready platform covers it","Estimate who will maintain it","Compare total cost, not only setup cost","Choose the simplest option that meets your needs"],
  ["Choosing custom when a platform would do","Ignoring ongoing maintenance costs","Picking a platform because a friend uses it"],
  [("Which is best for a small shop?","Shopify is a common choice because selling features are built in."),("Is WordPress free?","The software is free; hosting, themes, plug-ins and maintenance have costs."),("Can I move later?","Usually yes, but moving takes work, so choose carefully.")]),
-"automation-ideas-for-clinics-and-appointment-based-businesses": (
- ["Why clinics benefit", "Reminders and confirmations", "Intake and follow-up", "Keep it human and private", "Start small"],
- ["Count how many appointments are missed each month","Set up automatic reminders","Add a simple online booking form","Send a follow-up message after visits","Check privacy rules for patient information"],
+"automation-ideas-for-appointment-based-businesses": (
+ ["Why it helps", "Reminders and confirmations", "Intake and follow-up", "Keep it human and private", "Start small"],
+ ["Count how many appointments are missed each month","Set up automatic reminders","Add a simple online booking form","Send a follow-up message after visits","Check privacy rules for customer information"],
  ["Sending sensitive details in unsecured messages","Making cancellation difficult","Not testing messages before sending"],
- [("Do reminders really reduce no-shows?","Many practices find they help, though results vary."),("Is it safe for patient data?","Only if you use secure tools and follow local health privacy rules."),("Can small clinics afford this?","Often yes. Start with reminders, which are inexpensive.")]),
+ [("Do reminders really reduce no-shows?","Many practices find they help, though results vary."),("Is it safe for customer data?","Only if you use secure tools and follow the privacy rules that apply to you."),("Can small clinics afford this?","Often yes. Start with reminders, which are inexpensive.")]),
 "how-to-get-more-customer-reviews-honestly": (
  ["Why reviews matter", "Ask at the right moment", "Make it easy", "Reply to every review", "What never to do"],
  ["Decide when customers are happiest, such as after a good result","Send a short thank-you with a direct review link","Offer a QR code in your shop or on receipts","Reply to every review within a few days","Learn from criticism and fix the cause"],

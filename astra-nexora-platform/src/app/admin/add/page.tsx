@@ -9,7 +9,7 @@ export default async function Add({ searchParams }: { searchParams: Promise<{ er
     <p className="lead">Write a few rough lines, attach the file or link, and the assistant drafts the title, summary, description and category. Nothing goes live until you read it and press Publish.</p>
     <Flash error={sp.error} />{!process.env.ANTHROPIC_API_KEY && <p className="notice">AI is not switched on (no ANTHROPIC_API_KEY). Your notes will be saved as the text and you can edit them.</p>}
     <form action={adminQuickAdd} className="card stack" encType="multipart/form-data">
-      <label>Rough notes about the item<textarea name="notes" rows={6} required minLength={15} placeholder="Example: Excel tracker for clinic daily income and expenses, monthly summary sheet, made for small dental clinics in India" /></label>
+      <label>Rough notes about the item<textarea name="notes" rows={6} required minLength={15} placeholder="Example: Excel tracker for daily income and expenses, monthly summary sheet,  in India" /></label>
       <label>Type<select name="section"><option value="marketplace">Tool or product (opens a link)</option><option value="store">Downloadable resource (a file)</option></select></label>
       <label>Product link (for tools)<input name="link" type="url" placeholder="https://" /></label>
       <label>File to download (for resources)<input name="file" type="file" /></label>

@@ -10,7 +10,7 @@ CAT_KEY = {"design": "creative"}
 TOOL_HINT = {"qr-code-generator": "mobile application interface digital product", "utm-link-builder": "digital advertising campaign analytics", "seo-snippet-preview": "seo website audit search",
  "invoice-generator": "business documents planning notebook", "ad-roi-calculator": "analytics dashboard business analytics", "word-counter": "content marketing creative content production",
  "password-generator": "technology hardware digital systems software", "whatsapp-link-generator": "customer engagement customer support", "gst-calculator": "business planning documents workspace",
- "colour-contrast-checker": "creative design work ui ux design", "ai-prompt-builder": "artificial intelligence business automation", "appointment-reminder-builder": "healthcare technology",
+ "colour-contrast-checker": "creative design work ui ux design", "ai-prompt-builder": "artificial intelligence business automation", "appointment-reminder-builder": "business planning calendar",
  "json-formatter": "software development code", "emi-calculator": "finance calculator loan documents", "business-name-ideas": "startup brainstorming creative team", "proposal-generator": "business meeting proposal handshake"}
 STORE_HINT = {"content-calendar-30-day": "social media planning", "lead-tracker-sheet": "crm data management lead management dashboard", "expense-tracker": "business planner documents",
  "invoice-template-sheet": "business documents notebook planning materials", "campaign-report-sheet": "analytics dashboard digital marketing", "okr-goal-planner": "business planning strategy",

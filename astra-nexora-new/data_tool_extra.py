@@ -34,7 +34,7 @@ T = {
  "Instead of typing 'write a post', you fill in the role (social media helper for a bakery), the task (a post about a new sourdough), the audience (local families) and the tone (warm, short). The prompt it creates gets a usable first draft.",
  ["Include who the answer is for and what you will do with it","Ask for a specific length and format","Always read and edit the result before using it"]),
 "appointment-reminder-builder": ("A short reminder sent the day before can reduce no-shows. This tool writes friendly reminder messages from your details, so you can paste them into WhatsApp, SMS or email.",
- "A clinic enters the patient's name, the date and the time. The tool produces a polite message with a line to confirm or reschedule. Reception copies it into WhatsApp in a few seconds.",
+ "A salon enters the customer's name, the date and the time. The tool produces a polite message with a line to confirm or reschedule. The owner copies it into WhatsApp in a few seconds.",
  ["Send reminders at a sensible hour, not late at night","Offer an easy way to reschedule","Never include sensitive medical details in a message"]),
 "json-formatter": ("JSON is a text format that software uses to share data. When it arrives as one long line, it is unreadable. A formatter lays it out neatly and points to any error, which saves time when working with websites and tools.",
  "A developer pastes a response from an API as a single line. The formatter lays it out with indents and shows a missing comma on line 7, which is the reason the integration was failing.",
