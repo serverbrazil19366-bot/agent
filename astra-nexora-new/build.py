@@ -269,6 +269,8 @@ def main() -> None:
 {PE.sec("Marketplace review","How listings are checked","", '<div class="rules"><div><b>Sellers are reviewed</b> before they can list.</div><div><b>Every product is read</b> by an admin before it goes live.</div><div><b>Paid orders</b> are confirmed by us before a download unlocks.</div><div><b>Problems</b> can be reported from the contact page and are handled by a person.</div></div>')}
 {PE.sec("Honesty","What we do not claim","Some parts are still being built. DentalSuite and LeadReach are early projects, and online card payments are not switched on yet. We mark anything that is not live. If we get something wrong, tell us and we will correct it.","", alt=True)}''', "", "/how-we-work")
     subpages.write(OUT, "/how-we-work", hw); urls.append("/how-we-work")
+    import pages_more as PM
+    for _r, _h in PM.pages().items(): subpages.write(OUT, _r, _h); urls.append(_r)
     dl = OUT / "downloads"
     with zipfile.ZipFile(dl / "astra-nexora-starter-kit.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(dl.iterdir()):
@@ -284,7 +286,7 @@ def main() -> None:
         if 'assets/account.js' not in n:
             n = n.replace('</body>', '<script src="/site/assets/account.js" defer></script></body>', 1)
         if '<footer' in n and '/advertise' not in n:
-            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>', 1)
+            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>' + "".join(f'<a href="{h}">{l}</a>' for h, l in __import__("pages_more").LINKS[:6]), 1)
         if 'assets/fx.js' not in n:
             n = n.replace('</head>', '<link rel="stylesheet" href="/site/assets/fx.css">\n</head>', 1).replace('</body>', '<script src="/site/assets/fx.js" defer></script>\n</body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')

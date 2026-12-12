@@ -13,14 +13,14 @@ const schemas = {
   developerForm: z.object({ fullName: z.string().trim().min(2).max(80), email, phone: t(30), location: t(100), role: t(100), experience: t(60), skills: t(500), portfolio: t(300), github: t(300), interest: t(200), message: t(3000) }),
   productForm: z.object({ ownerName: z.string().trim().min(2).max(80), ownerEmail: email, companyName: t(120), productName: z.string().trim().min(2).max(120), productCategory: t(80), productPrice: t(60), productDescription: z.string().trim().min(10).max(4000), productFeatures: t(3000), websiteLink: t(300), demoLink: t(300), additionalInfo: t(2000), permission: t(20) }),
   partnerForm: z.object({ name: z.string().trim().min(2).max(80), email, phone: t(30), company: z.string().trim().min(2).max(120), website: t(300), partnership: t(120), message: z.string().trim().min(10).max(4000) }),
-  enquiryForm: z.object({ name: z.string().trim().min(2).max(80), email, phone: t(30), message: t(2000), page: t(200), service: t(160) }),
+  enquiryForm: z.object({ name: z.string().trim().min(2).max(80), email, phone: t(30), message: t(2000), page: t(200), service: t(160), when: t(100) }),
   advertiseForm: z.object({ name: z.string().trim().min(2).max(80), email, company: t(120), placement: t(120), message: z.string().trim().min(10).max(3000) }),
   newsletterForm: z.object({ email }),
 } as const;
 type FormId = keyof typeof schemas;
 
 const label: Record<string, string> = {
-  fullName: "Name", ownerName: "Name", ownerEmail: "Email", companyName: "Company", productName: "Product", productCategory: "Category", page: "Page", service: "Service", partnership: "Partnership type", website: "Website",
+  fullName: "Name", ownerName: "Name", ownerEmail: "Email", companyName: "Company", productName: "Product", productCategory: "Category", page: "Page", service: "Service", partnership: "Partnership type", when: "Preferred time", website: "Website",
   productPrice: "Price", productDescription: "Description", productFeatures: "Features", websiteLink: "Website", demoLink: "Demo",
   additionalInfo: "Additional info", github: "GitHub", portfolio: "Portfolio",
 };
