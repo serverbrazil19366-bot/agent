@@ -3,7 +3,7 @@ import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { savePortfolioDesign, addPortfolioProject, deletePortfolioProject } from "../../actions/portfolio";
 import { Flash } from "@/components/Shell";
-import { TEMPLATES, SECTION_LABEL, readSections, ROOT_DOMAIN } from "@/lib/portfolio";
+import { TEMPLATES, SECTION_LABEL, readSections, readPackages, ROOT_DOMAIN } from "@/lib/portfolio";
 
 export const metadata = { title: "Build your portfolio", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -15,11 +15,14 @@ export default async function Builder({ searchParams }: { searchParams: Promise<
   const links = (p.links ?? {}) as Record<string, string | null>;
   const secs = readSections(p.sections);
   const checks = [["Photo", !!p.photoKey], ["Cover image", !!p.coverKey], ["3 or more projects", p.portfolio.length >= 3], ["Contact links", !!(links.whatsapp || links.linkedin)]];
+  const pkgs = readPackages(p.packages);
+  checks.push(["A service package with a price", pkgs.length > 0]);
   const done = checks.filter((c) => c[1]).length;
   return (<>
     <link rel="stylesheet" href="/css/portfolio.css" precedence="default" />
     <section className="section"><div className="wrap">
       <h1>Build your portfolio</h1>
+      <ol className="pb-steps"><li>Address</li><li>Photos</li><li>Look</li><li>Prices</li><li>Projects</li><li>Go live</li></ol>
       <p>Pick a template, add your photo and projects. Clients see this page when they open your card in the directory. Status: <span className="tag">{p.status}</span> {p.status === "PENDING" && "Our team reviews it first, usually within a day."}</p>
       <Flash ok={sp.ok} error={sp.error} />
       <div className="pb">
@@ -34,18 +37,23 @@ export default async function Builder({ searchParams }: { searchParams: Promise<
               <label>Cover image (wide, optional)<input type="file" name="cover" accept="image/png,image/jpeg,image/webp" /></label>
               <p className="muted">PNG, JPG or WebP. Use your own real photos. Clients trust a real face.</p></div>
             <div className="pb-card"><h2>3. Template and colour</h2>
-              <div className="pb-tpls">{TEMPLATES.map((t) => <label key={t.id}><input type="radio" name="template" value={t.id} defaultChecked={p.template === t.id} /><b>{t.name}</b>{t.note}</label>)}</div>
+              <div className="pb-tpls">{TEMPLATES.map((t) => <label key={t.id}><input type="radio" name="template" value={t.id} defaultChecked={p.template === t.id} /><span className={`pb-thumb pb-thumb-${t.id}`}><i /><i /><i /></span><b>{t.name}</b>{t.note}</label>)}</div>
               <label style={{ marginTop: 12 }}>Accent colour<input type="color" name="accent" defaultValue={p.accent} /></label></div>
             <div className="pb-card"><h2>4. Sections</h2><p className="muted">Show or hide each section and set the order (1 is first).</p>
               {secs.map((s, i) => <div className="pb-sec" key={s.id}><input type="number" name={`pos_${s.id}`} defaultValue={i + 1} min={1} max={6} aria-label={`${SECTION_LABEL[s.id]} position`} /><label className="check"><input type="checkbox" name={`show_${s.id}`} defaultChecked={s.show} /><span>{SECTION_LABEL[s.id]}</span></label></div>)}</div>
-            <div className="pb-card"><h2>5. Contact</h2>
+            <div className="pb-card"><h2>5. Services and prices</h2><p className="muted">This is how you earn. Add up to 3 packages. Clients see the price and a "Hire for this" button. Leave blank what you do not need.</p>
+              {[0, 1, 2].map((i) => { const x = pkgs[i]; return <div className="pb-pk" key={i}><b>Package {i + 1}</b>
+                <label>Name<input name={`pk_title_${i}`} maxLength={60} defaultValue={x?.title ?? ""} placeholder={["Logo design", "5 page website", "Social media setup"][i]} /></label>
+                <div className="pb-pk-row"><label>Price (Rs)<input type="number" min={0} name={`pk_price_${i}`} defaultValue={x?.price || ""} /></label><label>Delivery (days)<input type="number" min={0} name={`pk_days_${i}`} defaultValue={x?.days || ""} /></label></div>
+                <label>What is included<input name={`pk_text_${i}`} maxLength={300} defaultValue={x?.text ?? ""} placeholder="What the client gets" /></label></div>; })}</div>
+            <div className="pb-card"><h2>6. Contact</h2>
               <label>Message above the Hire button (optional)<input name="contactNote" maxLength={200} defaultValue={p.contactNote ?? ""} /></label>
               <label>WhatsApp number with country code (shown publicly, optional)<input name="l_whatsapp" defaultValue={links.whatsapp ?? ""} placeholder="+91..." /></label>
               {["portfolio", "linkedin", "github", "behance", "instagram", "youtube"].map((k) => <label key={k}>{k[0].toUpperCase() + k.slice(1)} link<input name={`l_${k}`} type="url" defaultValue={links[k] ?? ""} placeholder="https://" /></label>)}</div>
             <button className="btn" type="submit">Save design</button> <Link className="btn ghost" href="/become-a-freelancer">Edit profile details</Link>
           </form>
 
-          <div className="pb-card" id="projects" style={{ marginTop: 24 }}><h2>6. Projects ({p.portfolio.length})</h2>
+          <div className="pb-card" id="projects" style={{ marginTop: 24 }}><h2>7. Projects ({p.portfolio.length})</h2>
             {p.portfolio.map((x) => <div className="pb-proj" key={x.id}><span style={{ display: "flex", gap: 12, alignItems: "center" }}>{x.imageKey && <img src={`/api/pf/${x.imageKey}`} alt="" />}<b>{x.title}</b></span>
               <form action={deletePortfolioProject}><input type="hidden" name="id" value={x.id} /><button className="btn ghost small" type="submit">Remove</button></form></div>)}
             <form action={addPortfolioProject} encType="multipart/form-data" className="stack" style={{ marginTop: 14 }}>

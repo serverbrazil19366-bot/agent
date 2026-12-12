@@ -99,3 +99,19 @@ html.pf-embed .nx-header,html.pf-embed .an-accountbar,html.pf-embed .nx-footer,h
 .pf .pf-hero .pf-head{opacity:.95}.pf .pf-hero .pf-meta,.pf .pf-hero .pf-kicker{opacity:.85}
 
 .pf-rv{display:grid;gap:12px;max-width:520px}.pf-rv label{display:grid;gap:6px;font-weight:600;font-size:14px}.pf-rv select,.pf-rv textarea{font:inherit;padding:10px 12px;border:1px solid #cfd8e6;border-radius:10px;background:#fff;color:#0b1b3a}.pf-rv small{color:#64748b}.pf-note{background:#eef4ff;border:1px solid #cfe0ff;padding:10px 14px;border-radius:10px;max-width:520px}
+
+/* builder: steps, template thumbnails, packages */
+.pb-steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px;counter-reset:s}
+.pb-steps li{counter-increment:s;background:#eef4ff;color:#0b2c6b;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.pb-steps li:before{content:counter(s) ". ";opacity:.6}
+.pb-thumb{display:block;height:64px;border-radius:8px;border:1px solid #d6e0f0;margin-bottom:8px;padding:8px;background:#fff;overflow:hidden}
+.pb-thumb i{display:block;height:7px;border-radius:4px;background:#cfd8e6;margin-bottom:5px}.pb-thumb i:first-child{width:55%;height:10px;background:#0b1b3a}.pb-thumb i:last-child{width:80%}
+.pb-thumb-developer{background:#0b1b3a}.pb-thumb-developer i{background:#2f4a7d}.pb-thumb-developer i:first-child{background:#6fd3ff}
+.pb-thumb-designer{background:#fdf3ee}.pb-thumb-designer i:first-child{background:#e07a5f}
+.pb-thumb-creative{background:linear-gradient(135deg,#7c3aed,#ec4899)}.pb-thumb-creative i{background:#ffffff80}.pb-thumb-creative i:first-child{background:#fff}
+.pb-thumb-agency{border-top:14px solid #075BFF}
+.pb-pk{border:1px solid #e1e8f4;border-radius:12px;padding:12px 14px;margin-top:12px;display:grid;gap:8px}.pb-pk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:18px}
+.pf-pkg{border:1px solid rgba(120,140,180,.3);border-radius:16px;padding:20px;background:rgba(255,255,255,.6);display:flex;flex-direction:column;gap:8px}
+.pf-pkg h3{margin:0}.pf-price{font-size:1.5rem;font-weight:800;margin:0}.pf-price small{font-size:.8rem;font-weight:500;opacity:.7}.pf-pkg .pf-btn{margin-top:auto;text-align:center}
+.pb-card input[type=color]{width:64px;height:40px;padding:2px;border-radius:8px}.pf-embed [aria-label="Cookie notice"]{display:none}

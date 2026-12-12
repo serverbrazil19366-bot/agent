@@ -48,6 +48,8 @@ export async function savePortfolioDesign(fd: FormData) {
     else links[k] = /^https?:\/\//.test(v) ? v : null;
   }
   data.links = links;
+  const pk = [0, 1, 2].map((i) => ({ title: String(fd.get(`pk_title_${i}`) || "").trim().slice(0, 60), price: Math.min(10_000_000, Math.max(0, Math.round(Number(fd.get(`pk_price_${i}`)) || 0))), days: Math.min(365, Math.max(0, Math.round(Number(fd.get(`pk_days_${i}`)) || 0))), text: String(fd.get(`pk_text_${i}`) || "").trim().slice(0, 300) })).filter((x) => x.title);
+  data.packages = pk;
   await db.freelancerProfile.update({ where: { id: p.id }, data });
   redirect(`${BACK}?ok=${enc("Saved. Preview updated below.")}`);
 }

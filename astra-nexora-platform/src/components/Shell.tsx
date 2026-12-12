@@ -40,8 +40,11 @@ export function Flash({ error, ok }: { error?: string; ok?: string }) {
   return null;
 }
 
-export function AuthSide() {
-  return (<aside className="auth-side"><span className="tag">Astra Nexora hub</span><h2>Tools, templates and a community in one place</h2>
-    <ul><li>Download free templates and checklists</li><li>Use free business tools in your browser</li><li>Submit a project and track it live</li><li>Apply to sell your own tool or resource</li></ul>
+export function AuthSide({ mode = "login" }: { mode?: "login" | "register" }) {
+  const img = mode === "login" ? "/site/img/photo-1522071820081-009f0129c71c.jpg" : "/site/img/photo-1519389950473-47ba0277781c.jpg";
+  return (<aside className="auth-side" style={{ backgroundImage: `linear-gradient(160deg,rgba(6,22,50,.92),rgba(10,60,150,.82)),url(${img})` }}>
+    <img className="auth-logo" src="/site/assets/astra-nexora-white-logo.webp" alt="Astra Nexora" width={150} height={110} />
+    <h2>{mode === "login" ? "Good to see you again" : "Your work, your clients, one place"}</h2>
+    <ul><li>Build a free portfolio and get found by clients across Tamil Nadu</li><li>Sell your tools, templates and services</li><li>Use 32 free business tools in your browser</li><li>Submit a project and follow it step by step</li></ul>
     <p className="muted">We use your details only to run your account. No spam.</p></aside>);
 }

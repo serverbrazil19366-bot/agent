@@ -350,7 +350,7 @@ def main() -> None:
         if 'assets/account.js' not in n:
             n = n.replace('</body>', '<script src="/site/assets/account.js" defer></script></body>', 1)
         if '<footer' in n and '/advertise' not in n:
-            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Join as a freelancer</a><a href="/freelancers">Find freelancers</a><a href="/become-a-freelancer">Become a freelancer</a><a href="/sell">Sell on Astra Nexora</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>' + "".join(f'<a href="{h}">{l}</a>' for h, l in __import__("pages_more").LINKS[:6]), 1)
+            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Join as a freelancer</a><a href="/freelancers">Find freelancers</a><a href="/become-a-freelancer">Become a freelancer</a><a href="/sell">Sell on Astra Nexora</a><a href="/earn">Ways to earn</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>' + "".join(f'<a href="{h}">{l}</a>' for h, l in __import__("pages_more").LINKS[:6]), 1)
         if 'assets/fx.js' not in n:
             n = n.replace('</head>', '<link rel="stylesheet" href="/site/assets/fx.css">\n</head>', 1).replace('</body>', '<script src="/site/assets/fx.js" defer></script>\n</body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')

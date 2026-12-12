@@ -219,3 +219,10 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();
 })();
+
+/* show / hide password */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".pw-toggle"); if (!b) return;
+  var i = b.parentNode.querySelector("input"); var show = i.type === "password";
+  i.type = show ? "text" : "password"; b.textContent = show ? "Hide" : "Show"; b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+});

@@ -24,7 +24,7 @@
     [].forEach.call(document.querySelectorAll(SIDE), function (e, i) { if (e.hasAttribute("data-fx") && e.parentNode) e.classList.add([].indexOf.call(e.parentNode.children, e) % 2 ? "fx-r" : "fx-l"); });
     els.forEach(function (e) { if (!/fx-[lr]/.test(e.className) && /card|item|recv|pair|sib|rel-card|list-cards|kpis|tile/.test(e.className + " " + (e.parentNode.className || ""))) e.classList.add("fx-z"); });
     var count = new Map();
-    els.forEach(function (e) { var p = e.parentNode, n = count.get(p) || 0; count.set(p, n + 1); e.style.setProperty("--fx-d", Math.min(n, 6) * 70 + "ms"); });
+    els.forEach(function (e) { var p = e.parentNode, n = count.get(p) || 0; count.set(p, n + 1); e.style.setProperty("--fx-d", Math.min(n, 5) * 35 + "ms"); });
     function showAll() { els.forEach(function (e) { e.classList.add("fx-in", "fx-done"); }); }
     window.addEventListener("beforeprint", showAll);
     var imgs = [].slice.call(document.querySelectorAll(".why-img,.intro-image,.featured-image,.article-hero-img,.item-hero-art,.seller-card img,.service-image,.product-visual"));

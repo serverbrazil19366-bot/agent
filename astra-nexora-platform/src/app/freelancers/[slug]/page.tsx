@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
 import { reviewFreelancer } from "@/app/actions/reviews";
-import { readSections, SECTION_LABEL, initials, ROOT_DOMAIN, validAccent } from "@/lib/portfolio";
+import { readPackages, readSections, SECTION_LABEL, initials, ROOT_DOMAIN, validAccent } from "@/lib/portfolio";
 
 type P = { params: Promise<{ slug: string }>; searchParams?: Promise<{ embed?: string; rv?: string }> };
 export const dynamic = "force-dynamic";
@@ -32,7 +32,7 @@ export default async function Portfolio({ params, searchParams }: P) {
   const body: Record<string, React.ReactNode> = {
     about: <p className="pf-about">{f.about}</p>,
     skills: <p className="pf-chips">{f.skills.map((s) => <span key={s}>{s}</span>)}</p>,
-    services: f.services.length ? <ul className="pf-list">{f.services.map((s) => <li key={s}>{s}</li>)}</ul> : null,
+    services: (f.services.length || readPackages(f.packages).length) ? <>{readPackages(f.packages).length > 0 && <div className="pf-pkgs">{readPackages(f.packages).map((k, i) => <div className="pf-pkg" key={i}><h3>{k.title}</h3>{k.price > 0 && <p className="pf-price">Rs {k.price.toLocaleString("en-IN")}{k.days > 0 && <small> · {k.days} days</small>}</p>}{k.text && <p>{k.text}</p>}<Link className="pf-btn" href={`/freelancers/${f.slug}/hire?pkg=${i}`}>Hire for this</Link></div>)}</div>}{f.services.length > 0 && <ul className="pf-list">{f.services.map((s) => <li key={s}>{s}</li>)}</ul>}</> : null,
     projects: f.portfolio.length ? (
       <div className="pf-projects">{f.portfolio.map((p) => {
         const inner = (<>

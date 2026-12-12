@@ -194,6 +194,7 @@ model FreelancerProfile {
   template       String         @default("minimal")
   accent         String         @default("#075BFF")
   sections       Json?
+  packages       Json?
   contactNote    String?
   status         ApprovalStatus @default(PENDING)
   verified       Boolean        @default(false)
