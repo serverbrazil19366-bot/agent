@@ -10,15 +10,16 @@ import { sendEmail } from "@/lib/email";
 
 const enc = (s: string) => encodeURIComponent(s);
 async function ip() { const h = await headers(); return h.get("x-forwarded-for")?.split(",")[0]?.trim() || "local"; }
+const nextQs = (fd: FormData) => { const n = String(fd.get("next") || ""); return n.startsWith("/") && !n.startsWith("//") ? "&next=" + enc(n) : ""; };
 const sha = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
 
 export async function register(fd: FormData) {
   if (!rateLimit(`reg:${await ip()}`, 8, 60 * 60_000)) redirect("/register?error=" + enc("Too many attempts. Please try again later."));
   const parsed = registerSchema.safeParse(Object.fromEntries(fd));
-  if (!parsed.success) redirect("/register?error=" + enc(parsed.error.issues[0].message));
+  if (!parsed.success) redirect("/register?error=" + enc(parsed.error.issues[0].message) + nextQs(fd));
   const d = parsed.data;
   const exists = await db.user.findUnique({ where: { email: d.email } });
-  if (exists) redirect("/register?error=" + enc("An account with this email already exists. Try signing in."));
+  if (exists) redirect("/register?error=" + enc("An account with this email already exists. Try signing in.") + nextQs(fd));
   const user = await db.user.create({
     data: { email: d.email, name: d.name, phone: d.phone || null, passwordHash: await hashPassword(d.password), roles: { create: [{ role: "CUSTOMER" }] } },
   });
@@ -26,7 +27,8 @@ export async function register(fd: FormData) {
   await db.emailToken.create({ data: { userId: user.id, kind: "VERIFY_EMAIL", tokenHash: sha(raw), expiresAt: new Date(Date.now() + 48 * 3600_000) } });
   await sendEmail(user.email, "Verify your Astra Nexora email", `Hi ${user.name},\n\nConfirm your email: ${process.env.SITE_URL}/verify?token=${raw}\n\nThe link expires in 48 hours.`);
   await startSession(user.id);
-  redirect("/dashboard?welcome=1");
+  const next = String(fd.get("next") || "");
+  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard?welcome=1");
 }
 
 export async function login(fd: FormData) {

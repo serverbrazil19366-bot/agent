@@ -161,11 +161,13 @@ def enhance(route: str, html: str) -> str:
         html = html.replace("Marketplace listings will be displayed after review and approval.", "Free tools built by Astra Nexora that work right in your browser.")
         html = html.replace("Approved third-party listings will appear here.", "Tools built by Astra Nexora are ready to use now. Third-party listings appear after review and approval.")
         html = html.replace("</head>", MKT.LIST_CSS + "</head>", 1)
+        html = html.replace("</body>", '<script src="/site/assets/paginate.js" defer></script></body>', 1)
     if route == "/digital-store":
         import market as MKT
         html = replace_grid(html, r'<div class="product-grid">', MKT.store_cards(limit=3, filterable=False))
         html = replace_grid(html, r'<div class="product-grid" id="resourceGrid">', MKT.store_cards())
         html = html.replace("</head>", MKT.LIST_CSS + "</head>", 1)
+        html = html.replace("</body>", '<script src="/site/assets/paginate.js" defer></script></body>', 1)
     if route in ("/marketplace", "/products", "/insights", "/digital-store"):
         import rich as RH
         html = html.replace("</head>", "<style>" + RH.CSS + "</style></head>", 1)
@@ -292,7 +294,7 @@ def main() -> None:
     for s, r in FILES.items():
         shutil.copyfile(SRC / s, PLATFORM / "public" / r.lstrip("/"))
     shutil.copyfile(HERE / "forms.js", OUT / "assets" / "forms.js")
-    for n in ("fx.css", "fx.js", "account.js"): shutil.copyfile(HERE / n, OUT / "assets" / n)
+    for n in ("fx.css", "fx.js", "account.js", "paginate.js"): shutil.copyfile(HERE / n, OUT / "assets" / n)
     for src, route in PAGES.items():
         html = (SRC / src).read_text(encoding="utf-8")
         html = ATTR.sub(lambda m: rewrite(src, m), html)
