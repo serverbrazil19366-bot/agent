@@ -187,7 +187,7 @@ def enhance(route: str, html: str) -> str:
         html = html.replace("</head>", "<style>" + PE.CSS + "</style></head>", 1)
         if route == "/about":
             html = re.sub(r'<!-- CTA -->\s*<section class="cta">.*?</section>', "", html, flags=re.S)
-            html = html.replace("</main>", PE.about_extra() + "</main>", 1)
+            html = html.replace('<section class="contact-band">', PE.about_extra() + '<section class="contact-band">', 1)
         if route == "/developers":
             html = html.replace("<footer", PE.developers_extra() + "<footer", 1) if "</main>" not in html else html.replace("</main>", PE.developers_extra() + "</main>", 1)
         if route == "/digital-store":

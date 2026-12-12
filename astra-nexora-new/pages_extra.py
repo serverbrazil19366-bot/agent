@@ -59,7 +59,7 @@ def about_extra():
     v = "".join(numcard(i, b, c) for i, (a, b, c) in enumerate(vals, 1))
     cta = '''<section class="xs"><div class="container"><div class="xcta"><div><span class="xe">Let's create what's next</span><h2>Have a goal? Let's work out the first step together.</h2><p>Tell us about your business in a few lines. A real person reads it and replies with honest, practical suggestions. No pressure and no jargon.</p><div class="row"><a class="btn" href="/contact">Let's Talk ↗</a><a class="btn ghost" href="/marketplace">Try the free tools</a></div></div>
 <ul><li>Your message goes straight to our team</li><li>We reply by email with a clear next step</li><li>Free tools and templates you can use today</li></ul></div></div></section>'''
-    return sec("What we stand for", "Four promises we try to keep", "These are the habits behind how we work, in simple words.", f'<div class="xg4">{v}</div>') + cta
+    return sec("What we stand for", "Four promises we try to keep", "These are the habits behind how we work, in simple words.", f'<div class="xg4">{v}</div>')
 
 def developers_extra():
     how = [("Show what you do","Share your skills and a few links to real work. A short profile is enough to start."),("Be found by the right people","Businesses and teams looking for specific skills can reach out through us."),("Work on real projects","When a project fits your skills, we introduce you and agree expectations in writing."),("Grow together","Share ideas, swap tips and help shape tools like LeadReach and Astra Booking.")]

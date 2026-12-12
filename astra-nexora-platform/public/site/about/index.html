@@ -153,6 +153,36 @@ p{color:var(--body);margin:0 0 16px}
 .step h3{font-size:17px;margin:2px 0 7px}
 .step p{font-size:13px;line-height:1.8;margin:0}
 
+
+/* UPGRADE: facts, values, reach, contact band */
+.facts{background:#061632;color:#fff;padding:0}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:26px 24px;border-left:1px solid #ffffff1f}.fact:first-child{border-left:0}
+.fact small{display:block;font-size:11px;letter-spacing:1.6px;font-weight:800;color:#70ddff;margin-bottom:6px}
+.fact b{font-size:17px;color:#fff;font-weight:700}
+.values-section{background:#F5F8FD}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.value{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;transition:transform .25s,box-shadow .25s}
+.value:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(7,40,100,.1)}
+.value i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:#eaf1ff;color:#075BFF;font:800 16px Manrope,sans-serif;font-style:normal;margin-bottom:16px}
+.value h3{font-size:17px;margin:0 0 8px}.value p{font-size:14px;line-height:1.7;margin:0}
+.reach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.reach{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+.reach small{display:block;font-size:11px;letter-spacing:1.5px;font-weight:800;color:#075BFF;margin-bottom:8px}
+.reach h3{font-size:18px;margin:0 0 6px}.reach p{font-size:13.5px;line-height:1.65;margin:0}
+.reach.base{background:linear-gradient(160deg,#061632,#0b2c6b);color:#fff;border:0}.reach.base h3{color:#fff}.reach.base p{color:#c9d8f2}.reach.base small{color:#70ddff}
+.contact-band{background:linear-gradient(135deg,#061632,#0b2c6b 60%,#0a55d6);color:#fff;padding:0;overflow:hidden}
+.contact-band-grid{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:0}
+.contact-band img{width:100%;height:100%;min-height:420px;max-height:480px;object-fit:cover;object-position:50% 22%;display:block}
+.contact-band-copy{padding:54px 56px}
+.contact-band-copy h2{color:#fff;margin:12px 0}.contact-band-copy p{color:#c9d8f2;max-width:520px;line-height:1.8}
+.contact-band-copy .eyebrow{color:#70ddff}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.contact-actions .btn-outline{border-color:#ffffff66;color:#fff;background:transparent}
+.contact-lines{margin-top:22px;font-size:14px;color:#b9c9e6;display:grid;gap:4px}.contact-lines a{color:#fff}
+@media(max-width:900px){.facts-grid,.values-grid,.reach-grid{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0}.contact-band-grid{grid-template-columns:1fr}.contact-band img{min-height:300px}.contact-band-copy{padding:36px 24px}}
+@media(max-width:560px){.facts-grid,.values-grid,.reach-grid{grid-template-columns:1fr}.fact{border-left:0;border-top:1px solid #ffffff1f}.fact:first-child{border-top:0}}
+
 /* FOUNDER */
 .founder-section{background:#F5F8FD;overflow:hidden}
 .founder-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
@@ -470,7 +500,7 @@ p{color:var(--body);margin:0 0 16px}
     </a>
     <button class="anx-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="anx-links" aria-label="Main navigation">
-      <a href="/">Home</a><a href="/solutions">Solutions</a><a href="/products">Products</a><a href="/marketplace">Marketplace</a><a href="/digital-store">Digital Store</a><a href="/freelancers">Freelancers</a><a href="/insights">Insights</a><a href="/about" class="anx-active" aria-current="page">About</a>
+      <a href="/">Home</a><a href="/solutions">Solutions</a><a href="/products">Products</a><a href="/marketplace">Marketplace</a><a href="/digital-store">Digital Store</a><a href="/freelancers">Freelancers</a><a href="/developers">Join as a freelancer</a><a href="/insights">Insights</a><a href="/about" class="anx-active" aria-current="page">About</a>
       <a class="anx-signin" data-account href="/login">Sign in</a><a class="anx-cta" href="/contact">Let's Talk ↗</a>
     </nav>
   </div>
@@ -503,6 +533,14 @@ p{color:var(--body);margin:0 0 16px}
     </div>
   </div>
 </section>
+
+<!-- FACTS -->
+<section class="facts" aria-label="At a glance"><div class="container facts-grid">
+  <div class="fact"><small>FOUNDED</small><b>May 2025</b></div>
+  <div class="fact"><small>BASED IN</small><b>Ramanathapuram, Tamil Nadu</b></div>
+  <div class="fact"><small>CLIENTS</small><b>Chennai and across India, remotely</b></div>
+  <div class="fact"><small>HOW WE WORK</small><b>Founder-led. One person to talk to.</b></div>
+</div></section>
 
 <!-- OUR STORY -->
 <section class="section" id="our-story">
@@ -646,6 +684,23 @@ p{color:var(--body);margin:0 0 16px}
   </div>
 </section>
 
+<!-- WHERE WE WORK -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Where we work</span>
+      <h2>Local roots. Remote reach.</h2>
+      <p>You do not need to be nearby. Calls, shared documents and regular updates keep projects moving.</p>
+    </div>
+    <div class="reach-grid">
+      <div class="reach base reveal"><small>BASE</small><h3>Ramanathapuram</h3><p>Where Astra Nexora is based and where the work gets done.</p></div>
+      <div class="reach reveal"><small>CITY</small><h3>Chennai</h3><p>Regular remote work with businesses in Chennai.</p></div>
+      <div class="reach reveal"><small>STATE</small><h3>All over Tamil Nadu</h3><p>Shops, clinics, schools and startups, with support in Tamil and English.</p></div>
+      <div class="reach reveal"><small>COUNTRY</small><h3>Across India</h3><p>Remote clients in other states, served the same way.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- PROFESSIONAL JOURNEY -->
 <section class="section path-section">
   <div class="container">
@@ -769,10 +824,24 @@ p{color:var(--body);margin:0 0 16px}
   </div>
 </section>
 
+<!-- CTA -->
+<section class="xs"><div class="container"><div class="xh"><span class="xe">What we stand for</span><h2>Four promises we try to keep</h2><p>These are the habits behind how we work, in simple words.</p></div><div class="xg4"><div class="xc plain"><div class="b"><div class="n">1</div><h3>Plain language first</h3><p>We explain things so that someone who is not technical can decide with confidence. If we cannot explain it simply, we have not understood it yet.</p></div></div><div class="xc plain"><div class="b"><div class="n">2</div><h3>Honest about the stage</h3><p>If something is a concept, we say concept. If we have not done something yet, we do not claim it. You always know what is real today.</p></div></div><div class="xc plain"><div class="b"><div class="n">3</div><h3>Built to be used</h3><p>Free tools, templates and guides come first. Useful beats impressive: if you cannot use it on Monday morning, we keep working.</p></div></div><div class="xc plain"><div class="b"><div class="n">4</div><h3>Your data stays yours</h3><p>We collect only what we need to reply to you. Free tools run inside your browser so what you type is not uploaded.</p></div></div></div></div></section><section class="contact-band">
+  <div class="container contact-band-grid">
+    <img src="/site/assets/founder-3.jpg" alt="Saktheeswaran S, founder of Astra Nexora" width="900" height="985" loading="lazy">
+    <div class="contact-band-copy reveal">
+      <span class="eyebrow">Talk to us</span>
+      <h2>Tell us what you need. A person replies.</h2>
+      <p>Have a website to build, a campaign to run or a process to automate? Send us the details and Saktheeswaran or the team will reply, usually within one working day. No pressure and no obligation.</p>
+      <div class="contact-actions">
+        <a class="btn" href="/contact">Send an enquiry ↗</a>
+        <a class="btn btn-outline" href="https://wa.me/918838417707" target="_blank" rel="noopener">WhatsApp us ↗</a>
+      </div>
+      <div class="contact-lines"><span>Email: <a href="mailto:info.astranexora@gmail.com">info.astranexora@gmail.com</a></span><span>Ramanathapuram, Tamil Nadu, India</span></div>
+    </div>
+  </div>
+</section>
 
-
-<section class="xs"><div class="container"><div class="xh"><span class="xe">What we stand for</span><h2>Four promises we try to keep</h2><p>These are the habits behind how we work, in simple words.</p></div><div class="xg4"><div class="xc plain"><div class="b"><div class="n">1</div><h3>Plain language first</h3><p>We explain things so that someone who is not technical can decide with confidence. If we cannot explain it simply, we have not understood it yet.</p></div></div><div class="xc plain"><div class="b"><div class="n">2</div><h3>Honest about the stage</h3><p>If something is a concept, we say concept. If we have not done something yet, we do not claim it. You always know what is real today.</p></div></div><div class="xc plain"><div class="b"><div class="n">3</div><h3>Built to be used</h3><p>Free tools, templates and guides come first. Useful beats impressive: if you cannot use it on Monday morning, we keep working.</p></div></div><div class="xc plain"><div class="b"><div class="n">4</div><h3>Your data stays yours</h3><p>We collect only what we need to reply to you. Free tools run inside your browser so what you type is not uploaded.</p></div></div></div></div></section><section class="xs"><div class="container"><div class="xcta"><div><span class="xe">Let's create what's next</span><h2>Have a goal? Let's work out the first step together.</h2><p>Tell us about your business in a few lines. A real person reads it and replies with honest, practical suggestions. No pressure and no jargon.</p><div class="row"><a class="btn" href="/contact">Let's Talk ↗</a><a class="btn ghost" href="/marketplace">Try the free tools</a></div></div>
-<ul><li>Your message goes straight to our team</li><li>We reply by email with a clear next step</li><li>Free tools and templates you can use today</li></ul></div></div></section></main>
+</main>
 
 <!-- FOOTER -->
 <footer class="site-footer">
@@ -799,7 +868,7 @@ p{color:var(--body);margin:0 0 16px}
         <a href="/about">About Us</a>
         <a href="#our-story">Our Story</a>
         <a href="#founder">Our Founder</a>
-        <a href="/developers">Join as a freelancer</a><a href="/freelancers">Find freelancers</a><a href="/become-a-freelancer">Become a freelancer</a><a href="/sell">Sell on Astra Nexora</a><a href="/earn">Ways to earn</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="/process">How we work with clients</a><a href="/book-a-call">Book a call</a><a href="/website-audit">Website health check</a><a href="/glossary">Glossary</a>
+        <a href="/developers">Join as a freelancer</a>
         <a href="/insights">Insights</a>
       </div>
 
