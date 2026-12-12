@@ -49,3 +49,28 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+/* Cookie notice: we only use what the site needs to work; this just tells people and remembers the choice. */
+(function () {
+  try { if (localStorage.getItem("an_cookie_ok")) return; } catch (e) { return; }
+  function show() {
+    var b = document.createElement("div");
+    b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie notice");
+    b.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;z-index:9999;background:#0b1b3a;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);font:14px/1.5 system-ui,sans-serif;display:flex;gap:12px;align-items:center;flex-wrap:wrap";
+    b.innerHTML = '<span style="flex:1 1 240px">We use only the cookies needed to keep you signed in and the site working. <a href="/cookie-policy" style="color:#9cc2ff">Read more</a></span><button type="button" style="background:#075BFF;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:600 14px system-ui;cursor:pointer">Got it</button>';
+    b.querySelector("button").addEventListener("click", function () { try { localStorage.setItem("an_cookie_ok", "1"); } catch (e) {} b.remove(); });
+    document.body.appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();
+})();
+
+/* open the service item named in the URL hash (e.g. /solutions/web-development#landing-pages) */
+(function () {
+  function openHash() {
+    var id = decodeURIComponent((location.hash || "").slice(1)); if (!id) return;
+    var d = document.getElementById(id);
+    if (d && d.tagName === "DETAILS") { d.open = true; setTimeout(function () { d.scrollIntoView({ block: "center" }); }, 60); }
+  }
+  window.addEventListener("hashchange", openHash);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openHash); else openHash();
+})();

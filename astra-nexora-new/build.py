@@ -129,7 +129,7 @@ def enhance(route: str, html: str) -> str:
                     if tag not in html[pos:]: tag = f"<li>{it}</li>"
                     i = html.find(tag, pos)
                     assert i >= 0, (sv["slug"], it)
-                    new = f'<li><a class="item-link" href="/solutions/{sv["slug"]}/{SPG.slugify(it)}">{it.replace("&", "&amp;")}</a></li>'
+                    new = f'<li><a class="item-link" href="/solutions/{sv["slug"]}#{SPG.slugify(it)}">{it.replace("&", "&amp;")}</a></li>'
                     html = html[:i] + new + html[i + len(tag):]; pos = i + len(new)
         html = html.replace("</head>", "<style>.item-link{color:inherit;transition:color .2s}.item-link:hover{color:#075bff;text-decoration:underline}</style></head>", 1)
         slugs = iter(sv["slug"] for sv in DS.S)
@@ -274,6 +274,7 @@ def build_search_index() -> None:
     out = []
     for f in sorted(OUT.rglob("index.html")):
         route = "/" + f.parent.relative_to(OUT).as_posix(); route = "/" if route == "/." else route
+        if route.startswith("/solutions/") and route.count("/") >= 3: continue  # old item pages, now merged into their category page
         s = f.read_text(encoding="utf-8")
         m = _re.search(r"<title>(.*?)</title>", s, _re.S); d = _re.search(r'<meta name="description" content="(.*?)"', s, _re.S)
         if not m: continue
@@ -341,12 +342,15 @@ def main() -> None:
         n = n.replace('href="/#contact"', 'href="/contact"')
         if 'href="/freelancers"' not in n.split('<main')[0]:
             n = re.sub(r'(<a href="/digital-store"[^>]*>Digital Store</a>)', r'\1<a href="/freelancers">Freelancers</a>', n, count=1)
+        _hd, _sep, _rest = n.partition('<main')
+        _hd2 = re.sub(r'<a href="/developers"[^>]*>Developers</a>', '', _hd, count=1) if '<nav' in _hd or 'anx-links' in _hd else _hd
+        n = _hd2 + _sep + _rest
         if 'data-account' not in n and '<a class="anx-cta"' in n:
             n = n.replace('<a class="anx-cta"', '<a class="anx-signin" data-account href="/login">Sign in</a><a class="anx-cta"', 1)
         if 'assets/account.js' not in n:
             n = n.replace('</body>', '<script src="/site/assets/account.js" defer></script></body>', 1)
         if '<footer' in n and '/advertise' not in n:
-            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Developers</a><a href="/freelancers">Find freelancers</a><a href="/become-a-freelancer">Become a freelancer</a><a href="/sell">Sell on Astra Nexora</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>' + "".join(f'<a href="{h}">{l}</a>' for h, l in __import__("pages_more").LINKS[:6]), 1)
+            k = n.index('<footer'); n = n[:k] + n[k:].replace('<a href="/developers">Developers</a>', '<a href="/developers">Join as a freelancer</a><a href="/freelancers">Find freelancers</a><a href="/become-a-freelancer">Become a freelancer</a><a href="/sell">Sell on Astra Nexora</a><a href="/advertise">Advertise</a><a href="/how-we-work">How we work</a>' + "".join(f'<a href="{h}">{l}</a>' for h, l in __import__("pages_more").LINKS[:6]), 1)
         if 'assets/fx.js' not in n:
             n = n.replace('</head>', '<link rel="stylesheet" href="/site/assets/fx.css">\n</head>', 1).replace('</body>', '<script src="/site/assets/fx.js" defer></script>\n</body>', 1)
         if n != t: f.write_text(n, encoding='utf-8')

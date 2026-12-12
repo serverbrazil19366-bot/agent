@@ -97,3 +97,5 @@ html.pf-embed .nx-header,html.pf-embed .an-accountbar,html.pf-embed .nx-footer,h
 .pf .pf-hero.pf-cover .pf-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
 .pf .pf-hero p,.pf .pf-hero .pf-head,.pf .pf-hero .pf-meta,.pf .pf-hero .pf-kicker{color:inherit}
 .pf .pf-hero .pf-head{opacity:.95}.pf .pf-hero .pf-meta,.pf .pf-hero .pf-kicker{opacity:.85}
+
+.pf-rv{display:grid;gap:12px;max-width:520px}.pf-rv label{display:grid;gap:6px;font-weight:600;font-size:14px}.pf-rv select,.pf-rv textarea{font:inherit;padding:10px 12px;border:1px solid #cfd8e6;border-radius:10px;background:#fff;color:#0b1b3a}.pf-rv small{color:#64748b}.pf-note{background:#eef4ff;border:1px solid #cfe0ff;padding:10px 14px;border-radius:10px;max-width:520px}

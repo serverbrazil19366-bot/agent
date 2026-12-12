@@ -161,6 +161,14 @@ def insight_cards():
    </article>''')
     return "\n".join(out)
 
+def item_card(i):
+    import data_items as _ITM
+    what, benefit = [t.strip() for t in _ITM.ITEMS[i].split("|")]
+    return (f'<details class="item-det" id="{slugify(i)}"><summary>{esc(i)}</summary>'
+            f'<p><b>In simple words:</b> {esc(what)}</p><p><b>What it does for you:</b> {esc(benefit)}</p>'
+            f'<a class="item-ask" href="#enquiry">Ask about this ↗</a></details>')
+
+
 def generate(out: Path):
     services = json.loads((HERE / "services.json").read_text(encoding="utf-8"))
     assert len(services) == len(DS.S), "services.json and data_services.py are out of step"
@@ -174,7 +182,7 @@ def generate(out: Path):
     for sv in by_slug.values():
         route = f'/solutions/{sv["slug"]}'; urls.append(route)
         x = DX.X[sv["slug"]]
-        groups = "".join(f'<div class="chip-group">{"<div class=group-title><h3>"+esc(g["title"])+"</h3><i></i></div>" if g["title"] else ""}<div class="check-cols">{"".join(f'<div><a class="item-link" href="/solutions/{sv["slug"]}/{slugify(i)}">{esc(i)}<em>→</em></a></div>' for i in g["items"])}</div></div>' for g in sv["groups"])
+        groups = "".join(f'<div class="chip-group">{"<div class=group-title><h3>"+esc(g["title"])+"</h3><i></i></div>" if g["title"] else ""}<div class="check-cols">{"".join(item_card(i) for i in g["items"])}</div></div>' for g in sv["groups"])
         do = {"Discover": "You share your goals and context.", "Strategize": "You review and approve the plan.", "Build": "You give feedback along the way.", "Improve": "You tell us what to adjust next."}
         steps = "".join(f'<div class="path-card"><div class="path-number">0{i}</div><h3>{n}</h3><p>{esc(t)}</p><div class="step-do">You: {do[n]}</div></div>' for i, (n, t) in enumerate(DS.STEPS, 1))
         rel = "".join(f'<a class="rel-card" href="/solutions/{r}"><h3>{esc(by_slug[r]["title"])}</h3><p>{esc(by_slug[r]["plain"])}</p><span>Learn more →</span></a>' for r in sv["related"])
@@ -210,9 +218,9 @@ def generate(out: Path):
         ld = {"@context": "https://schema.org", "@type": "Service", "name": sv["title"], "description": sv["plain"], "provider": {"@type": "Organization", "name": "Astra Nexora"}}
         write(out, route, page(sv["title"], sv["plain"], body, "Solutions", route, jsonld=ld))
 
-        # one page per listed item
+        # item pages are merged into the category page (expandable cards)
         import data_items as ITM
-        for g in sv["groups"]:
+        for g in ([] if True else sv["groups"]):
             for it in g["items"]:
                 islug = slugify(it); iroute = f'/solutions/{sv["slug"]}/{islug}'; urls.append(iroute)
                 what, benefit = [s.strip() for s in ITM.ITEMS[it].split("|")]

@@ -7,6 +7,13 @@ const nextConfig = {
   poweredByHeader: false,
   skipTrailingSlashRedirect: true,
   experimental: { serverActions: { bodySizeLimit: "30mb" } },
+  // Service items now live on their category page as expandable cards; old item links keep working.
+  async redirects() {
+    return [
+      { source: "/solutions/:a(digital-marketing|social-media-marketing|content-marketing|graphic-design-branding|video-production|website-development|e-commerce-solutions|ai-automation|crm-lead-management|software-technology|digital-products|seo-analytics|customer-engagement|digital-transformation|industry-solutions|emerging-technology)/:b", destination: "/solutions/:a#:b", permanent: true },
+      { source: "/solutions/:a(digital-marketing|social-media-marketing|content-marketing|graphic-design-branding|video-production|website-development|e-commerce-solutions|ai-automation|crm-lead-management|software-technology|digital-products|seo-analytics|customer-engagement|digital-transformation|industry-solutions|emerging-technology)/:b/", destination: "/solutions/:a#:b", permanent: true },
+    ];
+  },
   async rewrites() {
     const pages = ["solutions", "products", "marketplace", "digital-store", "developers", "insights", "about", "contact", "privacy", "terms", "academy", "partnerships", "advertise", "how-we-work", "pricing", "faq", "process", "book-a-call", "website-audit", "glossary", "our-work", "whats-new", "careers", "newsletter", "refund-policy", "cookie-policy", "ta", "resources", "support-center"];
     return {
@@ -16,13 +23,13 @@ const nextConfig = {
           { source: `/${p}`, destination: `/site/${p}/index.html` },
           { source: `/${p}/`, destination: `/site/${p}/index.html` },
         ]),
+        { source: "/solutions/industries/:b", destination: "/site/solutions/industries/:b/index.html" },
+        { source: "/solutions/industries/:b/", destination: "/site/solutions/industries/:b/index.html" },
         { source: "/404.html", destination: "/site/404.html" },
         ...["solutions", "products", "insights", "academy", "marketplace", "digital-store"].flatMap((g) => [
           { source: `/${g}/:slug`, destination: `/site/${g}/:slug/index.html` },
           { source: `/${g}/:slug/`, destination: `/site/${g}/:slug/index.html` },
         ]),
-        { source: "/solutions/:a/:b", destination: "/site/solutions/:a/:b/index.html" },
-        { source: "/solutions/:a/:b/", destination: "/site/solutions/:a/:b/index.html" },
       ],
     };
   },

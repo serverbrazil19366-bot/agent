@@ -2,9 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
+import { reviewFreelancer } from "@/app/actions/reviews";
 import { readSections, SECTION_LABEL, initials, ROOT_DOMAIN, validAccent } from "@/lib/portfolio";
 
-type P = { params: Promise<{ slug: string }>; searchParams?: Promise<{ embed?: string }> };
+type P = { params: Promise<{ slug: string }>; searchParams?: Promise<{ embed?: string; rv?: string }> };
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: P) {
   const f = await db.freelancerProfile.findFirst({ where: { slug: (await params).slug, status: "APPROVED" }, include: { user: true } });
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: P) {
 }
 
 export default async function Portfolio({ params, searchParams }: P) {
-  const embed = !!(await searchParams)?.embed;
+  const sp = (await searchParams) || {}; const embed = !!sp.embed; const rvMsg = sp.rv;
   const slug = (await params).slug;
   const f = await db.freelancerProfile.findFirst({ where: { slug }, include: { user: { select: { name: true } }, portfolio: { orderBy: [{ sortOrder: "desc" }, { createdAt: "desc" }] } } });
   if (!f) notFound();
@@ -63,6 +64,16 @@ export default async function Portfolio({ params, searchParams }: P) {
       </header>
       <div className="pf-wrap">
         {sections.map((s) => body[s.id] ? <section key={s.id} id={s.id} className="pf-sec"><h2>{SECTION_LABEL[s.id]}</h2>{body[s.id]}</section> : null)}
+        {!embed && f.status === "APPROVED" && <section id="reviews-form" className="pf-sec"><h2>Worked with {name.split(" ")[0]}?</h2>
+          {rvMsg && <p className="pf-note" role="status">{rvMsg}</p>}
+          {viewer && viewer.id !== f.userId ? <form action={reviewFreelancer} className="pf-rv">
+            <input type="hidden" name="slug" value={f.slug} />
+            <label>Your rating<select name="rating" defaultValue="5"><option value="5">5 – Excellent</option><option value="4">4 – Good</option><option value="3">3 – Okay</option><option value="2">2 – Poor</option><option value="1">1 – Bad</option></select></label>
+            <label>Your experience<textarea name="body" rows={3} maxLength={800} required placeholder="What did they do for you, and how was it?" /></label>
+            <button className="pf-btn" type="submit">Send review</button>
+            <small>Reviews are checked by our team before they appear.</small>
+          </form> : viewer ? <p>This is your own portfolio, so you cannot review it.</p> : <p><Link href={`/login?next=/freelancers/${f.slug}`}>Sign in</Link> to leave a review. We check every review before it is shown.</p>}
+        </section>}
       </div>
       <footer className="pf-foot"><div className="pf-wrap">
         <span>{f.slug}.{ROOT_DOMAIN}</span>

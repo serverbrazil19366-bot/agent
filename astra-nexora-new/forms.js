@@ -27,7 +27,7 @@
         if (r.ok) { form.reset(); out.className += " success"; out.style.color = "#0a7a4b"; out.textContent = form.id === "newsletterForm" ? "Subscribed. Thank you!" : form.id === "enquiryForm" ? "Thank you. Your enquiry has reached our team. We will reply to your email soon." : "Thank you. We received your message and will reply soon."; }
         else { out.className += " error"; out.style.color = "#b42318"; out.textContent = r.s === 429 ? "Too many attempts. Please try again later." : (r.j && r.j.error) || "Could not send. Please check the fields and try again."; }
       })
-      .catch(function () { out.className += " error"; out.style.color = "#b42318"; out.textContent = "Network error. Please try again, or email hello@astranexora.com."; })
+      .catch(function () { out.className += " error"; out.style.color = "#b42318"; out.textContent = "Network error. Please try again, or email info.astranexora@gmail.com."; })
       .then(function () { if (btn) { btn.disabled = false; btn.textContent = label; } });
   }, true);
 })();

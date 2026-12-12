@@ -54,3 +54,15 @@ html.fx-on{scroll-behavior:smooth;scroll-padding-top:96px}
 .fx-on .faq-item,.fx-on .support-faq-item{transition:background .3s,border-color .3s}.fx-on .faq-question span{transition:transform .3s}.fx-on .faq-item.open .faq-question span{transform:rotate(45deg)}
 .fx-count{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.fx-wipe{clip-path:none}.gradient,.hero::before,.hero::after{animation:none!important}}
+
+/* expandable service items on category pages */
+.check-cols{align-items:start}
+.item-det{background:#fff;border:1px solid #dbe5f5;border-radius:12px;padding:0;transition:border-color .2s,box-shadow .2s}
+.item-det[open]{border-color:#075bff;box-shadow:0 8px 24px rgba(7,91,255,.1)}
+.item-det summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;color:#0b1b3a;display:flex;justify-content:space-between;gap:10px}
+.item-det summary::-webkit-details-marker{display:none}
+.item-det summary::after{content:"+";color:#075bff;font-weight:700}
+.item-det[open] summary::after{content:"–"}
+.item-det p{margin:0 14px 10px;font-size:14px;line-height:1.55;color:#42526e}
+.item-det .item-ask{display:inline-block;margin:0 14px 14px;color:#075bff;font-weight:600;font-size:14px}
+.item-det:target{border-color:#075bff}
