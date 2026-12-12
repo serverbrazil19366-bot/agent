@@ -189,6 +189,12 @@ model FreelancerProfile {
   availability   String         @default("available") // available | busy | unavailable
   location       String?
   links          Json?
+  photoKey       String?
+  coverKey       String?
+  template       String         @default("minimal")
+  accent         String         @default("#075BFF")
+  sections       Json?
+  contactNote    String?
   status         ApprovalStatus @default(PENDING)
   verified       Boolean        @default(false)
   featuredUntil  DateTime?
@@ -208,6 +214,8 @@ model PortfolioItem {
   description   String?
   url           String?
   imageKey      String?
+  tags          String[]
+  sortOrder     Int               @default(0)
   createdAt     DateTime          @default(now())
   freelancer    FreelancerProfile @relation(fields: [freelancerId], references: [id], onDelete: Cascade)
 

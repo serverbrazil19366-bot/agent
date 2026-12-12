@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { requireUser, requireRole } from "@/lib/auth";
 import { csv, freelancerSchema, slugify } from "@/lib/validators";
+import { RESERVED } from "@/lib/portfolio";
 import { audit } from "@/lib/audit";
 
 const enc = encodeURIComponent;
@@ -21,13 +22,13 @@ export async function applyFreelancer(fd: FormData) {
   if (existing) {
     await db.freelancerProfile.update({ where: { id: existing.id }, data: { ...data, status: existing.status === "APPROVED" ? "APPROVED" : "PENDING" } });
   } else {
-    let slug = slugify(user.name); let n = 1;
+    let slug = slugify(user.name); if (RESERVED.includes(slug) || slug.length < 3) slug += "-pro"; let n = 1;
     while (await db.freelancerProfile.findUnique({ where: { slug } })) slug = `${slugify(user.name)}-${++n}`;
     await db.freelancerProfile.create({ data: { ...data, userId: user.id, slug } });
     await db.userRole.upsert({ where: { userId_role: { userId: user.id, role: "FREELANCER" } }, update: {}, create: { userId: user.id, role: "FREELANCER" } });
   }
   await audit(user.id, "freelancer.apply", "FreelancerProfile", existing?.id);
-  redirect("/freelancer?ok=" + enc("Profile saved. It will appear in the directory after admin approval."));
+  redirect("/freelancer/portfolio?ok=" + enc("Profile saved. Now add your photo, projects and pick a template. It appears in the directory after our team approves it."));
 }
 
 export async function adminReviewFreelancer(fd: FormData) {

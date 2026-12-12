@@ -12,7 +12,7 @@ export default async function FreelancerHome({ searchParams }: { searchParams: P
   const assignments = profile ? await db.projectAssignment.findMany({ where: { freelancerId: profile.id }, include: { project: true }, orderBy: { createdAt: "desc" } }) : [];
   return (<section className="section"><div className="wrap">
     <h1>Freelancer dashboard</h1><Flash ok={sp.ok} error={sp.error} />
-    <p>Profile status: <span className="tag">{profile?.status ?? "No profile"}</span> <Link href="/become-a-freelancer">Edit profile</Link></p>
+    <p>Profile status: <span className="tag">{profile?.status ?? "No profile"}</span> <Link href="/become-a-freelancer">Edit details</Link> · <Link href="/freelancer/portfolio">Portfolio builder</Link>{profile && <> · <Link href={`/freelancers/${profile.slug}`}>View my page</Link></>}</p>
     <h2>My assignments</h2>
     {assignments.length === 0 ? <p>No project offers yet.</p> : assignments.map((a) => (
       <div className="card" key={a.id} style={{ marginBottom: 16 }}>
