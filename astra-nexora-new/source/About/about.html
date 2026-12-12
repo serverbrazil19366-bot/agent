@@ -159,19 +159,14 @@ p{color:var(--body);margin:0 0 16px}
 
 /* FOUNDER */
 .founder-section{background:#F5F8FD;overflow:hidden}
-.founder-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:65px;align-items:center}
-.founder-photo-wrap{position:relative}
-.founder-photo{
-  width:100%;height:520px;object-fit:cover;object-position:center top;
-  border-radius:25px;background:#dce8f8;box-shadow:var(--shadow);
-}
-.founder-photo-label{
-  position:absolute;left:20px;right:20px;bottom:20px;
-  background:rgba(6,22,50,.88);backdrop-filter:blur(12px);
-  padding:20px 22px;border-radius:15px;color:white;
-}
+.founder-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.founder-photo-wrap{position:relative;padding:0 0 44px}
+.founder-photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:22px;background:#dce8f8;box-shadow:0 30px 70px rgba(7,40,100,.22);display:block}
+.founder-photo-label{position:absolute;left:18px;bottom:0;background:#061632;padding:16px 22px;border-radius:14px;color:#fff;box-shadow:0 14px 34px rgba(6,22,50,.35)}
 .founder-photo-label span{font-size:10px;color:#70ddff;letter-spacing:2px;font-weight:800}
-.founder-photo-label h3{font-size:22px;margin-top:5px;color:white}
+.founder-photo-label h3{font-size:20px;margin:4px 0 2px;color:#fff}
+.founder-photo-label p{margin:0;font-size:12px;color:#b9c9e6;line-height:1.4}
+.founder-quote{margin:22px 0;padding:4px 0 4px 18px;border-left:4px solid var(--blue);font-size:17px;font-weight:600;color:#0b1b3a;line-height:1.5}
 .founder-copy h2{margin:15px 0 10px}
 .founder-role{font-weight:700;color:var(--blue);font-size:14px;margin-bottom:22px}
 .founder-copy p{font-size:14px;line-height:1.9}
@@ -276,7 +271,7 @@ p{color:var(--body);margin:0 0 16px}
   .story-card{right:0;width:85%}
   .mission-grid{grid-template-columns:1fr}
   .approach-photo{height:330px}
-  .founder-photo{height:430px}
+  
   .cap-grid{grid-template-columns:1fr 1fr}
   .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
   .footer-about{grid-column:1/-1}
@@ -582,34 +577,36 @@ p{color:var(--body);margin:0 0 16px}
 <section class="section founder-section" id="founder">
   <div class="container founder-grid">
     <div class="founder-photo-wrap reveal">
-      <img class="founder-photo" src="../Home/assets/saktheeswaran-founder.jpg" alt="Saktheeswaran S, Founder and CEO of Astra Nexora" loading="lazy">
+      <img class="founder-photo" src="../Home/assets/founder-1.jpg" alt="Saktheeswaran S, founder of Astra Nexora, in a navy blazer" width="900" height="1125" loading="lazy">
       <div class="founder-photo-label">
-        <span>FOUNDER & CEO</span>
+        <span>FOUNDER &amp; CEO</span>
         <h3>Saktheeswaran S</h3>
+        <p>Ramanathapuram, Tamil Nadu</p>
       </div>
     </div>
 
     <div class="founder-copy reveal">
-      <span class="eyebrow">Meet The Founder</span>
-      <h2>Built With Curiosity. Driven by Execution.</h2>
-      <div class="founder-role">Saktheeswaran S, Founder & CEO, Astra Nexora</div>
+      <span class="eyebrow">Meet the founder</span>
+      <h2>The person you will actually work with.</h2>
+      <div class="founder-role">Saktheeswaran S, Founder &amp; CEO, Astra Nexora</div>
 
-      <p>Saktheeswaran is a digital growth strategist focused on helping businesses improve online visibility, generate leads and build stronger digital systems. As the founder of Astra Nexora, he works across SEO, website development, analytics, content and marketing automation.</p>
+      <p>Saktheeswaran is a digital growth strategist who helps businesses get found online, win more enquiries and run on simpler systems. He started Astra Nexora in May 2025 and still works hands-on with every client.</p>
 
-      <p>His hands-on work brings together technical and on-page SEO, local search, WordPress development, website performance, GA4 and Google Search Console reporting, paid campaign execution and n8n workflows for lead capture, booking and reporting.</p>
+      <p>His work covers technical and local SEO, WordPress and website performance, GA4 and Search Console reporting, paid campaigns, and n8n workflows for lead capture, bookings and reporting.</p>
 
-      <p>He believes strategy should connect directly with execution. By working closely across multiple brand requirements, he aims to build practical digital solutions that are easier to manage, measure and improve.</p>
+      <blockquote class="founder-quote">Strategy only matters when it turns into execution you can measure.</blockquote>
 
       <div class="founder-highlights">
-        <div class="highlight"><span>Focus</span>Digital Growth & Strategy</div>
-        <div class="highlight"><span>Speciality</span>Technical & Local SEO</div>
-        <div class="highlight"><span>Build</span>Websites & Performance</div>
-        <div class="highlight"><span>Systems</span>AI & Workflow Automation</div>
+        <div class="highlight"><span>Focus</span>Digital growth and strategy</div>
+        <div class="highlight"><span>Speciality</span>Technical and local SEO</div>
+        <div class="highlight"><span>Build</span>Websites and performance</div>
+        <div class="highlight"><span>Systems</span>AI and workflow automation</div>
       </div>
 
       <div class="founder-links">
-        <a class="btn" href="https://saktheeswaran.netlify.app/" target="_blank" rel="noopener">View Founder Portfolio ↗</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        <a class="btn" href="/contact">Talk to Saktheeswaran ↗</a>
+        <a class="btn btn-outline" href="https://saktheeswaran.netlify.app/" target="_blank" rel="noopener">Founder portfolio ↗</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/company/astra-nexora/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
   </div>
