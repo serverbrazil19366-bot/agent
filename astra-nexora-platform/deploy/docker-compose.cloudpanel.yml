@@ -1,0 +1,44 @@
+# CloudPanel mode: for a server that already runs CloudPanel/nginx on ports 80 and 443.
+# No Caddy here. The app listens only on 127.0.0.1:3180 and CloudPanel proxies to it.
+# Everything uses the project name "astranexora", so it never touches other containers or volumes.
+# Run from this folder:  docker compose -f docker-compose.cloudpanel.yml up -d --build
+name: astranexora
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: astra
+      POSTGRES_USER: astra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U astra -d astra"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: ..
+    restart: unless-stopped
+    mem_limit: 1536m
+    cpus: 1.5
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://astra:${POSTGRES_PASSWORD}@db:5432/astra
+    volumes:
+      - storage:/app/storage
+      - appdata:/app/data
+    ports:
+      - "127.0.0.1:3180:3100"
+
+volumes:
+  dbdata:
+  storage:
+  appdata:
