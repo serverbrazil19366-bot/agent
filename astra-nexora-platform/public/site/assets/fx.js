@@ -74,3 +74,9 @@
   window.addEventListener("hashchange", openHash);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openHash); else openHash();
 })();
+
+/* Optional analytics, consent first */
+(function(){var s=document.createElement("script");s.src="/js/analytics.js";s.defer=true;document.head.appendChild(s);})();
+
+/* Assistant chat */
+(function(){var s=document.createElement("script");s.src="/js/chat.js";s.defer=true;document.head.appendChild(s);})();

@@ -77,3 +77,6 @@
 
 /* Optional analytics, consent first */
 (function(){var s=document.createElement("script");s.src="/js/analytics.js";s.defer=true;document.head.appendChild(s);})();
+
+/* Assistant chat */
+(function(){var s=document.createElement("script");s.src="/js/chat.js";s.defer=true;document.head.appendChild(s);})();
