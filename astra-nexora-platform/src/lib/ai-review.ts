@@ -15,7 +15,7 @@ export async function reviewSubmission(kind: "freelancer profile" | "product lis
   try {
     let out = "";
     if (provider === "gemini" && process.env.GEMINI_API_KEY) {
-      const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+      const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", signal: AbortSignal.timeout(20000),
         headers: { "x-goog-api-key": process.env.GEMINI_API_KEY, "content-type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.1 } }) });
