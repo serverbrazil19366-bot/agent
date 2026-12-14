@@ -9,7 +9,7 @@ async function main() {
   const passwordHash = await bcrypt.hash(password, 12);
   const u = await db.user.upsert({ where: { email }, update: {}, create: { email, name: "Administrator", passwordHash, emailVerifiedAt: new Date() } });
   await db.userRole.upsert({ where: { userId_role: { userId: u.id, role: "ADMIN" } }, update: {}, create: { userId: u.id, role: "ADMIN" } });
-  for (const [key, value] of Object.entries({ "commission.freelancer_project_pct": 0, "commission.marketplace_pct": 0, "fee.project_management_pct": 0 }))
+  for (const [key, value] of Object.entries({ "commission.freelancer_project_pct": 10, "commission.marketplace_pct": 0, "fee.project_management_pct": 0 }))
     await db.platformSetting.upsert({ where: { key }, update: {}, create: { key, value } });
   console.log("Seeded admin", email);
 }

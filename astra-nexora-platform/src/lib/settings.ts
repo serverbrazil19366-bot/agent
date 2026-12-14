@@ -3,7 +3,7 @@ import { db } from "./db";
 
 /** Commercial settings live in the database so admin can change them without code changes. */
 export const DEFAULTS = {
-  "commission.freelancer_project_pct": 0,
+  "commission.freelancer_project_pct": 10,
   "commission.marketplace_pct": 0,
   "fee.project_management_pct": 0,
 } as const;

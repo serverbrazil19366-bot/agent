@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { verifyWebhookSignature } from "@/lib/razorpay";
 import { settleOrder } from "@/lib/pay";
+import { settleServiceOrder } from "@/lib/service-orders";
 
 /** Razorpay calls this even if the buyer closes the tab. Idempotent through WebhookEvent. */
 export async function POST(req: Request) {
@@ -12,8 +13,8 @@ export async function POST(req: Request) {
   if (eventId && await db.webhookEvent.findUnique({ where: { id: eventId } })) return NextResponse.json({ ok: true, duplicate: true });
   const ent = ev.payload?.payment?.entity; const p = ent?.order_id ? await db.payment.findUnique({ where: { providerOrderId: ent.order_id } }) : null;
   if (eventId) await db.webhookEvent.create({ data: { id: eventId, paymentId: p?.id, type: ev.event || "unknown" } });
-  if (p && p.orderId) {
-    if (ev.event === "payment.captured" || ev.event === "order.paid") await settleOrder(p.orderId, ent?.id);
+  if (p && (p.orderId || p.serviceOrderId)) {
+    if (ev.event === "payment.captured" || ev.event === "order.paid") { if (p.serviceOrderId) await settleServiceOrder(p.serviceOrderId, ent?.id); else await settleOrder(p.orderId!, ent?.id); }
     else if (ev.event === "payment.failed") await db.payment.update({ where: { id: p.id }, data: { status: "FAILED" } });
   }
   return NextResponse.json({ ok: true });

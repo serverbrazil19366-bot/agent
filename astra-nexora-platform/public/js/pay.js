@@ -4,15 +4,15 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".pay-now"); if (!b) return;
     b.disabled = true;
-    fetch("/api/pay/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ orderId: b.dataset.order }) })
+    fetch("/api/pay/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b.dataset.service ? { serviceOrderId: b.dataset.service } : { orderId: b.dataset.order }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Payment failed to start"); return j; }); })
       .then(function (o) {
         load(function () {
           var rz = new window.Razorpay({ key: o.key, amount: o.amount, currency: o.currency, name: o.name, description: o.description, order_id: o.orderId, prefill: o.prefill, theme: { color: "#075BFF" },
             handler: function (res) {
               fetch("/api/pay/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(res) })
-                .then(function (r) { if (!r.ok) throw new Error(); location.href = "/orders?ok=" + encodeURIComponent("Payment received. Your download is ready."); })
-                .catch(function () { location.href = "/orders?error=" + encodeURIComponent("We could not confirm the payment yet. If money was deducted it will be confirmed shortly."); });
+                .then(function (r) { if (!r.ok) throw new Error(); location.href = (b.dataset.service ? "/service-orders" : "/orders") + "?ok=" + encodeURIComponent("Payment received. Your download is ready."); })
+                .catch(function () { location.href = (b.dataset.service ? "/service-orders" : "/orders") + "?error=" + encodeURIComponent("We could not confirm the payment yet. If money was deducted it will be confirmed shortly."); });
             }, modal: { ondismiss: function () { b.disabled = false; } } });
           rz.open();
         });

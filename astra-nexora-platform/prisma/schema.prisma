@@ -116,6 +116,7 @@ model User {
   sellerProfile     SellerProfile?
   freelancerProfile FreelancerProfile?
   orders            Order[]
+  serviceOrders     ServiceOrder[]
   projects          Project[]
   reviews           Review[]
   notifications     Notification[]
@@ -206,6 +207,7 @@ model FreelancerProfile {
   assignments    ProjectAssignment[]
 
   @@index([status, category])
+  serviceOrders  ServiceOrder[]
 }
 
 model PortfolioItem {
@@ -312,6 +314,7 @@ model OrderItem {
 model Payment {
   id                String        @id @default(cuid())
   orderId           String?
+  serviceOrderId    String?
   projectId         String?
   provider          String        @default("razorpay")
   providerOrderId   String        @unique
@@ -321,6 +324,7 @@ model Payment {
   currency          String        @default("INR")
   createdAt         DateTime      @default(now())
   order             Order?        @relation(fields: [orderId], references: [id])
+  serviceOrder      ServiceOrder? @relation(fields: [serviceOrderId], references: [id])
   webhookEvents     WebhookEvent[]
 }
 
@@ -566,4 +570,40 @@ model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   createdAt DateTime @default(now())
+}
+
+enum ServiceOrderStatus {
+  PENDING_PAYMENT
+  PAID
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+/// A client hires a freelancer's priced package through the platform.
+/// priceMinor is what the freelancer set and receives in full. feeMinor is our service fee, added on top for the client.
+model ServiceOrder {
+  id            String             @id @default(cuid())
+  number        String             @unique
+  clientId      String
+  freelancerId  String
+  title         String
+  priceMinor    Int
+  feeMinor      Int
+  totalMinor    Int
+  currency      String             @default("INR")
+  status        ServiceOrderStatus @default(PENDING_PAYMENT)
+  brief         String
+  clientPhone   String?
+  deliveryNote  String?
+  paidAt        DateTime?
+  deliveredAt   DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime           @default(now())
+  client        User               @relation(fields: [clientId], references: [id])
+  freelancer    FreelancerProfile  @relation(fields: [freelancerId], references: [id])
+  payments      Payment[]
+
+  @@index([clientId])
+  @@index([freelancerId, status])
 }

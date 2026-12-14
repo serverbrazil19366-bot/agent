@@ -13,6 +13,7 @@ export async function applyFreelancer(fd: FormData) {
   const parsed = freelancerSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) redirect("/become-a-freelancer?error=" + enc(parsed.error.issues[0].message));
   const d = parsed.data;
+  await db.user.update({ where: { id: user.id }, data: { phone: d.phone.replace(/[^\d+]/g, "") } });
   const existing = await db.freelancerProfile.findUnique({ where: { userId: user.id } });
   const data = {
     headline: d.headline, category: d.category, about: d.about, skills: csv(d.skills), services: csv(d.services),

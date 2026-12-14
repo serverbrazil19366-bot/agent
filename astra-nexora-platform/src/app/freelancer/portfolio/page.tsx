@@ -3,6 +3,7 @@ import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { savePortfolioDesign, addPortfolioProject, deletePortfolioProject } from "../../actions/portfolio";
 import { Flash } from "@/components/Shell";
+import { getSetting } from "@/lib/settings";
 import { TEMPLATES, SECTION_LABEL, readSections, readPackages, ROOT_DOMAIN } from "@/lib/portfolio";
 
 export const metadata = { title: "Build your portfolio", robots: { index: false } };
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function Builder({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   const sp = await searchParams;
   const u = await requireRole("FREELANCER", "/freelancer/portfolio");
+  const feePct = await getSetting("commission.freelancer_project_pct");
   const p = await db.freelancerProfile.findUnique({ where: { userId: u.id }, include: { portfolio: { orderBy: [{ sortOrder: "desc" }, { createdAt: "desc" }] } } });
   if (!p) return null;
   const links = (p.links ?? {}) as Record<string, string | null>;
@@ -42,9 +44,10 @@ export default async function Builder({ searchParams }: { searchParams: Promise<
             <div className="pb-card"><h2>4. Sections</h2><p className="muted">Show or hide each section and set the order (1 is first).</p>
               {secs.map((s, i) => <div className="pb-sec" key={s.id}><input type="number" name={`pos_${s.id}`} defaultValue={i + 1} min={1} max={6} aria-label={`${SECTION_LABEL[s.id]} position`} /><label className="check"><input type="checkbox" name={`show_${s.id}`} defaultChecked={s.show} /><span>{SECTION_LABEL[s.id]}</span></label></div>)}</div>
             <div className="pb-card"><h2>5. Services and prices</h2><p className="muted">This is how you earn. Add up to 3 packages. Clients see the price and a "Hire for this" button. Leave blank what you do not need.</p>
+              <p className="pb-fee"><b>You keep 100% of the price you set.</b> The client pays your price plus our {feePct}% service fee on top, so Rs 10,000 from you becomes Rs {(10000 * (1 + feePct / 100)).toLocaleString("en-IN")} for the client. The money is held safely until the client confirms the work, then paid to you. Not sure what to charge? Try our free <a href="/marketplace/freelance-rate-calculator" target="_blank">rate calculator</a> and compare with what other freelancers in your field list.</p>
               {[0, 1, 2].map((i) => { const x = pkgs[i]; return <div className="pb-pk" key={i}><b>Package {i + 1}</b>
                 <label>Name<input name={`pk_title_${i}`} maxLength={60} defaultValue={x?.title ?? ""} placeholder={["Logo design", "5 page website", "Social media setup"][i]} /></label>
-                <div className="pb-pk-row"><label>Price (Rs)<input type="number" min={0} name={`pk_price_${i}`} defaultValue={x?.price || ""} /></label><label>Delivery (days)<input type="number" min={0} name={`pk_days_${i}`} defaultValue={x?.days || ""} /></label></div>
+                <div className="pb-pk-row"><label>Your price (Rs)<input type="number" min={0} name={`pk_price_${i}`} defaultValue={x?.price || ""} /></label><label>Delivery (days)<input type="number" min={0} name={`pk_days_${i}`} defaultValue={x?.days || ""} /></label></div>
                 <label>What is included<input name={`pk_text_${i}`} maxLength={300} defaultValue={x?.text ?? ""} placeholder="What the client gets" /></label></div>; })}</div>
             <div className="pb-card"><h2>6. Contact</h2>
               <label>Message above the Hire button (optional)<input name="contactNote" maxLength={200} defaultValue={p.contactNote ?? ""} /></label>
