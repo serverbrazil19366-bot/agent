@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { db } from "@/lib/db";
+import { emailOtpRequired, sendEmailOtp, checkEmailOtp } from "@/lib/otp";
 import { turnstileOk } from "@/lib/turnstile";
 import { hashPassword, verifyPassword, startSession, endSession } from "@/lib/auth";
 import { loginSchema, registerSchema } from "@/lib/validators";
@@ -28,9 +29,11 @@ export async function register(fd: FormData) {
   const raw = crypto.randomBytes(32).toString("hex");
   await db.emailToken.create({ data: { userId: user.id, kind: "VERIFY_EMAIL", tokenHash: sha(raw), expiresAt: new Date(Date.now() + 48 * 3600_000) } });
   await sendEmail(user.email, "Verify your Astra Nexora email", `Hi ${user.name},\n\nConfirm your email: ${process.env.SITE_URL}/verify?token=${raw}\n\nThe link expires in 48 hours.`);
-  await startSession(user.id);
   const next = String(fd.get("next") || "");
-  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard?welcome=1");
+  const dest = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard?welcome=1";
+  if (emailOtpRequired()) { await sendEmailOtp(user.id, user.email, user.name); redirect(`/verify-email?e=${enc(user.email)}&next=${enc(dest)}`); }
+  await startSession(user.id);
+  redirect(dest);
 }
 
 export async function login(fd: FormData) {
@@ -51,8 +54,31 @@ export async function login(fd: FormData) {
     redirect("/login?error=" + enc(generic));
   }
   await db.user.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null } });
+  if (emailOtpRequired() && !user.emailVerifiedAt) { await sendEmailOtp(user.id, user.email, user.name); redirect(`/verify-email?e=${enc(user.email)}&next=${enc(safeNext)}`); }
   await startSession(user.id);
   redirect(safeNext);
 }
 
 export async function logout() { await endSession(); redirect("/"); }
+
+const safe = (n: string) => (n.startsWith("/") && !n.startsWith("//") ? n : "/dashboard");
+/** Checks the 6 digit code from the email. Only then does the person get signed in. */
+export async function verifyEmailCode(fd: FormData) {
+  const email = String(fd.get("email") || "").trim().toLowerCase(); const next = safe(String(fd.get("next") || "/dashboard"));
+  const back = `/verify-email?e=${enc(email)}&next=${enc(next)}`;
+  if (!rateLimit(`vemail:${await ip()}`, 20, 15 * 60_000)) redirect(back + "&error=" + enc("Too many attempts. Please wait a few minutes."));
+  const user = await db.user.findUnique({ where: { email } });
+  const ok = user && user.status === "ACTIVE" ? await checkEmailOtp(user.id, user.email, String(fd.get("code") || "")) : false;
+  if (!ok || !user) redirect(back + "&error=" + enc("That code is wrong or has expired. Check the email or ask for a new code."));
+  await startSession(user.id);
+  redirect(next);
+}
+
+export async function resendEmailCode(fd: FormData) {
+  const email = String(fd.get("email") || "").trim().toLowerCase(); const next = safe(String(fd.get("next") || "/dashboard"));
+  const back = `/verify-email?e=${enc(email)}&next=${enc(next)}`;
+  if (!rateLimit(`resend:${await ip()}`, 6, 60 * 60_000)) redirect(back + "&error=" + enc("Too many requests. Please try later."));
+  const user = await db.user.findUnique({ where: { email } });
+  if (user && user.status === "ACTIVE" && !user.emailVerifiedAt) await sendEmailOtp(user.id, user.email, user.name);
+  redirect(back + "&sent=1");
+}

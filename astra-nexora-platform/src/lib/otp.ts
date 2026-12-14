@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { db } from "./db";
+import { sendEmail } from "./email";
 
 const hash = (userId: string, code: string) => crypto.createHash("sha256").update(`${userId}:${code}:${process.env.SESSION_SECRET || ""}`).digest("hex");
 
@@ -46,5 +47,26 @@ export async function checkPhoneOtp(userId: string, phone: string, code: string)
   if (row.codeHash !== hash(userId, code.trim())) { await db.otpCode.update({ where: { id: row.id }, data: { attempts: { increment: 1 } } }); return false; }
   await db.otpCode.update({ where: { id: row.id }, data: { usedAt: new Date() } });
   await db.user.update({ where: { id: userId }, data: { phoneVerifiedAt: new Date() } });
+  return true;
+}
+
+/** Email codes are required only when mail can really be delivered (SMTP set), so nobody is locked out before email is configured. */
+export const emailOtpRequired = () => !!process.env.SMTP_URL || process.env.EMAIL_OTP_DEV === "1";
+
+export async function sendEmailOtp(userId: string, email: string, name: string): Promise<{ ok: boolean; error?: string }> {
+  const recent = await db.otpCode.count({ where: { userId, channel: "email", createdAt: { gt: new Date(Date.now() - 60 * 60_000) } } });
+  if (recent >= 5) return { ok: false, error: "Too many codes requested. Please try again in an hour." };
+  const code = String(crypto.randomInt(100000, 1000000));
+  await db.otpCode.create({ data: { userId, channel: "email", target: email, codeHash: hash(userId, code), expiresAt: new Date(Date.now() + 10 * 60_000) } });
+  await sendEmail(email, `${code} is your Astra Nexora code`, `Hi ${name.split(" ")[0]},\n\nYour verification code is ${code}.\nIt works for 10 minutes. If you did not try to sign in or create an account, ignore this email and do not share the code with anyone.\n\nAstra Nexora`);
+  return { ok: true };
+}
+
+export async function checkEmailOtp(userId: string, email: string, code: string): Promise<boolean> {
+  const row = await db.otpCode.findFirst({ where: { userId, channel: "email", target: email, usedAt: null, expiresAt: { gt: new Date() } }, orderBy: { createdAt: "desc" } });
+  if (!row || row.attempts >= 5) return false;
+  if (row.codeHash !== hash(userId, code.trim())) { await db.otpCode.update({ where: { id: row.id }, data: { attempts: { increment: 1 } } }); return false; }
+  await db.otpCode.update({ where: { id: row.id }, data: { usedAt: new Date() } });
+  await db.user.update({ where: { id: userId }, data: { emailVerifiedAt: new Date() } });
   return true;
 }
