@@ -1,0 +1,9 @@
+# Test mode: open the server by its IP address over plain http. No domain, no certificates.
+{
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+	reverse_proxy app:3100
+}

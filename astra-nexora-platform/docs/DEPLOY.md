@@ -97,3 +97,15 @@ Razorpay, SMTP, Gemini, WhatsApp, Turnstile, Google Analytics: add the keys to `
 - Real UPI id, address, GSTIN (if registered), company seal at `public/img/seal.png`.
 - Razorpay in test mode first, one small test payment, then live keys.
 - Send a test email from Admin, Fees.
+
+## Appendix: no domain yet (test on the server IP)
+1. In `deploy/.env` set `CADDY_FILE=Caddyfile.ip` and `SITE_URL=http://YOUR_SERVER_IP`. `CLOUDFLARE_API_TOKEN` can stay empty.
+2. `docker compose up -d --build`, then open `http://YOUR_SERVER_IP`.
+3. Sign-in works over http in this mode. Freelancer subdomain portfolios (`name.domain`) and HTTPS need the real domain. Use `/freelancers/<name>` meanwhile.
+4. Razorpay live and the real launch need the domain: switch `CADDY_FILE=Caddyfile`, set `SITE_URL=https://yourdomain`, `ROOT_DOMAIN`, and run `docker compose up -d`.
+
+## Appendix: Hostinger VPS
+- In hPanel choose the **Ubuntu 24.04** template (or the "Ubuntu with Docker" template, then skip the Docker install line).
+- Find the server IP and the root password under VPS, Overview. SSH: `ssh root@IP`.
+- If the Hostinger firewall is on (VPS, Security, Firewall), allow ports 22, 80 and 443.
+- Check your Hostinger account for a free domain that may come with your plan. If you have one, use it, and point its DNS (Hostinger DNS zone) with the same three records from step 2. Without Cloudflare, the wildcard certificate step needs a Caddy DNS plugin for your DNS host; the simplest path is to move DNS to Cloudflare (free).

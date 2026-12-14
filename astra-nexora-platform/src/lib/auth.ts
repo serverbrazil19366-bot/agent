@@ -22,7 +22,7 @@ export async function startSession(userId: string) {
   const token = await new SignJWT({ uid: userId }).setProtectedHeader({ alg: "HS256" })
     .setIssuedAt().setExpirationTime(`${MAX_AGE}s`).sign(secret());
   (await cookies()).set(COOKIE, token, {
-    httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: MAX_AGE,
+    httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" && (process.env.SITE_URL || "https://").startsWith("https"), path: "/", maxAge: MAX_AGE,
   });
 }
 
