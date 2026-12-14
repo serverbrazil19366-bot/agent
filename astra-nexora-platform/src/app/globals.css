@@ -71,3 +71,7 @@ th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#52627c}
 .auth-card .btn{width:100%;padding:14px;font-size:16px;border-radius:12px}
 .pw-wrap{position:relative}.pw-wrap input{padding-right:64px}.pw-toggle{position:absolute;right:10px;bottom:14px;background:none;border:0;color:#075BFF;font-weight:600;font-size:13px;cursor:pointer}
 @media(max-width:860px){.auth{border-radius:20px}.auth-side{order:2;padding:32px 24px}.auth-card{padding:32px 22px}}
+
+.agree-box{border:1px solid #cfe0ff;background:#f4f8ff;border-radius:14px;padding:16px;margin:14px 0}
+.agree-box p{margin:6px 0 10px}
+.pb-fee{background:#f4f8ff;border:1px solid #cfe0ff;border-radius:12px;padding:12px 14px;margin:10px 0}

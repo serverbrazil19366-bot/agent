@@ -1,7 +1,7 @@
 import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Flash } from "@/components/Shell";
-import { adminServicePaid } from "../../actions/service-orders";
+import { adminServicePaid, adminRefundService } from "../../actions/service-orders";
 
 export const metadata = { title: "Service orders (admin)", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -16,6 +16,9 @@ export default async function AdminServiceOrders({ searchParams }: { searchParam
       <h3>{o.number} · {o.title} <span className="tag">{o.status}</span></h3>
       <p className="muted">{o.client.name} ({o.client.email}) hired {o.freelancer.user.name} · client pays {rs(o.totalMinor)} = {rs(o.priceMinor)} freelancer + {rs(o.feeMinor)} fee</p>
       <p style={{ whiteSpace: "pre-wrap" }}>{o.brief}</p>
+      <p className="muted">Agreement: signed by {o.signedName ?? "-"} on {o.agreedAt ? o.agreedAt.toLocaleString("en-IN") : "-"} · <a href={`/service-orders/${o.id}/agreement`} target="_blank">open</a>{o.acceptedAt ? ` · freelancer accepted ${o.acceptedAt.toLocaleDateString("en-IN")}` : ""}{o.deliveredAt ? ` · delivered ${o.deliveredAt.toLocaleDateString("en-IN")}` : ""}{o.revisionCount ? ` · ${o.revisionCount} change request(s)` : ""}</p>
+      {o.revisionNote && o.status === "REVISION" && <p><b>Client wants:</b> {o.revisionNote}</p>}
+      {["PAID", "ACCEPTED", "DELIVERED", "REVISION", "CANCELLED"].includes(o.status) && <form action={adminRefundService} className="row"><input type="hidden" name="id" value={o.id} /><input name="note" placeholder="Refund reason / reference" /><button className="btn ghost" type="submit">Refund client</button></form>}
       {o.status === "PENDING_PAYMENT" && <form action={adminServicePaid}><input type="hidden" name="id" value={o.id} /><button className="btn" type="submit">Mark paid</button></form>}
     </div>)}
   </div></section>);

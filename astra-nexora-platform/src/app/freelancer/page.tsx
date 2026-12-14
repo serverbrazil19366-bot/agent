@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { freelancerRespond, freelancerProgress } from "../actions/projects";
 import { Flash } from "@/components/Shell";
 import { readPackages, ROOT_DOMAIN } from "@/lib/portfolio";
-import { deliverService } from "../actions/service-orders";
+import { deliverService, acceptService, declineService } from "../actions/service-orders";
 const rs = (m: number) => "Rs " + (m / 100).toLocaleString("en-IN");
 
 export const metadata = { title: "Freelancer dashboard", robots: { index: false } };
@@ -19,10 +19,10 @@ export default async function FreelancerHome({ searchParams }: { searchParams: P
     db.contactMessage.findMany({ where: { source: `hire:${profile.slug}` }, orderBy: { createdAt: "desc" }, take: 20 }),
     db.review.findMany({ where: { freelancerId: profile.id, approved: true }, include: { user: { select: { name: true } } }, orderBy: { createdAt: "desc" }, take: 5 }),
   ]) : [[], []];
-  const jobs = profile ? await db.serviceOrder.findMany({ where: { freelancerId: profile.id, status: { not: "PENDING_PAYMENT" } }, include: { client: { select: { name: true, email: true, phone: true } } }, orderBy: { createdAt: "desc" } }) : [];
+  const jobs = profile ? await db.serviceOrder.findMany({ where: { freelancerId: profile.id, status: { notIn: ["PENDING_PAYMENT", "REFUNDED"] } }, include: { client: { select: { name: true, email: true, phone: true } } }, orderBy: { createdAt: "desc" } }) : [];
   const paidOut = (await db.payout.aggregate({ where: { userId: u.id, account: "FREELANCER", status: "PAID" }, _sum: { amountMinor: true } }))._sum.amountMinor || 0;
   const earned = jobs.filter((j) => j.status === "COMPLETED").reduce((a, j) => a + j.priceMinor, 0);
-  const holding = jobs.filter((j) => j.status === "PAID" || j.status === "DELIVERED").reduce((a, j) => a + j.priceMinor, 0);
+  const holding = jobs.filter((j) => ["PAID", "ACCEPTED", "DELIVERED", "REVISION"].includes(j.status)).reduce((a, j) => a + j.priceMinor, 0);
   const avg = reviews.length ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length : 0;
   const links = (profile?.links ?? {}) as Record<string, string | null>;
   const pkgs = readPackages(profile?.packages);
@@ -64,11 +64,14 @@ export default async function FreelancerHome({ searchParams }: { searchParams: P
         <div className="panel" id="jobs"><h2>Paid jobs <span className="chip">{jobs.length}</span></h2>
           {jobs.length === 0 ? <div className="empty"><b>No paid jobs yet</b>When a client hires one of your packages and pays, the job and the client's contact details appear here. Your full price is held safely until they confirm the work.</div>
             : jobs.map((j) => (<div className="req" key={j.id}>
-              <header><b>{j.title}</b><span className={j.status === "COMPLETED" ? "chip live" : "chip new"}>{j.status === "PAID" ? "Start work" : j.status === "DELIVERED" ? "Waiting for client" : "Completed"}</span></header>
+              <header><b>{j.title}</b><span className={j.status === "COMPLETED" ? "chip live" : "chip new"}>{({ PAID: "New: accept or decline", ACCEPTED: "In progress", REVISION: "Client wants changes", DELIVERED: "Waiting for client", COMPLETED: "Completed", CANCELLED: "Declined" } as Record<string, string>)[j.status]}</span></header>
               <div className="meta">{j.number} · you earn {rs(j.priceMinor)}</div>
               <p style={{ whiteSpace: "pre-wrap" }}>{j.brief}</p>
-              <div className="acts"><b>{j.client.name}</b><a className="btn ghost small" href={`mailto:${j.client.email}`}>Email</a>{(j.clientPhone || j.client.phone) && <a className="btn ghost small" href={`https://wa.me/${(j.clientPhone || j.client.phone || "").replace(/[^\d]/g, "")}`} target="_blank" rel="noopener">WhatsApp</a>}</div>
-              {j.status === "PAID" && <form action={deliverService} className="stack"><input type="hidden" name="id" value={j.id} /><label>Delivery note (links to files, what you did)<textarea name="note" required minLength={10} maxLength={2000} /></label><button className="btn small" type="submit">Mark as delivered</button></form>}
+              {j.status === "REVISION" && <div className="dh-banner warn"><b>Client asked for changes:</b> {j.revisionNote}</div>}
+              {j.status === "PAID" ? <><p className="meta">Client contact details open up after you accept. Your full price {rs(j.priceMinor)} is held for you.</p>
+                <div className="acts"><form action={acceptService}><input type="hidden" name="id" value={j.id} /><button className="btn small" type="submit">Accept this job</button></form><form action={declineService}><input type="hidden" name="id" value={j.id} /><button className="btn ghost small" type="submit">Decline</button></form></div></>
+              : j.status !== "CANCELLED" && <div className="acts"><b>{j.client.name}</b><a className="btn ghost small" href={`mailto:${j.client.email}`}>Email</a>{(j.clientPhone || j.client.phone) && <a className="btn ghost small" href={`https://wa.me/${(j.clientPhone || j.client.phone || "").replace(/[^\d]/g, "")}`} target="_blank" rel="noopener">WhatsApp</a>}<a className="btn ghost small" href={`/service-orders/${j.id}/agreement`}>Agreement</a></div>}
+              {(j.status === "ACCEPTED" || j.status === "REVISION") && <form action={deliverService} className="stack"><input type="hidden" name="id" value={j.id} /><label>Delivery note (links to files, what you did)<textarea name="note" required minLength={10} maxLength={2000} /></label><button className="btn small" type="submit">Mark as delivered</button></form>}
             </div>))}
         </div>
         <div className="panel"><h2>Hire requests <span className="chip">{hires.length}</span></h2>

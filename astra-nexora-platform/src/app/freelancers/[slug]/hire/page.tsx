@@ -35,7 +35,11 @@ export default async function Hire({ params, searchParams }: { params: Promise<{
         <input type="hidden" name="slug" value={f.slug} /><input type="hidden" name="pkg" value={String(sp.pkg)} />
         <label>What do you need? (be specific)<textarea name="brief" required minLength={20} maxLength={2000} placeholder="What you want, who it is for, any links or examples, and when you need it." /></label>
         <label>Phone or WhatsApp (shared with the freelancer after payment)<input name="phone" maxLength={20} /></label>
-        <button className="btn" type="submit">Continue to payment</button></form>
+        <div className="agree-box"><b>Agreement</b>
+          <p className="muted">By signing you agree to the <a href="/hiring-terms" target="_blank">hiring terms</a>: you pay us, we hold the money, and it is released to the freelancer only after you confirm the work. If the work does not match your brief, you can ask for changes or a refund as described there.</p>
+          <label>Type your full name as your signature<input name="signedName" required minLength={3} maxLength={80} autoComplete="name" /></label>
+          <label className="check"><input type="checkbox" name="agree" required /><span>I have read and accept the hiring terms and this signature is mine.</span></label></div>
+        <button className="btn" type="submit">Sign and continue to payment</button></form>
         : <p><Link className="btn" href={`/login?next=${encodeURIComponent(`/freelancers/${f.slug}/hire?pkg=${sp.pkg}`)}`}>Sign in to continue</Link> <small className="muted">New here? You can create a free account in a minute.</small></p>}
       <p className="muted" style={{ marginTop: 22 }}>Need something different from this package? <Link href={`/freelancers/${f.slug}/hire`}>Send a custom request</Link> instead.</p>
     </>) : sp.sent ? <div className="flash ok" role="status">Request sent. We will pass it to {f.user.name.split(" ")[0]} and get back to you by email, usually within one working day.</div> : (<>

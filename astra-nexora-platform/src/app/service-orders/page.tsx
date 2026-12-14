@@ -3,12 +3,12 @@ import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { Flash } from "@/components/Shell";
 import { razorpayEnabled } from "@/lib/razorpay";
-import { confirmService } from "../actions/service-orders";
+import { confirmService, requestChanges } from "../actions/service-orders";
 
 export const metadata = { title: "My hired services", robots: { index: false } };
 export const dynamic = "force-dynamic";
 const rs = (m: number) => "Rs " + (m / 100).toLocaleString("en-IN");
-const LABEL: Record<string, string> = { PENDING_PAYMENT: "Waiting for payment", PAID: "In progress", DELIVERED: "Delivered. Please review", COMPLETED: "Completed", CANCELLED: "Cancelled" };
+const LABEL: Record<string, string> = { PENDING_PAYMENT: "Waiting for payment", PAID: "Paid. Waiting for the freelancer to accept", ACCEPTED: "Freelancer is working", DELIVERED: "Delivered. Please review", REVISION: "Changes requested", COMPLETED: "Completed", CANCELLED: "Cancelled. Refund on the way", REFUNDED: "Refunded" };
 export default async function ServiceOrders({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
   const sp = await searchParams; const u = await requireUser("/service-orders");
   const list = await db.serviceOrder.findMany({ where: { clientId: u.id }, orderBy: { createdAt: "desc" }, include: { freelancer: { include: { user: { select: { name: true } } } } } });
@@ -25,7 +25,10 @@ export default async function ServiceOrders({ searchParams }: { searchParams: Pr
         {o.status === "PENDING_PAYMENT" && (online ? <p><button type="button" className="btn pay-now" data-service={o.id}>Pay {rs(o.totalMinor)} online</button> <small className="muted">UPI, cards, net banking</small></p>
           : <p className="dh-banner warn">Pay {rs(o.totalMinor)}{upi ? <> by UPI to <b>{upi}</b></> : " using the details we send you"}, quoting <b>{o.number}</b> as the note. We confirm it and tell your freelancer to start. Questions? <Link href="/contact">Contact us</Link>.</p>)}
         {o.status === "DELIVERED" && <><blockquote className="rv">{o.deliveryNote}</blockquote>
-          <form action={confirmService}><input type="hidden" name="id" value={o.id} /><button className="btn" type="submit">Confirm the work is done</button> <small className="muted">This releases the payment to the freelancer. Not happy? <Link href="/contact">Tell us first</Link>.</small></form></>}
+          <form action={confirmService}><input type="hidden" name="id" value={o.id} /><button className="btn" type="submit">Everything is fine. Confirm and release payment</button> <small className="muted">This pays the freelancer and cannot be undone.</small></form>
+          <form action={requestChanges} className="stack" style={{ marginTop: 14 }}><input type="hidden" name="id" value={o.id} /><label>Something is missing or wrong? Tell the freelancer what to change<textarea name="note" required minLength={10} maxLength={2000} /></label><button className="btn ghost" type="submit">Request changes</button></form></>}
+        {o.status === "REVISION" && <blockquote className="rv">Your request: {o.revisionNote}</blockquote>}
+        <p><Link className="btn ghost small" href={`/service-orders/${o.id}/agreement`}>View signed agreement</Link></p>
         {o.status === "COMPLETED" && <p><Link className="btn ghost small" href={`/freelancers/${o.freelancer.slug}#reviews-form`}>Leave a review</Link></p>}
       </div>))}
   </div>{online && <script src="/js/pay.js" defer />}</section></>);

@@ -18,6 +18,7 @@ export default async function AdminProject({ params, searchParams }: { params: P
     <p><span className="tag">{STATUS_LABEL[p.status]}</span> {p.ref} · {p.category}</p>
     <div className="card"><p>{p.description}</p>
       <p className="muted">{p.contactName} · {p.contactEmail} · {p.contactPhone ?? "no phone"} · Budget {p.budget ?? "n/a"} · Timeline {p.timeline ?? "n/a"}</p>
+      <p className="muted">Signed agreement: {p.signedName ?? "none"}{p.agreedAt ? ` on ${p.agreedAt.toLocaleString("en-IN")} from IP ${p.agreedIp} (terms ${p.termsVersion})` : ""}</p>
       {p.links && <p>Links: {p.links}</p>}</div>
     <h2>Move status</h2>
     <div className="row">{next.map((s) => <form key={s} action={adminSetStatus}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="to" value={s} /><button className="btn ghost" type="submit">{STATUS_LABEL[s]}</button></form>)}{next.length === 0 && <span>No further steps.</span>}</div>

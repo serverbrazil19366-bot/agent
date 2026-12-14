@@ -2,6 +2,7 @@
 import crypto from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { TERMS_VERSION } from "@/lib/terms";
 import { headers } from "next/headers";
 import type { ProjectStatus } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -36,7 +37,7 @@ export async function submitProject(fd: FormData) {
     data: {
       ref, customerId: user?.id ?? null, contactName: d.name, contactEmail: d.email, contactPhone: d.phone || null,
       company: d.company || null, title: d.title, category: d.category, description: d.description,
-      budget: d.budget || null, timeline: d.timeline || null, links: d.links || null, extra: d.extra || null,
+      signedName: String(fd.get("signedName") || "").trim().slice(0, 80) || null, agreedAt: new Date(), agreedIp: ip, termsVersion: TERMS_VERSION, budget: d.budget || null, timeline: d.timeline || null, links: d.links || null, extra: d.extra || null,
       updates: { create: { message: "Project submitted.", toStatus: "SUBMITTED" } },
     },
   });

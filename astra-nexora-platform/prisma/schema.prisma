@@ -377,6 +377,10 @@ model Project {
   timeline      String?
   links         String?
   extra         String?
+  signedName    String?
+  agreedAt      DateTime?
+  agreedIp      String?
+  termsVersion  String?
   status        ProjectStatus @default(SUBMITTED)
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
@@ -575,9 +579,12 @@ model NewsletterSubscriber {
 enum ServiceOrderStatus {
   PENDING_PAYMENT
   PAID
+  ACCEPTED
   DELIVERED
+  REVISION
   COMPLETED
   CANCELLED
+  REFUNDED
 }
 
 /// A client hires a freelancer's priced package through the platform.
@@ -596,6 +603,15 @@ model ServiceOrder {
   brief         String
   clientPhone   String?
   deliveryNote  String?
+  acceptedAt    DateTime?
+  revisionNote  String?
+  revisionCount Int       @default(0)
+  refundNote    String?
+  refundedAt    DateTime?
+  signedName    String?
+  agreedAt      DateTime?
+  agreedIp      String?
+  termsVersion  String?
   paidAt        DateTime?
   deliveredAt   DateTime?
   completedAt   DateTime?
