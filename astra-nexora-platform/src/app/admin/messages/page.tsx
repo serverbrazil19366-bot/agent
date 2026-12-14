@@ -23,7 +23,7 @@ export default async function Messages() {
       <h3>{m.topic} <span className="tag">{m.handled ? "Handled" : "New"}</span></h3>
       <p className="muted">{m.name} · {m.email}{m.phone ? ` · ${m.phone}` : ""} · {m.createdAt.toLocaleString("en-IN")}</p>
       <pre style={{ whiteSpace: "pre-wrap", font: "inherit" }}>{m.message}</pre>
-      <form action={toggle}><input type="hidden" name="id" value={m.id} /><button className="btn ghost small" type="submit">{m.handled ? "Mark new" : "Mark handled"}</button></form>
+      <form action={toggle}><input type="hidden" name="id" value={m.id} /><button className="btn ghost small" type="submit">{m.source?.startsWith("hire:") ? (m.handled ? "Hide contact from freelancer" : "Share contact with freelancer") : (m.handled ? "Mark new" : "Mark handled")}</button></form>
     </div>))}
   </div></section>);
 }

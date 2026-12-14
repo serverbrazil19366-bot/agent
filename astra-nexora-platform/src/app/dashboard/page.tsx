@@ -18,8 +18,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     db.project.findMany({ where: { OR: [{ customerId: u.id }, { contactEmail: u.email.toLowerCase() }] }, orderBy: { createdAt: "desc" } }),
     db.notification.findMany({ where: { userId: u.id }, orderBy: { createdAt: "desc" }, take: 10 }),
   ]);
-  return (<section className="section"><div className="wrap">
-    <h1>Hello, {u.name}</h1>
+  const orderCount = await db.order.count({ where: { userId: u.id, status: "PAID" } });
+  const unread = notes.filter((n) => !n.readAt).length;
+  const open = projects.filter((p) => p.status !== "COMPLETED").length;
+  return (<><link rel="stylesheet" href="/css/dash.css" precedence="default" /><section className="section"><div className="wrap">
+    <div className="dh"><div><h1>Hello, {u.name.split(" ")[0]}</h1><p>Your projects, purchases and tools in one place.</p></div><div className="dh-actions"><Link className="btn" href="/projects/submit">Submit a project</Link></div></div>
+    <div className="kpis"><div className="kpi hi"><small>Open projects</small><b>{open}</b><span>{projects.length} in total</span></div><div className="kpi"><small>Purchases</small><b>{orderCount}</b><span>paid orders</span></div><div className="kpi"><small>Notifications</small><b>{unread}</b><span>unread</span></div></div>
     {sp.welcome && <Flash ok="Account created. Check your email for a confirmation link." />}
     <Flash ok={sp.ok} error={sp.error} />
     {!u.emailVerified && <p className="notice">Your email is not confirmed yet.</p>}
@@ -32,7 +36,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <Link href="/become-a-freelancer"><b>Freelancer profile</b><span>Join the developer network</span></Link>
     </div>
     <h2>My projects</h2>
-    {projects.length === 0 ? <p>No projects yet.</p> : (
+    {projects.length === 0 ? <div className="empty"><b>No projects yet</b>Tell us what you need built and track it here. <Link href="/projects/submit">Submit a project</Link></div> : (
       <table><thead><tr><th>Reference</th><th>Title</th><th>Status</th><th>Submitted</th></tr></thead><tbody>
         {projects.map((p) => (<tr key={p.id}><td><Link href={`/projects/track?ref=${p.ref}&email=${encodeURIComponent(p.contactEmail)}`}>{p.ref}</Link></td><td>{p.title}</td><td><span className="tag">{STATUS_LABEL[p.status]}</span></td><td>{p.createdAt.toLocaleDateString("en-IN")}</td></tr>))}
       </tbody></table>)}
@@ -48,6 +52,6 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         {sites.map((x) => <tr key={x.id}><td>{x.plan}</td><td>{x.customDomain || x.subdomain || "n/a"}</td><td><span className="tag">{x.hostingStatus}</span></td><td>{x.renewsAt?.toLocaleDateString("en-IN") ?? "n/a"}</td></tr>)}
       </tbody></table></>)}
     <h2 style={{ marginTop: 32 }}>Notifications</h2>
-    {notes.length === 0 ? <p>Nothing yet.</p> : <ul>{notes.map((n) => <li key={n.id}><strong>{n.title}</strong> {n.body}</li>)}</ul>}
-  </div></section>);
+    {notes.length === 0 ? <div className="empty">Nothing yet. Updates about your orders and projects will show here.</div> : <ul>{notes.map((n) => <li key={n.id}><strong>{n.title}</strong> {n.body}</li>)}</ul>}
+  </div></section></>);
 }
