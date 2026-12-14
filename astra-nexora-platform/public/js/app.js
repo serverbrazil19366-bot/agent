@@ -226,3 +226,6 @@ document.addEventListener("click", function (e) {
   var i = b.parentNode.querySelector("input"); var show = i.type === "password";
   i.type = show ? "text" : "password"; b.textContent = show ? "Hide" : "Show"; b.setAttribute("aria-label", show ? "Hide password" : "Show password");
 });
+
+/* Optional analytics, consent first */
+(function(){var s=document.createElement("script");s.src="/js/analytics.js";s.defer=true;document.head.appendChild(s);})();

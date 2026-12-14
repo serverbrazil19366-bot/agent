@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { requireUser, requireRole } from "@/lib/auth";
-import { audit, notifyAdmins } from "@/lib/audit";
+import { audit, notifyAdmins, notifyUser } from "@/lib/audit";
 import { priceBreakdown, settleServiceOrder } from "@/lib/service-orders";
 import { readPackages } from "@/lib/portfolio";
 import { rateLimit } from "@/lib/rate-limit";
@@ -42,7 +42,7 @@ export async function deliverService(fd: FormData) {
   if (!o) redirect("/freelancer?error=" + enc("Order not found. Accept the job first."));
   if (note.length < 5) redirect("/freelancer?error=" + enc("Add a short delivery note for your client."));
   await db.serviceOrder.update({ where: { id }, data: { status: "DELIVERED", deliveryNote: note, deliveredAt: new Date() } });
-  await db.notification.create({ data: { userId: o.clientId, title: "Work delivered", body: `${o.number}: please review and confirm.`, href: "/service-orders" } });
+  await notifyUser(o.clientId, "Work delivered", `${o.number}: please review and confirm.`, "/service-orders");
   await notifyAdmins("Work delivered", `${o.number} was delivered and is waiting for the client`, "/admin/service-orders");
   redirect("/freelancer?ok=" + enc("Delivered. We told your client to review it."));
 }
@@ -54,7 +54,7 @@ export async function acceptService(fd: FormData) {
   const o = await db.serviceOrder.findFirst({ where: { id, status: "PAID", freelancer: { userId: u.id } }, include: { freelancer: { include: { user: { select: { name: true } } } } } });
   if (!o) redirect("/freelancer?error=" + enc("Job not found."));
   await db.serviceOrder.update({ where: { id }, data: { status: "ACCEPTED", acceptedAt: new Date() } });
-  await db.notification.create({ data: { userId: o.clientId, title: "Your freelancer accepted the job", body: `${o.freelancer.user.name} accepted ${o.number} and is starting work.`, href: "/service-orders" } });
+  await notifyUser(o.clientId, "Your freelancer accepted the job", `${o.freelancer.user.name} accepted ${o.number} and is starting work.`, "/service-orders");
   await notifyAdmins("Freelancer accepted a job", `${o.number}: ${o.freelancer.user.name} took "${o.title}"`, "/admin/service-orders");
   redirect("/freelancer?ok=" + enc("Job accepted. Client details are now visible below. Deliver on time."));
 }
@@ -66,7 +66,7 @@ export async function declineService(fd: FormData) {
   const o = await db.serviceOrder.findFirst({ where: { id, status: "PAID", freelancer: { userId: u.id } } });
   if (!o) redirect("/freelancer?error=" + enc("Job not found."));
   await db.serviceOrder.update({ where: { id }, data: { status: "CANCELLED" } });
-  await db.notification.create({ data: { userId: o.clientId, title: "The freelancer could not take the job", body: `${o.number}: your payment will be refunded in full.`, href: "/service-orders" } });
+  await notifyUser(o.clientId, "The freelancer could not take the job", `${o.number}: your payment will be refunded in full.`, "/service-orders");
   await notifyAdmins("Job declined: refund the client", `${o.number} needs a refund`, "/admin/service-orders");
   redirect("/freelancer?ok=" + enc("Job declined. The client will be refunded."));
 }
@@ -79,7 +79,7 @@ export async function requestChanges(fd: FormData) {
   if (!o) redirect("/service-orders?error=" + enc("Order not found."));
   if (note.length < 10) redirect("/service-orders?error=" + enc("Please explain what needs to change."));
   await db.serviceOrder.update({ where: { id }, data: { status: "REVISION", revisionNote: note, revisionCount: { increment: 1 } } });
-  await db.notification.create({ data: { userId: o.freelancer.userId, title: "Client asked for changes", body: `${o.number}: ${note.slice(0, 120)}`, href: "/freelancer#jobs" } });
+  await notifyUser(o.freelancer.userId, "Client asked for changes", `${o.number}: ${note.slice(0, 120)}`, "/freelancer#jobs");
   await notifyAdmins("Client asked for changes", `${o.number} (revision ${o.revisionCount + 1})`, "/admin/service-orders");
   redirect("/service-orders?ok=" + enc("Sent. Your payment stays held until you are happy."));
 }
@@ -91,7 +91,7 @@ export async function adminRefundService(fd: FormData) {
   const o = await db.serviceOrder.findFirst({ where: { id, status: { in: ["PAID", "ACCEPTED", "DELIVERED", "REVISION", "CANCELLED"] } } });
   if (!o) redirect("/admin/service-orders?error=" + enc("This order cannot be refunded."));
   await db.serviceOrder.update({ where: { id }, data: { status: "REFUNDED", refundedAt: new Date(), refundNote: note || null } });
-  await db.notification.create({ data: { userId: o.clientId, title: "Refund recorded", body: `${o.number}: Rs ${o.totalMinor / 100} is being refunded to you.`, href: "/service-orders" } });
+  await notifyUser(o.clientId, "Refund recorded", `${o.number}: Rs ${o.totalMinor / 100} is being refunded to you.`, "/service-orders");
   await audit(a.id, "service.refund", "ServiceOrder", id);
   redirect("/admin/service-orders?ok=" + enc("Marked refunded. Remember to send the money back from Razorpay or UPI."));
 }
@@ -103,7 +103,8 @@ export async function confirmService(fd: FormData) {
   const o = await db.serviceOrder.findFirst({ where: { id, clientId: u.id, status: "DELIVERED" }, include: { freelancer: true } });
   if (!o) redirect("/service-orders?error=" + enc("Order not found."));
   await db.serviceOrder.update({ where: { id }, data: { status: "COMPLETED", completedAt: new Date() } });
-  await db.notification.create({ data: { userId: o.freelancer.userId, title: "Client confirmed the work", body: `${o.number}: Rs ${o.priceMinor / 100} is now ready for payout.`, href: "/freelancer#earnings" } });
+  await notifyUser(o.freelancer.userId, "Client confirmed the work", `${o.number}: Rs ${o.priceMinor / 100} is now ready for payout.`, "/freelancer#earnings");
+  await notifyUser(o.clientId, "How did it go?", `${o.number} is complete. A short review helps other clients and the freelancer.`, `/freelancers/${o.freelancer.slug}#reviews-form`);
   await notifyAdmins("Client approved the work", `${o.number}: payout due to the freelancer`, "/admin/payouts");
   redirect("/service-orders?ok=" + enc("Thank you. The freelancer will be paid. You can leave a review on their page."));
 }

@@ -28,7 +28,7 @@ export default async function ServiceOrders({ searchParams }: { searchParams: Pr
           <form action={confirmService}><input type="hidden" name="id" value={o.id} /><button className="btn" type="submit">Everything is fine. Confirm and release payment</button> <small className="muted">This pays the freelancer and cannot be undone.</small></form>
           <form action={requestChanges} className="stack" style={{ marginTop: 14 }}><input type="hidden" name="id" value={o.id} /><label>Something is missing or wrong? Tell the freelancer what to change<textarea name="note" required minLength={10} maxLength={2000} /></label><button className="btn ghost" type="submit">Request changes</button></form></>}
         {o.status === "REVISION" && <blockquote className="rv">Your request: {o.revisionNote}</blockquote>}
-        <p><Link className="btn ghost small" href={`/service-orders/${o.id}/agreement`}>View signed agreement</Link></p>
+        <p><Link className="btn ghost small" href={`/service-orders/${o.id}/agreement`}>View signed agreement</Link> {o.paidAt && <Link className="btn ghost small" href={`/invoice/service/${o.id}`}>Invoice</Link>}</p>
         {o.status === "COMPLETED" && <p><Link className="btn ghost small" href={`/freelancers/${o.freelancer.slug}#reviews-form`}>Leave a review</Link></p>}
       </div>))}
   </div>{online && <script src="/js/pay.js" defer />}</section></>);

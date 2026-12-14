@@ -1,3 +1,4 @@
+import Turnstile from "@/components/Turnstile";
 import Link from "next/link";
 import { register } from "../actions/auth";
 import { Flash, AuthSide } from "@/components/Shell";
@@ -14,7 +15,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
       <label>Phone (optional)<input name="phone" type="tel" autoComplete="tel" maxLength={25} /></label>
       <label>Password<span className="pw-wrap"><input name="password" type="password" autoComplete="new-password" required minLength={10} /><button type="button" className="pw-toggle" aria-label="Show password">Show</button></span></label>
       <p className="muted">At least 10 characters. We will email you a link to confirm your address.</p>
-      <button className="btn" type="submit">Create account</button>
+      <Turnstile /><button className="btn" type="submit">Create account</button>
       <p className="muted">Already registered? <Link href={sp.next ? `/login?next=${encodeURIComponent(sp.next)}` : "/login"}>Sign in</Link></p>
     </form></div></div></section>);
 }

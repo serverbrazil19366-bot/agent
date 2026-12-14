@@ -23,11 +23,13 @@ export default async function FreelancerHome({ searchParams }: { searchParams: P
   const paidOut = (await db.payout.aggregate({ where: { userId: u.id, account: "FREELANCER", status: "PAID" }, _sum: { amountMinor: true } }))._sum.amountMinor || 0;
   const earned = jobs.filter((j) => j.status === "COMPLETED").reduce((a, j) => a + j.priceMinor, 0);
   const holding = jobs.filter((j) => ["PAID", "ACCEPTED", "DELIVERED", "REVISION"].includes(j.status)).reduce((a, j) => a + j.priceMinor, 0);
+  const phoneOk = (await db.user.findUnique({ where: { id: u.id }, select: { phoneVerifiedAt: true } }))?.phoneVerifiedAt;
   const avg = reviews.length ? reviews.reduce((a, r) => a + r.rating, 0) / reviews.length : 0;
   const links = (profile?.links ?? {}) as Record<string, string | null>;
   const pkgs = readPackages(profile?.packages);
   const steps: [string, boolean, string][] = profile ? [
     ["Profile approved by our team", profile.status === "APPROVED", "/become-a-freelancer"],
+    ["WhatsApp number verified", !!phoneOk, "/verify-phone"],
     ["Profile photo added", !!profile.photoKey, "/freelancer/portfolio"],
     ["Cover image added", !!profile.coverKey, "/freelancer/portfolio"],
     ["3 or more projects in your portfolio", profile._count.portfolio >= 3, "/freelancer/portfolio#projects"],

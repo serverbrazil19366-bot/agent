@@ -55,3 +55,23 @@ The site is already wired. You only add keys and one webhook.
 4. Buyers now see **Pay online** on `/orders`. Payment is checked on the server (signature), and the webhook confirms it even if the buyer closes the tab. The download unlocks only after that.
 5. Without the keys, the manual UPI flow keeps working, so nothing breaks.
 6. After a real sale, `/admin/payouts` shows what each seller is owed.
+
+## 8. Other switches (all optional, put in `.env`)
+| Feature | Variables | Without them |
+|---|---|---|
+| Email (order mails, newsletter) | `SMTP_URL=smtp://user:pass@host:587`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL` | Mails are saved in `data/outbox` only |
+| AI review of profiles and products | `AI_PROVIDER=gemini` + `GEMINI_API_KEY`, or `AI_PROVIDER=anthropic` + `ANTHROPIC_API_KEY` | No AI note; admin reviews by hand |
+| WhatsApp OTP (freelancers) | `WHATSAPP_PROVIDER=meta` + `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_OTP_TEMPLATE` (approved authentication template), or `WHATSAPP_PROVIDER=msg91` + `MSG91_AUTHKEY`, `MSG91_NUMBER`, `MSG91_TEMPLATE_ID`, `MSG91_NAMESPACE` | In production no code can be sent, so verification stays off; in development the code goes to `data/outbox` |
+| Bot check on login and register | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET` (free from Cloudflare) | No check |
+| Google Analytics | `GA_MEASUREMENT_ID=G-XXXX` (loads only after a visitor allows it) | No analytics |
+| Invoices | `COMPANY_GSTIN`, `COMPANY_ADDRESS` | Invoice shows the town only |
+| Daily reminders | `CRON_SECRET=<random>`; then call `GET /api/cron/reminders` once a day with header `x-cron-secret` | No reminders |
+
+The WhatsApp provider code and Turnstile were written to each provider's documentation but could not be tested without your accounts. Test them once after adding keys.
+
+## 9. Keeping the site safe and running
+- **Backups:** run `pg_dump` daily to a different place (for example `pg_dump $DATABASE_URL | gzip > backup-$(date +%F).sql.gz`) and keep 14 days. Also back up the `data/` upload folder. Test a restore once.
+- **Uptime:** add a free monitor (UptimeRobot or similar) on `https://astranexora.com/` that alerts your email or WhatsApp.
+- **Errors:** add Sentry (free tier) if you want error alerts; until then check the server log.
+- **Cron:** schedule the reminders call above with your host's scheduler or a free cron service.
+- **Money checks:** every week, open Admin > Service orders, Payouts and Refunds and clear what is waiting.

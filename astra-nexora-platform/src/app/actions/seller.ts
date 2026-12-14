@@ -1,4 +1,5 @@
 "use server";
+import { reviewSubmission } from "@/lib/ai-review";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -62,8 +63,10 @@ export async function createProduct(fd: FormData) {
   if (d.section === "marketplace" && !d.link) redirect("/seller/products/new?error=" + enc("Marketplace listings need a product link."));
   let slug = slugify(d.title); let n = 1;
   while (await db.product.findUnique({ where: { slug } })) slug = `${slugify(d.title)}-${++n}`;
+  const ai = await reviewSubmission("product listing", `Title: ${d.title}\nSummary: ${d.summary}\nDescription: ${d.description}\nSection: ${d.section}\nCategory: ${d.categoryName}\nLink: ${d.link || "none"}\nPrice: Rs ${d.price}`);
   await db.product.create({
     data: {
+      aiVerdict: ai?.verdict ?? null, aiNote: ai?.note ?? null,
       sellerId: seller.id, title: d.title, slug, summary: d.summary, description: d.description, section: d.section,
       categoryName: d.categoryName, link: d.link || null, priceMinor: Math.round(d.price * 100), status: "PENDING_REVIEW",
       images: imageKey ? { create: { storageKey: imageKey, alt: d.title } } : undefined,

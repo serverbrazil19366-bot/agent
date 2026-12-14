@@ -12,6 +12,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
     {list.length === 0 && <p>No products yet.</p>}
     {list.map((p) => (<div className="card" key={p.id} style={{ marginBottom: 14 }}>
       <h3>{p.title} <span className="tag">{p.status}</span></h3>
+      {p.aiVerdict && <p className={p.aiVerdict === "clean" ? "note" : "note error"}><b>AI check: {p.aiVerdict}.</b> {p.aiNote} <small>(a suggestion only, you decide)</small></p>}
       <p className="muted">{p.seller.storeName} ({p.seller.status}) · {p.section} · {p.categoryName} · {p.priceMinor === 0 ? "Free" : `Rs ${p.priceMinor / 100}`}{p.link ? ` · ${p.link}` : ""}{p.files[0] ? ` · file ${p.files[0].fileName}` : ""}</p>
       <p>{p.summary}</p>
       <div className="row"><a className="btn ghost" href={`/admin/products/${p.id}`}>Edit</a>

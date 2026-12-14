@@ -1,4 +1,5 @@
 "use server";
+import { reviewSubmission } from "@/lib/ai-review";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { requireUser, requireRole } from "@/lib/auth";
@@ -13,7 +14,9 @@ export async function applyFreelancer(fd: FormData) {
   const parsed = freelancerSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) redirect("/become-a-freelancer?error=" + enc(parsed.error.issues[0].message));
   const d = parsed.data;
-  await db.user.update({ where: { id: user.id }, data: { phone: d.phone.replace(/[^\d+]/g, "") } });
+  const newPhone = d.phone.replace(/[^\d+]/g, "");
+  const before = await db.user.findUnique({ where: { id: user.id }, select: { phone: true } });
+  await db.user.update({ where: { id: user.id }, data: { phone: newPhone, ...(before?.phone !== newPhone ? { phoneVerifiedAt: null } : {}) } });
   const existing = await db.freelancerProfile.findUnique({ where: { userId: user.id } });
   const data = {
     headline: d.headline, category: d.category, about: d.about, skills: csv(d.skills), services: csv(d.services),
@@ -28,7 +31,10 @@ export async function applyFreelancer(fd: FormData) {
     await db.freelancerProfile.create({ data: { ...data, userId: user.id, slug } });
     await db.userRole.upsert({ where: { userId_role: { userId: user.id, role: "FREELANCER" } }, update: {}, create: { userId: user.id, role: "FREELANCER" } });
   }
+  const ai = await reviewSubmission("freelancer profile", `Headline: ${d.headline}\nCategory: ${d.category}\nAbout: ${d.about}\nSkills: ${d.skills}\nServices: ${d.services ?? ""}\nExperience: ${d.experienceYears} years`);
+  if (ai) await db.freelancerProfile.update({ where: { userId: user.id }, data: { aiVerdict: ai.verdict, aiNote: ai.note } });
   await audit(user.id, "freelancer.apply", "FreelancerProfile", existing?.id);
+  if (before?.phone !== newPhone || !(await db.user.findUnique({ where: { id: user.id }, select: { phoneVerifiedAt: true } }))?.phoneVerifiedAt) redirect("/verify-phone?ok=" + enc("Profile saved. Verify your WhatsApp number next, then add your photo and projects."));
   redirect("/freelancer/portfolio?ok=" + enc("Profile saved. Now add your photo, projects and pick a template. It appears in the directory after our team approves it."));
 }
 

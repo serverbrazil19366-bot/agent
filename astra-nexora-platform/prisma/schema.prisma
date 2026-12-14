@@ -107,6 +107,7 @@ model User {
   phone           String?
   status          UserStatus @default(ACTIVE)
   emailVerifiedAt DateTime?
+  phoneVerifiedAt DateTime?
   failedLogins    Int       @default(0)
   lockedUntil     DateTime?
   createdAt       DateTime  @default(now())
@@ -177,6 +178,8 @@ model SellerProfile {
 
 model FreelancerProfile {
   id             String         @id @default(cuid())
+  aiVerdict      String?
+  aiNote         String?
   userId         String         @unique
   slug           String         @unique
   headline       String
@@ -226,6 +229,8 @@ model PortfolioItem {
 }
 
 model Product {
+  aiVerdict   String?
+  aiNote      String?
   id          String        @id @default(cuid())
   sellerId    String
   categoryId  String?
@@ -290,8 +295,10 @@ model Order {
   status     OrderStatus @default(PENDING_PAYMENT)
   totalMinor Int
   currency   String      @default("INR")
+  paidAt     DateTime?
   createdAt  DateTime    @default(now())
   user       User        @relation(fields: [userId], references: [id])
+  refunds    RefundRequest[]
   items      OrderItem[]
   payments   Payment[]
   invoice    Invoice?
@@ -573,6 +580,8 @@ model PlatformSetting {
 model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
+  unsubToken     String?   @unique @default(cuid())
+  unsubscribedAt DateTime?
   createdAt DateTime @default(now())
 }
 
@@ -622,4 +631,38 @@ model ServiceOrder {
 
   @@index([clientId])
   @@index([freelancerId, status])
+}
+
+enum RefundStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// A buyer asks for their money back on a product order. Admin decides.
+model RefundRequest {
+  id        String       @id @default(cuid())
+  orderId   String
+  userId    String
+  reason    String
+  status    RefundStatus @default(PENDING)
+  note      String?
+  createdAt DateTime     @default(now())
+  decidedAt DateTime?
+  order     Order        @relation(fields: [orderId], references: [id])
+}
+
+/// One-time codes for email and WhatsApp verification. Only a hash of the code is stored.
+model OtpCode {
+  id        String    @id @default(cuid())
+  userId    String
+  channel   String
+  target    String
+  codeHash  String
+  attempts  Int       @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, channel])
 }

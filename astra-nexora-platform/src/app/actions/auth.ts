@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { db } from "@/lib/db";
+import { turnstileOk } from "@/lib/turnstile";
 import { hashPassword, verifyPassword, startSession, endSession } from "@/lib/auth";
 import { loginSchema, registerSchema } from "@/lib/validators";
 import { rateLimit } from "@/lib/rate-limit";
@@ -15,6 +16,7 @@ const sha = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
 
 export async function register(fd: FormData) {
   if (!rateLimit(`reg:${await ip()}`, 8, 60 * 60_000)) redirect("/register?error=" + enc("Too many attempts. Please try again later."));
+  if (!(await turnstileOk(fd, await ip()))) redirect("/register?error=" + enc("Please complete the human check and try again."));
   const parsed = registerSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) redirect("/register?error=" + enc(parsed.error.issues[0].message) + nextQs(fd));
   const d = parsed.data;
@@ -35,6 +37,7 @@ export async function login(fd: FormData) {
   const next = String(fd.get("next") || "/dashboard");
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
   if (!rateLimit(`login:${await ip()}`, 15, 15 * 60_000)) redirect("/login?error=" + enc("Too many attempts. Please wait a few minutes."));
+  if (!(await turnstileOk(fd, await ip()))) redirect("/login?error=" + enc("Please complete the human check and try again."));
   const parsed = loginSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) redirect("/login?error=" + enc("Enter your email and password."));
   const { email, password } = parsed.data;

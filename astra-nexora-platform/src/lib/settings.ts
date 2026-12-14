@@ -4,7 +4,9 @@ import { db } from "./db";
 /** Commercial settings live in the database so admin can change them without code changes. */
 export const DEFAULTS = {
   "commission.freelancer_project_pct": 10,
-  "commission.marketplace_pct": 0,
+  "commission.marketplace_pct": 10,
+  "payout.hold_days": 7,
+  "fee.freelancer_min_rupees": 150,
   "fee.project_management_pct": 0,
 } as const;
 

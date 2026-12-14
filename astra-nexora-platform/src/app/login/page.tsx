@@ -1,3 +1,4 @@
+import Turnstile from "@/components/Turnstile";
 import Link from "next/link";
 import { login } from "../actions/auth";
 import { Flash, AuthSide } from "@/components/Shell";
@@ -11,7 +12,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       <input type="hidden" name="next" value={sp.next ?? "/dashboard"} />
       <label>Email<input name="email" type="email" autoComplete="email" required /></label>
       <label>Password<span className="pw-wrap"><input name="password" type="password" autoComplete="current-password" required /><button type="button" className="pw-toggle" aria-label="Show password">Show</button></span></label>
-      <button className="btn" type="submit">Sign in</button>
+      <Turnstile /><button className="btn" type="submit">Sign in</button>
       <p className="muted">New here? <Link href={sp.next ? `/register?next=${encodeURIComponent(sp.next)}` : "/register"}>Create an account</Link></p>
     </form></div></div></section>);
 }

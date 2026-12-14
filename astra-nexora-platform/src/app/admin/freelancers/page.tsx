@@ -12,6 +12,9 @@ export default async function AdminFreelancers({ searchParams }: { searchParams:
     <h1>Freelancer applications</h1><Flash ok={sp.ok} />
     {list.map((f) => (<div className="card" key={f.id} style={{ marginBottom: 14 }}>
       <h3>{f.user.name} <span className="tag">{f.status}</span></h3>
+      {f.aiVerdict && <p className={f.aiVerdict === "clean" ? "note" : "note error"}><b>AI check: {f.aiVerdict}.</b> {f.aiNote} <small>(a suggestion only, you decide)</small></p>}
+      {!f.user.phoneVerifiedAt && <p className="muted">WhatsApp number not verified yet: {f.user.phone ?? "none"}</p>}
+      {f.user.phoneVerifiedAt && <p className="muted">WhatsApp verified: {f.user.phone}</p>}
       <p>{f.headline} · {f.category} · {f.experienceYears} yrs</p><p>{f.about}</p><p className="muted">{f.skills.join(", ")} · {f.user.email}</p>
       <div className="row">
         {(["approve", "reject", "suspend"] as const).map((d) => (
