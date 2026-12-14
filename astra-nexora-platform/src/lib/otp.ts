@@ -5,7 +5,7 @@ import path from "node:path";
 import { db } from "./db";
 import { sendEmail } from "./email";
 
-const hash = (userId: string, code: string) => crypto.createHash("sha256").update(`${userId}:${code}:${process.env.SESSION_SECRET || ""}`).digest("hex");
+const hash = (userId: string, code: string) => crypto.createHash("sha256").update(`${userId}:${code}:${process.env.AUTH_SECRET || ""}`).digest("hex");
 
 /** Sends a code to a WhatsApp number. Providers: meta (WhatsApp Cloud API) or msg91. With none set, the code is written to data/outbox (development only). */
 async function sendWhatsApp(phone: string, code: string): Promise<boolean> {

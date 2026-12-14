@@ -1,0 +1,21 @@
+{
+	email {$ACME_EMAIL}
+}
+
+www.{$ROOT_DOMAIN} {
+	redir https://{$ROOT_DOMAIN}{uri} permanent
+}
+
+{$ROOT_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3100
+}
+
+# Freelancer portfolios: name.astranexora.com
+*.{$ROOT_DOMAIN} {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+	encode zstd gzip
+	reverse_proxy app:3100
+}

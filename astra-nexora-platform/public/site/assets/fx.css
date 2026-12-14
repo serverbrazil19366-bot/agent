@@ -66,3 +66,8 @@ html.fx-on{scroll-behavior:smooth;scroll-padding-top:96px}
 .item-det p{margin:0 14px 10px;font-size:14px;line-height:1.55;color:#42526e}
 .item-det .item-ask{display:inline-block;margin:0 14px 14px;color:#075bff;font-weight:600;font-size:14px}
 .item-det:target{border-color:#075bff}
+
+/* Never allow sideways scrolling on phones: animation start positions and wide tool grids stay inside the screen. */
+html,body{overflow-x:clip}
+.tl-f,.tl-row,.tl-f input,.tl-f select,.tl-f textarea{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:560px){.tl-row{grid-template-columns:1fr!important}}

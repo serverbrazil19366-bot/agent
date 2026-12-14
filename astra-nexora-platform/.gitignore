@@ -4,3 +4,4 @@ node_modules
 data/outbox
 *.log
 storage
+deploy/.env
