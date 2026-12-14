@@ -5,3 +5,4 @@ data/outbox
 *.log
 storage
 deploy/.env
+public/site/.site-url

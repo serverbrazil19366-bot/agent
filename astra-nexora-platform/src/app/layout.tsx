@@ -3,8 +3,11 @@ import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "@/components/Chrome";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3100"),
   title: { default: "Astra Nexora", template: "%s | Astra Nexora" },
   description: "Find freelancers, submit projects and grow your business with Astra Nexora.",
+  openGraph: { type: "website", siteName: "Astra Nexora", images: [{ url: "/site/assets/og-card.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/site/assets/og-card.png"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

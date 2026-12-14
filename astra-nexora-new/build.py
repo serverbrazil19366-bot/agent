@@ -243,6 +243,24 @@ def polish() -> None:
         im = Image.open(fo).convert("RGB")
         if im.width > 800: im = im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS)
         im.save(fo, "JPEG", quality=76, optimize=True, progressive=True)
+    # Social share card (1200x630): brand navy with the white logo and tagline.
+    wl = OUT / "assets" / "astra-nexora-white-logo.webp"
+    if wl.exists():
+        from PIL import ImageDraw, ImageFont
+        W, H = 1200, 630
+        bg = Image.new("RGB", (W, H), (6, 22, 50))
+        dr = ImageDraw.Draw(bg)
+        for y in range(H):
+            k = y / H; dr.line([(0, y), (W, y)], fill=(int(6 + 3 * k), int(22 + 40 * k), int(50 + 120 * k)))
+        lg = Image.open(wl).convert("RGBA"); lw = 360; lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
+        bg.paste(lg, ((W - lw) // 2, 95), lg)
+        try:
+            f1 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 56); f2 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Regular.otf", 32)
+        except Exception:
+            f1 = f2 = ImageFont.load_default()
+        for txt, f, y, col in (("Where talent meets opportunity.", f1, 375, (255, 255, 255)), ("Hire freelancers. Sell digital products. Grow online.", f2, 460, (170, 205, 255))):
+            tw = dr.textlength(txt, font=f); dr.text(((W - tw) / 2, y), txt, font=f, fill=col)
+        bg.save(OUT / "assets" / "og-card.png", "PNG", optimize=True)
     dims = {}
     def size(src):
         if src in dims: return dims[src]
@@ -251,7 +269,7 @@ def polish() -> None:
         except Exception: dims[src] = None
         return dims[src]
     tag = re.compile(r"<img\b([^>]*)>")
-    org = {"@context": "https://schema.org", "@type": "Organization", "name": "Astra Nexora", "url": "https://astranexora.com", "logo": "https://astranexora.com/site/assets/astra-nexora-full-logo.webp", "founder": {"@type": "Person", "name": "Saktheeswaran S"}, "address": {"@type": "PostalAddress", "addressLocality": "Ramanathapuram", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}
+    org = {"@context": "https://schema.org", "@type": "Organization", "name": "Astra Nexora", "url": "__SITE_URL__", "logo": "__SITE_URL__/site/assets/astra-nexora-full-logo.webp", "founder": {"@type": "Person", "name": "Saktheeswaran S"}, "address": {"@type": "PostalAddress", "addressLocality": "Ramanathapuram", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}
     for f in OUT.rglob("*.html"):
         t = f.read_text(encoding="utf-8"); o = t
         def fix(m):
@@ -261,10 +279,17 @@ def polish() -> None:
             return f'<img{a} width="{d[0]}" height="{d[1]}">' if d else m.group(0)
         t = tag.sub(fix, t)
         route = "/" + f.parent.relative_to(OUT).as_posix(); route = "/" if route == "/." else route
-        if 'rel="canonical"' not in t and "</head>" in t:
-            t = t.replace("</head>", f'<link rel="canonical" href="https://astranexora.com{route if route != "/" else ""}"></head>', 1)
-        if 'og:image' not in t and "</head>" in t:
-            t = t.replace("</head>", '<meta property="og:image" content="https://astranexora.com/site/assets/astra-nexora-full-logo.webp"><meta name="twitter:card" content="summary"></head>', 1)
+        if "</head>" in t and "__SITE_URL__" not in t:
+            # Absolute URLs use a placeholder that scripts/apply-site-url.mjs fills in with SITE_URL when the server starts.
+            tm = re.search(r"<title>(.*?)</title>", t, re.S); dm = re.search(r'<meta name="description" content="(.*?)"', t, re.S)
+            title = tm.group(1).strip() if tm else "Astra Nexora"; desc = dm.group(1).strip() if dm else "Hire freelancers, sell digital products and grow online."
+            url = "__SITE_URL__" + ("" if route == "/" else route)
+            img = "__SITE_URL__/site/assets/og-card.png"
+            seo = (('' if 'rel="canonical"' in t else f'<link rel="canonical" href="{url}">')
+                   + f'<meta property="og:type" content="website"><meta property="og:site_name" content="Astra Nexora"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}">'
+                   + f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+                   + f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{img}">')
+            t = t.replace("</head>", seo + "</head>", 1)
         if route in ("/", "/about") and "Organization" not in t and "</head>" in t:
             t = t.replace("</head>", '<script type="application/ld+json">' + _j.dumps(org) + "</script></head>", 1)
         if t != o: f.write_text(t, encoding="utf-8")
