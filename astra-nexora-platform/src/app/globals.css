@@ -75,3 +75,6 @@ th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#52627c}
 .agree-box{border:1px solid #cfe0ff;background:#f4f8ff;border-radius:14px;padding:16px;margin:14px 0}
 .agree-box p{margin:6px 0 10px}
 .pb-fee{background:#f4f8ff;border:1px solid #cfe0ff;border-radius:12px;padding:12px 14px;margin:10px 0}
+.terms-box{border:1px solid #cfe0ff;background:#f9fbff;border-radius:14px;padding:14px;margin:14px 0}
+.terms-scroll{max-height:220px;overflow:auto;background:#fff;border:1px solid #e1e9f8;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.terms-scroll h4{margin:10px 0 4px}.terms-scroll p{margin:0 0 8px}

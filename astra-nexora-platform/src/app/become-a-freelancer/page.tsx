@@ -1,3 +1,4 @@
+import TermsBox from "@/components/TermsBox";
 import { applyFreelancer } from "../actions/freelancer";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -30,7 +31,9 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
       <label>Location<input name="location" maxLength={80} defaultValue={p?.location ?? ""} /></label>
       <label>Portfolio URL<input name="portfolioUrl" type="url" defaultValue={links.portfolio ?? ""} /></label>
       <label>LinkedIn URL<input name="linkedin" type="url" defaultValue={links.linkedin ?? ""} /></label>
-      <label className="check"><input type="checkbox" name="consent" required /><span>I confirm the details are accurate and I accept the freelancer terms (draft, pending legal review).</span></label>
+      <TermsBox audience="freelancer" />
+      <label>Type your full name as your signature<input name="signedName" required minLength={3} maxLength={80} /></label>
+      <label className="check"><input type="checkbox" name="consent" required /><span>I have read and accept the freelancer terms, and the details above are accurate. I will get a signed PDF copy by email.</span></label>
       <button className="btn" type="submit">Save profile</button>
     </form></div></section>);
 }

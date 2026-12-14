@@ -1,5 +1,8 @@
 "use server";
 import { reviewSubmission } from "@/lib/ai-review";
+import { headers } from "next/headers";
+import { signAgreement } from "@/lib/agreements";
+import { TERMS_VERSION } from "@/lib/terms";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -18,6 +21,10 @@ export async function applySeller(fd: FormData) {
   if (storeName.length < 3 || storeName.length > 80) redirect("/sell?error=" + enc("Store name must be 3 to 80 characters."));
   if (about.length < 30) redirect("/sell?error=" + enc("Tell us a little more about what you sell (30+ characters)."));
   if (fd.get("consent") !== "on") redirect("/sell?error=" + enc("Please accept the seller terms (draft, pending legal review)."));
+  const signedName = String(fd.get("signedName") || "").trim().slice(0, 80);
+  if (signedName.length < 3) redirect("/sell?error=" + enc("Please type your full name as your signature."));
+  if (!(await db.agreement.findFirst({ where: { userId: u.id, audience: "seller", termsVersion: TERMS_VERSION } })))
+    await signAgreement({ userId: u.id, audience: "seller", signedName, ip: (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local", refType: "SellerProfile", refId: u.id, extra: [{ label: "Role", value: "Product seller" }, { label: "Store", value: storeName }] });
   const existing = await db.sellerProfile.findUnique({ where: { userId: u.id } });
   if (existing) { await db.sellerProfile.update({ where: { id: existing.id }, data: { storeName, about } }); redirect("/seller?ok=" + enc("Store details updated")); }
   let slug = slugify(storeName); let n = 1;

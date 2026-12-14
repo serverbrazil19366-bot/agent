@@ -1,3 +1,4 @@
+import TermsBox from "@/components/TermsBox";
 import { submitProject } from "../../actions/projects";
 import { PROJECT_CATEGORIES } from "@/lib/validators";
 import { Flash } from "@/components/Shell";
@@ -22,8 +23,8 @@ export default async function Submit({ searchParams }: { searchParams: Promise<{
       <label>Expected timeline<input name="timeline" maxLength={60} placeholder="e.g. 4 weeks" /></label>
       <label>Reference links<textarea name="links" maxLength={1000} placeholder="Websites, folders or files you want us to look at (paste links)" style={{ minHeight: 80 }} /></label>
       <label>Anything else<textarea name="extra" maxLength={2000} style={{ minHeight: 80 }} /></label>
-      <div className="agree-box"><b>Agreement</b>
-        <p className="muted">Please read the <a href="/hiring-terms" target="_blank">hiring terms</a>. In short: you pay Astra Nexora, we hold the money, the freelancer works, and payment is released only after you confirm the work. Your signature and this request are stored as a record.</p>
+      <TermsBox audience="client" />
+      <div className="agree-box"><b>Sign</b>
         <label>Type your full name as your signature (or your company name)<input name="signedName" required minLength={3} maxLength={80} /></label>
         <label className="check"><input type="checkbox" name="consent" required /><span>I have read and accept the hiring terms, and Astra Nexora may contact me about this project.</span></label></div>
       <button className="btn" type="submit">Submit project</button>

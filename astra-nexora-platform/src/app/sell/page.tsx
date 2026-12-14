@@ -1,3 +1,4 @@
+import TermsBox from "@/components/TermsBox";
 import { applySeller } from "../actions/seller";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -25,7 +26,9 @@ export default async function Sell({ searchParams }: { searchParams: Promise<{ e
     <form className="stack" action={applySeller}>
       <label>Store or brand name<input name="storeName" required minLength={3} maxLength={80} defaultValue={s?.storeName} /></label>
       <label>What do you sell?<textarea name="about" required minLength={30} maxLength={1500} defaultValue={s?.about ?? ""} /></label>
-      <label className="check"><input type="checkbox" name="consent" required /><span>I accept the seller terms (draft, pending legal review) and confirm I own the rights to what I list.</span></label>
+      <TermsBox audience="seller" />
+      <label>Type your full name as your signature<input name="signedName" required minLength={3} maxLength={80} /></label>
+      <label className="check"><input type="checkbox" name="consent" required /><span>I have read and accept the seller terms and I own the rights to what I list. I will get a signed PDF copy by email.</span></label>
       <button className="btn" type="submit">{s ? "Save" : "Apply to sell"}</button>
     </form></div></section>);
 }

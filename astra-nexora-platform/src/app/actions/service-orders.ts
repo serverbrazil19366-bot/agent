@@ -7,6 +7,9 @@ import { priceBreakdown, settleServiceOrder } from "@/lib/service-orders";
 import { readPackages } from "@/lib/portfolio";
 import { rateLimit } from "@/lib/rate-limit";
 import { headers } from "next/headers";
+import { signAgreement } from "@/lib/agreements";
+import { readFile } from "@/lib/storage";
+import { sendEmail } from "@/lib/email";
 import { TERMS_VERSION } from "@/lib/terms";
 
 const enc = encodeURIComponent;
@@ -29,6 +32,7 @@ export async function orderPackage(fd: FormData) {
   const b = await priceBreakdown(k.price);
   const number = "SV-" + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 90 + 10);
   const o = await db.serviceOrder.create({ data: { number, clientId: u.id, freelancerId: f.id, title: k.title, priceMinor: b.priceMinor, feeMinor: b.feeMinor, totalMinor: b.totalMinor, brief, clientPhone: phone || null, signedName, agreedAt: new Date(), agreedIp: ip, termsVersion: TERMS_VERSION } });
+  await signAgreement({ userId: u.id, audience: "client", signedName, ip, refType: "ServiceOrder", refId: o.id, extra: [{ label: "Order", value: number }, { label: "Service", value: k.title }, { label: "Freelancer price", value: `Rs ${b.priceMinor / 100}` }, { label: "Service fee", value: `Rs ${b.feeMinor / 100}` }, { label: "Client pays", value: `Rs ${b.totalMinor / 100}` }, { label: "Brief", value: brief }] });
   await audit(u.id, "service.order", "ServiceOrder", o.id);
   await notifyAdmins("New service order waiting for payment", `${number}: ${k.title}`, "/admin/service-orders");
   redirect(`/service-orders?ok=${enc(`Order ${number} created. Complete the payment below so ${f.slug.split("-")[0]} can start.`)}`);
@@ -55,6 +59,10 @@ export async function acceptService(fd: FormData) {
   if (!o) redirect("/freelancer?error=" + enc("Job not found."));
   await db.serviceOrder.update({ where: { id }, data: { status: "ACCEPTED", acceptedAt: new Date() } });
   await notifyUser(o.clientId, "Your freelancer accepted the job", `${o.freelancer.user.name} accepted ${o.number} and is starting work.`, "/service-orders");
+  const ag = await db.agreement.findFirst({ where: { refType: "ServiceOrder", refId: id } });
+  const pdf = ag ? readFile(ag.pdfKey) : null;
+  const fu = await db.user.findUnique({ where: { id: u.id }, select: { email: true } });
+  if (pdf && fu) await sendEmail(fu.email, `Signed agreement for ${o.number}`, "The client signed these terms when ordering. Your copy is attached.", [{ filename: `${o.number}-agreement.pdf`, content: pdf }]).catch(() => {});
   await notifyAdmins("Freelancer accepted a job", `${o.number}: ${o.freelancer.user.name} took "${o.title}"`, "/admin/service-orders");
   redirect("/freelancer?ok=" + enc("Job accepted. Client details are now visible below. Deliver on time."));
 }

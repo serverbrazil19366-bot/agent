@@ -36,7 +36,7 @@
     + ".nb{position:absolute;right:0;top:100%;width:320px;background:#fff;border:1px solid #e6ecf4;border-radius:14px;box-shadow:0 20px 50px #0a2a6026;display:none;text-align:left;z-index:9998}.nb.on{display:block}.nb a,.nb p{display:block;margin:0;padding:12px 16px;border-bottom:1px solid #f0f3f8;color:#101d35;font-size:13px;text-decoration:none}.nb a.u{background:#f3f8ff}.nb b{display:block}";
   document.head.appendChild(st);
   var anchor = document.querySelector("[data-account]"); if (!anchor) return;
-  var sb = document.createElement("button"); sb.className = "anx-sbtn"; sb.type = "button"; sb.setAttribute("aria-label", "Search the site"); sb.textContent = "⌕"; sb.style.fontSize = "20px";
+  var sb = document.createElement("button"); sb.className = "anx-sbtn"; sb.type = "button"; sb.setAttribute("aria-label", "Search the site"); sb.textContent = "⌕"; sb.style.display = "none";
   anchor.parentNode.insertBefore(sb, anchor);
   var ov = document.createElement("div"); ov.className = "sx"; ov.innerHTML = '<div class="sx-box"><input type="search" placeholder="Search tools, guides, services, downloads..." aria-label="Search"><div class="sx-list"></div></div>';
   document.body.appendChild(ov);

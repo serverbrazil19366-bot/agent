@@ -1,3 +1,4 @@
+import TermsBox from "@/components/TermsBox";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
@@ -35,8 +36,9 @@ export default async function Hire({ params, searchParams }: { params: Promise<{
         <input type="hidden" name="slug" value={f.slug} /><input type="hidden" name="pkg" value={String(sp.pkg)} />
         <label>What do you need? (be specific)<textarea name="brief" required minLength={20} maxLength={2000} placeholder="What you want, who it is for, any links or examples, and when you need it." /></label>
         <label>Phone or WhatsApp (shared with the freelancer after payment)<input name="phone" maxLength={20} /></label>
-        <div className="agree-box"><b>Agreement</b>
-          <p className="muted">By signing you agree to the <a href="/hiring-terms" target="_blank">hiring terms</a>: you pay us, we hold the money, and it is released to the freelancer only after you confirm the work. If the work does not match your brief, you can ask for changes or a refund as described there.</p>
+        <TermsBox audience="client" />
+        <div className="agree-box"><b>Sign</b>
+          <p className="muted">Read the terms above. You pay us, we hold the money, and it is released to the freelancer only after you confirm the work. You get a signed PDF copy by email.</p>
           <label>Type your full name as your signature<input name="signedName" required minLength={3} maxLength={80} autoComplete="name" /></label>
           <label className="check"><input type="checkbox" name="agree" required /><span>I have read and accept the hiring terms and this signature is mine.</span></label></div>
         <button className="btn" type="submit">Sign and continue to payment</button></form>

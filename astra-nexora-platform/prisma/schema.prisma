@@ -666,3 +666,20 @@ model OtpCode {
 
   @@index([userId, channel])
 }
+
+/// A signed set of terms (typed-name e-signature) with the PDF kept on file.
+model Agreement {
+  id           String   @id @default(cuid())
+  userId       String
+  audience     String
+  refType      String?
+  refId        String?
+  signedName   String
+  signedIp     String?
+  termsVersion String
+  pdfKey       String
+  createdAt    DateTime @default(now())
+
+  @@index([userId, audience])
+  @@index([refType, refId])
+}
