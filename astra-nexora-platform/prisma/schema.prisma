@@ -126,6 +126,9 @@ model User {
   payouts           Payout[]
   cartItems         CartItem[]
   auditLogs         AuditLog[]
+  jobs              Job[]
+  jobProfile        JobSeekerProfile?
+  jobApplications   JobApplication[]
 }
 
 model UserRole {
@@ -682,4 +685,77 @@ model Agreement {
 
   @@index([userId, audience])
   @@index([refType, refId])
+}
+
+enum JobKind {
+  JOB
+  INTERNSHIP
+}
+
+enum JobStatus {
+  PENDING
+  LIVE
+  REJECTED
+  CLOSED
+}
+
+enum JobAppStatus {
+  NEW
+  SHORTLISTED
+  REJECTED
+}
+
+model Job {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  employerId   String
+  employer     User      @relation(fields: [employerId], references: [id])
+  company      String
+  companyUrl   String?
+  title        String
+  kind         JobKind   @default(JOB)
+  location     String
+  remote       Boolean   @default(false)
+  salary       String?
+  description  String
+  requirements String?
+  status       JobStatus @default(PENDING)
+  aiVerdict    String?
+  aiNote       String?
+  adminNote    String?
+  postedAt     DateTime?
+  expiresAt    DateTime?
+  createdAt    DateTime  @default(now())
+  applications JobApplication[]
+
+  @@index([status, createdAt])
+  @@index([employerId])
+}
+
+model JobSeekerProfile {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id])
+  headline   String
+  location   String?
+  skills     String?
+  experience String?
+  education  String?
+  about      String?
+  resumeUrl  String?
+  updatedAt  DateTime @updatedAt
+}
+
+model JobApplication {
+  id        String       @id @default(cuid())
+  jobId     String
+  job       Job          @relation(fields: [jobId], references: [id])
+  seekerId  String
+  seeker    User         @relation(fields: [seekerId], references: [id])
+  message   String?
+  status    JobAppStatus @default(NEW)
+  createdAt DateTime     @default(now())
+
+  @@unique([jobId, seekerId])
+  @@index([seekerId])
 }

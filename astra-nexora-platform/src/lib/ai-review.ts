@@ -8,10 +8,16 @@ const RULES = `You review submissions for a small digital marketplace in India (
 - "reject": spam, scam, adult or illegal content, malware, hate, obvious copying, impersonation, fake claims, or contact details placed to take clients off the platform (phone numbers, emails, WhatsApp links in the description).
 Be fair. Do not reject for imperfect English. Reply ONLY with JSON: {"verdict":"clean|flag|reject","note":"one or two short sentences for the human admin, plain words"}`;
 
+const JOB_RULES = `You review job and internship postings for an Indian job board. Decide:
+- "clean": a genuine, specific posting from a real-looking employer that asks nothing from applicants but their application.
+- "flag": vague, very generic, unrealistic pay, missing what the work is, or a human should look closer.
+- "reject": any fee, deposit, registration or training charge for applicants; "pay to get the job"; multi-level marketing or investment schemes; adult, illegal or hate content; obviously fake company; requests for bank or Aadhaar details; spam.
+Be fair. Do not reject for imperfect English. Reply ONLY with JSON: {"verdict":"clean|flag|reject","note":"one or two short sentences for the human admin, plain words"}`;
+
 /** Suggest-only review. Returns null when no provider key is set or the call fails. The admin always decides. */
-export async function reviewSubmission(kind: "freelancer profile" | "product listing", text: string): Promise<Verdict | null> {
+export async function reviewSubmission(kind: "freelancer profile" | "product listing" | "job posting", text: string): Promise<Verdict | null> {
   const provider = (process.env.AI_PROVIDER || (process.env.GEMINI_API_KEY ? "gemini" : process.env.ANTHROPIC_API_KEY ? "anthropic" : "")).toLowerCase();
-  const prompt = `${RULES}\n\nSubmission type: ${kind}\n---\n${text.slice(0, 6000)}`;
+  const prompt = `${kind === "job posting" ? JOB_RULES : RULES}\n\nSubmission type: ${kind}\n---\n${text.slice(0, 6000)}`;
   try {
     let out = "";
     if (provider === "gemini" && process.env.GEMINI_API_KEY) {
