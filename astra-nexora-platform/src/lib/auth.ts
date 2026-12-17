@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
+import crypto from "node:crypto";
 import { db } from "./db";
 import type { RoleName } from "@prisma/client";
 
@@ -26,7 +27,15 @@ export async function startSession(userId: string) {
   });
 }
 
-export async function endSession() { (await cookies()).delete(COOKIE); }
+export async function endSession() { const c = await cookies(); c.delete(COOKIE); c.delete("an_preview"); }
+
+/** Pre-launch preview for admins: logging in as an admin unlocks the full site in that browser (same token the middleware checks). */
+export async function grantPreviewIfAdmin(userId: string) {
+  const isAdmin = await db.userRole.findFirst({ where: { userId, role: "ADMIN" }, select: { userId: true } });
+  if (!isAdmin) return;
+  const token = crypto.createHmac("sha256", process.env.AUTH_SECRET || "").update("prelaunch-preview").digest("hex");
+  (await cookies()).set("an_preview", token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" && (process.env.SITE_URL || "https://").startsWith("https"), path: "/", maxAge: MAX_AGE });
+}
 
 export type SessionUser = { id: string; email: string; name: string; roles: RoleName[]; emailVerified: boolean };
 

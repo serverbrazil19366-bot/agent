@@ -5,27 +5,34 @@ const SKIP = ["www", "app", "api", "admin"];
 
 /** Pre-launch mode (PRELAUNCH=1): only /coming-soon and the policy pages are public; everything else shows /coming-soon. */
 const OPEN = new Set([
-  "coming-soon", "prelaunch-access", "api", "_next", "css", "js", "img",
+  "coming-soon", "prelaunch-access", "login", "api", "_next", "css", "js", "img",
   "privacy", "terms", "refund-policy", "cookie-policy", "contact", "pricing", "policies", "hiring-terms",
   "robots.txt", "icon.png", "logo.webp", "favicon.ico",
 ]);
 
-function prelaunch(req: NextRequest): NextResponse | null {
+async function previewToken() {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(process.env.AUTH_SECRET || ""), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("prelaunch-preview"));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function prelaunch(req: NextRequest): Promise<NextResponse | null> {
   if (process.env.PRELAUNCH !== "1") return null;
   const parts = req.nextUrl.pathname.split("/");
   const first = parts[1] || "";
   if (OPEN.has(first)) return null;
   if (first === "site" && ["assets", "img", "art"].includes(parts[2] || "")) return null;
   const key = process.env.PRELAUNCH_KEY;
-  if (key && req.cookies.get("an_preview")?.value === key) return null;
+  const ck = req.cookies.get("an_preview")?.value;
+  if (ck && ((key && ck === key) || (process.env.AUTH_SECRET && ck === (await previewToken())))) return null;
   const url = req.nextUrl.clone(); url.pathname = "/coming-soon"; url.search = "";
   if (!first) return NextResponse.rewrite(url);
   return NextResponse.redirect(url, 307);
 }
 
 /** name.ROOT_DOMAIN shows that freelancer's portfolio. */
-export function middleware(req: NextRequest) {
-  const pre = prelaunch(req);
+export async function middleware(req: NextRequest) {
+  const pre = await prelaunch(req);
   if (pre) return pre;
   const host = (req.headers.get("host") || "").toLowerCase().split(":")[0];
   if (!host.endsWith("." + ROOT)) return NextResponse.next();

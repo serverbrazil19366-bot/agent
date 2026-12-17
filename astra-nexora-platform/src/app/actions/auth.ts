@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { db } from "@/lib/db";
 import { emailOtpRequired, sendEmailOtp, checkEmailOtp } from "@/lib/otp";
 import { turnstileOk } from "@/lib/turnstile";
-import { hashPassword, verifyPassword, startSession, endSession } from "@/lib/auth";
+import { hashPassword, verifyPassword, startSession, endSession, grantPreviewIfAdmin } from "@/lib/auth";
 import { loginSchema, registerSchema } from "@/lib/validators";
 import { rateLimit } from "@/lib/rate-limit";
 import { sendEmail } from "@/lib/email";
@@ -56,6 +56,7 @@ export async function login(fd: FormData) {
   await db.user.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null } });
   if (emailOtpRequired() && !user.emailVerifiedAt) { await sendEmailOtp(user.id, user.email, user.name); redirect(`/verify-email?e=${enc(user.email)}&next=${enc(safeNext)}`); }
   await startSession(user.id);
+  await grantPreviewIfAdmin(user.id);
   redirect(safeNext);
 }
 
