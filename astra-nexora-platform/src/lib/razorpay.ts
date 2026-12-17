@@ -9,7 +9,7 @@ export async function createRazorpayOrder(amountMinor: number, receipt: string, 
   const auth = Buffer.from(`${process.env.RAZORPAY_KEY_ID}:${process.env.RAZORPAY_KEY_SECRET}`).toString("base64");
   const r = await fetch("https://api.razorpay.com/v1/orders", { method: "POST", signal: AbortSignal.timeout(20000),
     headers: { Authorization: `Basic ${auth}`, "content-type": "application/json" },
-    body: JSON.stringify({ amount: amountMinor, currency, receipt: receipt.slice(0, 40) }) });
+    body: JSON.stringify({ amount: amountMinor, currency, receipt: receipt.slice(0, 40), notes: { site: "astranexora.in" } }) });
   if (!r.ok) throw new Error("Razorpay order failed: " + r.status);
   return (await r.json()) as { id: string; amount: number; currency: string };
 }
