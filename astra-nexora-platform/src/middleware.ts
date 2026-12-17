@@ -3,22 +3,23 @@ import { NextResponse, type NextRequest } from "next/server";
 const ROOT = (process.env.ROOT_DOMAIN || "astranexora.com").toLowerCase();
 const SKIP = ["www", "app", "api", "admin"];
 
-/** Pre-launch mode (PRELAUNCH=1): public marketing + policy pages stay open, app pages show /coming-soon. */
+/** Pre-launch mode (PRELAUNCH=1): only /coming-soon and the policy pages are public; everything else shows /coming-soon. */
 const OPEN = new Set([
-  "", "solutions", "products", "marketplace", "digital-store", "developers", "insights", "about", "contact", "privacy", "terms",
-  "academy", "partnerships", "advertise", "how-we-work", "pricing", "faq", "process", "book-a-call", "website-audit", "glossary",
-  "our-work", "whats-new", "careers", "newsletter", "refund-policy", "cookie-policy", "ta", "resources", "support-center",
-  "policies", "hiring-terms", "coming-soon", "prelaunch-access", "api", "_next", "site", "css", "js", "img",
-  "robots.txt", "sitemap.xml", "icon.png", "logo.webp", "favicon.ico", "404.html",
+  "coming-soon", "prelaunch-access", "api", "_next", "css", "js", "img",
+  "privacy", "terms", "refund-policy", "cookie-policy", "contact", "pricing", "policies", "hiring-terms",
+  "robots.txt", "icon.png", "logo.webp", "favicon.ico",
 ]);
 
 function prelaunch(req: NextRequest): NextResponse | null {
   if (process.env.PRELAUNCH !== "1") return null;
-  const first = req.nextUrl.pathname.split("/")[1] || "";
+  const parts = req.nextUrl.pathname.split("/");
+  const first = parts[1] || "";
   if (OPEN.has(first)) return null;
+  if (first === "site" && ["assets", "img", "art"].includes(parts[2] || "")) return null;
   const key = process.env.PRELAUNCH_KEY;
   if (key && req.cookies.get("an_preview")?.value === key) return null;
   const url = req.nextUrl.clone(); url.pathname = "/coming-soon"; url.search = "";
+  if (!first) return NextResponse.rewrite(url);
   return NextResponse.redirect(url, 307);
 }
 
