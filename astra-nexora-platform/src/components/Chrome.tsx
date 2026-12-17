@@ -14,7 +14,7 @@ export async function SiteHeader() {
   return (<>
     <div dangerouslySetInnerHTML={{ __html: html }} />
     {u && (<div className="an-accountbar"><div>
-      <span>Signed in as {u.name}</span>
+      <span>Signed in as {u.name}</span><a href="/cart">Cart</a><a href="/orders">My purchases</a>
       {u.roles.includes("SELLER") && <a href="/seller">Seller dashboard</a>}
       {u.roles.includes("ADMIN") && <><a href="/admin/projects">Projects</a><a href="/admin/freelancers">Freelancers</a><a href="/admin/sellers">Sellers</a><a href="/admin/products">Products</a><a href="/admin/service-orders">Service orders</a><a href="/admin/payouts">Payouts</a><a href="/admin/refunds">Refunds</a><a href="/admin/newsletter">Newsletter</a><a href="/admin/settings">Fees</a><a href="/admin/reviews">Reviews</a><a href="/admin/sites">Sites</a><a href="/admin/messages">Messages</a></>}
       <form action={logout}><button type="submit">Sign out</button></form>
