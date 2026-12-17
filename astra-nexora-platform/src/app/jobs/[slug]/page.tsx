@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
-import { applyToJob } from "../../actions/jobs";
+import { applyToJob, reportJob } from "../../actions/jobs";
 import { Flash } from "@/components/Shell";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +39,8 @@ export default async function JobPage({ params, searchParams }: { params: Promis
         <label>Message to the employer (optional)<textarea name="message" maxLength={1500} /></label>
         <label className="check"><input type="checkbox" name="consent" required /><span>I agree to share my name, email and job profile with this employer for this application.</span></label>
         <button className="btn" type="submit">Apply</button></form>}
-    <p className="muted" style={{ marginTop: 24 }}>Astra Nexora never charges applicants. If this posting asks you for money, email info.astranexora@gmail.com with the link.</p>
+    <p className="muted" style={{ marginTop: 24 }}>Astra Nexora never charges applicants. Never pay anyone to get a job.</p>
+    {u && <details style={{ marginTop: 8 }}><summary>Report this posting</summary>
+      <form className="stack" action={reportJob}><input type="hidden" name="slug" value={j.slug} /><label>What is wrong?<textarea name="reason" required minLength={5} maxLength={300} style={{ minHeight: 70 }} /></label><button className="btn ghost" type="submit">Send report</button></form></details>}
   </div></section>);
 }

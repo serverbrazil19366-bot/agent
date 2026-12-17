@@ -18,7 +18,7 @@ export default async function Applicants({ params }: { params: Promise<{ id: str
       <p><strong>{a.seeker.name}</strong> <span className="tag">{a.status}</span></p>
       <p>{a.seeker.email}{a.seeker.phone ? ` · ${a.seeker.phone}` : ""}</p>
       {p && <><p><b>{p.headline}</b>{p.location ? ` · ${p.location}` : ""}</p>{p.skills && <p>Skills: {p.skills}</p>}{p.experience && <p style={{ whiteSpace: "pre-wrap" }}>{p.experience}</p>}{p.education && <p>Education: {p.education}</p>}
-        {p.resumeUrl && <p><a href={p.resumeUrl} target="_blank" rel="noopener noreferrer nofollow">Resume link</a></p>}</>}
+        {p.resumeKey && <p><a href={`/api/resume/${a.seekerId}`} target="_blank" rel="noopener">Download resume (PDF)</a></p>}{p.resumeUrl && <p><a href={p.resumeUrl} target="_blank" rel="noopener noreferrer nofollow">Resume link</a></p>}</>}
       {a.message && <p><i>“{a.message}”</i></p>}
       <div className="row">{(["SHORTLISTED", "REJECTED", "NEW"] as const).filter((s) => s !== a.status).map((s) => (<form action={setApplicationStatus} key={s}><input type="hidden" name="id" value={a.id} /><input type="hidden" name="status" value={s} /><button className="btn ghost" type="submit">{s === "SHORTLISTED" ? "Shortlist" : s === "REJECTED" ? "Reject" : "Reset"}</button></form>))}</div>
     </div>); })}</div></section>);

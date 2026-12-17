@@ -1,14 +1,17 @@
 import { requireUser } from "@/lib/auth";
+import { freePostingsLeft, FREE_POSTINGS, PRICE_JOB, PRICE_INTERNSHIP } from "@/lib/jobs";
 import { postJob } from "../../actions/jobs";
 import { Flash } from "@/components/Shell";
 
 export const metadata = { title: "Post a job or internship", robots: { index: false } };
 export default async function PostJob({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  await requireUser("/jobs/post");
+  const u = await requireUser("/jobs/post");
+  const left = await freePostingsLeft(u.id);
   const sp = await searchParams;
   return (<section className="section"><div className="wrap" style={{ maxWidth: 760 }}>
     <h1>Post a job or internship</h1>
     <p>Postings are checked automatically and by our team. Clean postings go live straight away and stay for 30 days.</p>
+    <p><b>Launch offer:</b> your first {FREE_POSTINGS} postings are free ({left} left). After that: Rs {PRICE_JOB} for a job, Rs {PRICE_INTERNSHIP} for an internship, for 30 days. Applying is always free for job seekers.</p>
     <Flash error={sp.error} />
     <form className="stack" action={postJob}>
       <div className="hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>

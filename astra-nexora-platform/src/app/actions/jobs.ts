@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireUser, requireRole } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
-import { jobSchema, profileSchema, verifyJob, uniqueJobSlug, JOB_DAYS } from "@/lib/jobs";
+import { jobSchema, profileSchema, verifyJob, uniqueJobSlug, freePostingsLeft, JOB_DAYS, PRICE_JOB, PRICE_INTERNSHIP, REPORTS_TO_HIDE, RESUME_MAX } from "@/lib/jobs";
+import { saveFile } from "@/lib/storage";
 import { audit, notifyAdmins, notifyUser } from "@/lib/audit";
 
 const enc = encodeURIComponent;
@@ -17,6 +18,7 @@ export async function postJob(fd: FormData) {
   if (!p.success) redirect("/jobs/post?error=" + enc(p.error.issues[0].message));
   if (!fd.get("consent")) redirect("/jobs/post?error=" + enc("Please confirm the posting rules."));
   const d = p.data;
+  if ((await freePostingsLeft(u.id)) < 1) redirect("/jobs/post?error=" + enc(`Your free postings are used. Paid postings (Rs ${PRICE_JOB} for a job, Rs ${PRICE_INTERNSHIP} for an internship, 30 days) open very soon. Write to info.astranexora@gmail.com to be told when.`));
   const v = await verifyJob(d);
   const now = new Date();
   const job = await db.job.create({ data: {
@@ -42,7 +44,15 @@ export async function saveSeekerProfile(fd: FormData) {
   const p = profileSchema.safeParse(Object.fromEntries(fd));
   if (!p.success) redirect("/jobs/profile?error=" + enc(p.error.issues[0].message));
   const d = { ...p.data, location: p.data.location || null, skills: p.data.skills || null, experience: p.data.experience || null, education: p.data.education || null, about: p.data.about || null, resumeUrl: p.data.resumeUrl || null };
-  await db.jobSeekerProfile.upsert({ where: { userId: u.id }, update: d, create: { userId: u.id, ...d } });
+  let resumeKey: string | undefined;
+  const f = fd.get("resume");
+  if (f instanceof File && f.size > 0) {
+    if (f.size > RESUME_MAX) redirect("/jobs/profile?error=" + enc("Resume must be a PDF under 2 MB."));
+    const buf = Buffer.from(await f.arrayBuffer());
+    if (buf.subarray(0, 5).toString() !== "%PDF-") redirect("/jobs/profile?error=" + enc("Resume must be a PDF file."));
+    resumeKey = saveFile(buf, "pdf");
+  }
+  await db.jobSeekerProfile.upsert({ where: { userId: u.id }, update: { ...d, ...(resumeKey ? { resumeKey } : {}) }, create: { userId: u.id, ...d, resumeKey } });
   redirect("/jobs/profile?ok=" + enc("Profile saved."));
 }
 
@@ -88,4 +98,19 @@ export async function adminDecideJob(fd: FormData) {
   }
   await audit(admin.id, `job.${decision}`, "Job", id);
   revalidatePath("/jobs"); revalidatePath("/admin/jobs");
+}
+
+export async function reportJob(fd: FormData) {
+  const slug = String(fd.get("slug"));
+  const u = await requireUser(`/jobs/${slug}`);
+  const reason = String(fd.get("reason") || "").trim().slice(0, 300);
+  if (reason.length < 5) redirect(`/jobs/${slug}?error=` + enc("Please tell us briefly what is wrong."));
+  if (!rateLimit(`jobreport:${u.id}`, 10, 24 * 60 * 60_000)) redirect(`/jobs/${slug}?error=` + enc("Too many reports today."));
+  const job = await db.job.findUnique({ where: { slug } });
+  if (!job) redirect("/jobs");
+  try { await db.jobReport.create({ data: { jobId: job.id, reporterId: u.id, reason } }); } catch { redirect(`/jobs/${slug}?ok=` + enc("You already reported this posting.")); }
+  const n = await db.jobReport.count({ where: { jobId: job.id } });
+  if (n >= REPORTS_TO_HIDE && job.status === "LIVE") await db.job.update({ where: { id: job.id }, data: { status: "PENDING", adminNote: "Hidden after several reports. Needs review." } });
+  await notifyAdmins("Job posting reported", `${job.title} at ${job.company}: ${reason}`, "/admin/jobs");
+  redirect(`/jobs/${slug}?ok=` + enc("Thank you. Our team will look at this posting."));
 }

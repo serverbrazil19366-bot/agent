@@ -5,6 +5,16 @@ import { slugify } from "./validators";
 import { db } from "./db";
 
 export const JOB_DAYS = 30;
+/** Launch offer: each employer's first postings are free. Paid postings open once online payment is live. */
+export const FREE_POSTINGS = Number(process.env.JOB_FREE_POSTINGS || 3);
+export const PRICE_JOB = 199, PRICE_INTERNSHIP = 99;
+export const REPORTS_TO_HIDE = 3;
+export const RESUME_MAX = 2 * 1024 * 1024;
+
+export async function freePostingsLeft(employerId: string) {
+  const used = await db.job.count({ where: { employerId, status: { not: "REJECTED" } } });
+  return Math.max(0, FREE_POSTINGS - used);
+}
 
 const t = (min: number, max: number) => z.string().trim().min(min).max(max);
 const opt = (max: number) => z.string().trim().max(max).optional().default("");

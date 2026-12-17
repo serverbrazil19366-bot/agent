@@ -129,6 +129,7 @@ model User {
   jobs              Job[]
   jobProfile        JobSeekerProfile?
   jobApplications   JobApplication[]
+  jobReports        JobReport[]
 }
 
 model UserRole {
@@ -727,6 +728,7 @@ model Job {
   expiresAt    DateTime?
   createdAt    DateTime  @default(now())
   applications JobApplication[]
+  reports      JobReport[]
 
   @@index([status, createdAt])
   @@index([employerId])
@@ -743,6 +745,7 @@ model JobSeekerProfile {
   education  String?
   about      String?
   resumeUrl  String?
+  resumeKey  String?
   updatedAt  DateTime @updatedAt
 }
 
@@ -758,4 +761,16 @@ model JobApplication {
 
   @@unique([jobId, seekerId])
   @@index([seekerId])
+}
+
+model JobReport {
+  id         String   @id @default(cuid())
+  jobId      String
+  job        Job      @relation(fields: [jobId], references: [id])
+  reporterId String
+  reporter   User     @relation(fields: [reporterId], references: [id])
+  reason     String
+  createdAt  DateTime @default(now())
+
+  @@unique([jobId, reporterId])
 }

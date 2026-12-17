@@ -367,6 +367,8 @@ def main() -> None:
         n = n.replace('href="/#contact"', 'href="/contact"')
         if 'href="/freelancers"' not in n.split('<main')[0]:
             n = re.sub(r'(<a href="/digital-store"[^>]*>Digital Store</a>)', r'\1<a href="/freelancers">Freelancers</a>', n, count=1)
+        if 'href="/jobs"' not in n.split('<main')[0]:
+            n = n.replace('<a href="/freelancers">Freelancers</a>', '<a href="/freelancers">Freelancers</a><a href="/jobs">Jobs</a>', 1)
         _hd, _sep, _rest = n.partition('<main')
         _hd2 = re.sub(r'<a href="/developers"[^>]*>Developers</a>', '', _hd, count=1) if '<nav' in _hd or 'anx-links' in _hd else _hd
         n = _hd2 + _sep + _rest
