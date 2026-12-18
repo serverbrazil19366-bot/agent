@@ -44,7 +44,7 @@ export async function submitProject(fd: FormData) {
   });
   try { await signAgreement({ userId: user?.id ?? `guest:${d.email}`, guest: { name: d.name, email: d.email }, audience: "client", signedName: String(fd.get("signedName") || d.name).trim().slice(0, 80), ip, refType: "Project", refId: p.id, extra: [{ label: "Project", value: `${ref}: ${d.title}` }, { label: "Category", value: d.category }] }); } catch (e) { console.error("agreement pdf failed", (e as Error).message); }
   await sendEmail(d.email, `We received your project ${ref}`, `Hi ${d.name},\n\nWe received "${d.title}". Reference: ${ref}.\nTrack it: ${process.env.SITE_URL}/projects/track?ref=${ref}\n\nOur team will review it and get back to you.`);
-  await sendEmail(process.env.ADMIN_NOTIFY_EMAIL || "info.astranexora@gmail.com", `New project ${ref}`, `${d.title}\n${d.name} <${d.email}>\n${d.category}\n\n${d.description}`);
+  await sendEmail(process.env.ADMIN_NOTIFY_EMAIL || "astranexora.connect@gmail.com", `New project ${ref}`, `${d.title}\n${d.name} <${d.email}>\n${d.category}\n\n${d.description}`);
   redirect(`/projects/submitted?ref=${p.ref}`);
 }
 

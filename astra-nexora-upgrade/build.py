@@ -22,7 +22,7 @@ OUT = os.path.join(ROOT, "site")
 
 SITE_URL = "https://www.astranexora.com"      # placeholder: change when the domain is final
 FORM_ENDPOINT = os.environ.get("FORM_ENDPOINT", "")
-EMAIL = "info.astranexora@gmail.com"
+EMAIL = "astranexora.connect@gmail.com"
 WHATSAPP = "918838417707"
 LINKEDIN = "https://www.linkedin.com/company/astra-nexora/"
 LEADREACH_URL = "https://leadreach-46-202-164-123.sslip.io/"

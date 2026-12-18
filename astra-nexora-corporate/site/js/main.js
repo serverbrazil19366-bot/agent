@@ -9,7 +9,7 @@
        See README.md → "Contact form". */
     var FORM_ENDPOINT = "";
     var WHATSAPP = "918838417707";
-    var EMAIL = "info.astranexora@gmail.com";
+    var EMAIL = "astranexora.connect@gmail.com";
 
     var doc = document.documentElement;
     doc.classList.add("js");

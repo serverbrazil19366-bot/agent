@@ -25,7 +25,7 @@ export default async function Invoice({ params }: { params: Promise<{ kind: stri
   return (<section className="section"><div className="wrap" style={{ maxWidth: 760 }}>
     <p><button type="button" className="btn ghost small" id="print-inv">Print or save as PDF</button></p>
     <h1>Invoice {number}</h1>
-    <p><b>{COMPANY}</b><br />{addr ?? "Ramanathapuram, Tamil Nadu, India"}<br />info.astranexora@gmail.com{gst ? <><br />GSTIN {gst}</> : null}</p>
+    <p><b>{COMPANY}</b><br />{addr ?? "Ramanathapuram, Tamil Nadu, India"}<br />astranexora.connect@gmail.com{gst ? <><br />GSTIN {gst}</> : null}</p>
     <p>Billed to: <b>{buyer}</b> ({email})<br />Date: {date.toLocaleDateString("en-IN")} · Status: Paid</p>
     <table className="table" style={{ width: "100%" }}><thead><tr><th>Description</th><th style={{ textAlign: "right" }}>Amount</th></tr></thead><tbody>
       {lines.map((l, i) => <tr key={i}><td>{l.d}</td><td style={{ textAlign: "right" }}>{rs(l.a)}</td></tr>)}

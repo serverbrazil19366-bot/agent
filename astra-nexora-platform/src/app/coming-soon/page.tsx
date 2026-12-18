@@ -97,7 +97,7 @@ export default function ComingSoon() {
     <section className="cs-sec"><div className="wrap"><div className="cs-cta">
       <h2>Have a project or a question today?</h2>
       <p>You do not need to wait. Write to us and a person will reply.</p>
-      <div className="cs-links" style={{ justifyContent: "center" }}><a href="mailto:info.astranexora@gmail.com">info.astranexora@gmail.com</a><Link href="/contact">Contact page</Link></div>
+      <div className="cs-links" style={{ justifyContent: "center" }}><a href="mailto:astranexora.connect@gmail.com">astranexora.connect@gmail.com</a><Link href="/contact">Contact page</Link></div>
     </div></div></section>
 
     <script dangerouslySetInnerHTML={{ __html: `document.getElementById('notify').addEventListener('submit',async function(e){e.preventDefault();var m=document.getElementById('notify-msg');try{var r=await fetch('/api/forms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({_form:'newsletterForm',email:this.email.value})});m.textContent=r.ok?'Thank you. We will email you once, when we open.':'Please check the email address and try again.';if(r.ok)this.reset()}catch(x){m.textContent='Could not send. Please try again.'}})` }} />

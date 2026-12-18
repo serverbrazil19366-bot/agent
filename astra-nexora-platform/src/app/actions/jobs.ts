@@ -18,7 +18,7 @@ export async function postJob(fd: FormData) {
   if (!p.success) redirect("/jobs/post?error=" + enc(p.error.issues[0].message));
   if (!fd.get("consent")) redirect("/jobs/post?error=" + enc("Please confirm the posting rules."));
   const d = p.data;
-  if ((await freePostingsLeft(u.id)) < 1) redirect("/jobs/post?error=" + enc(`Your free postings are used. Paid postings (Rs ${PRICE_JOB} for a job, Rs ${PRICE_INTERNSHIP} for an internship, 30 days) open very soon. Write to info.astranexora@gmail.com to be told when.`));
+  if ((await freePostingsLeft(u.id)) < 1) redirect("/jobs/post?error=" + enc(`Your free postings are used. Paid postings (Rs ${PRICE_JOB} for a job, Rs ${PRICE_INTERNSHIP} for an internship, 30 days) open very soon. Write to astranexora.connect@gmail.com to be told when.`));
   const v = await verifyJob(d);
   const now = new Date();
   const job = await db.job.create({ data: {

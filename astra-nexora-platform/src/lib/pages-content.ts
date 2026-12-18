@@ -48,7 +48,7 @@ export const POLICIES: Record<string, { title: string; sections: [string, string
     ["Status", "This is a working draft and has not been reviewed by a lawyer. It will be replaced by the final policy before online payments open."],
     ["Digital products", "Paid checkout is not open yet. Final rules on refunds for digital downloads will be published before sales begin."],
     ["Services and projects", "Refunds for services depend on the written proposal agreed for each project. Scope, milestones and any refundable portion are stated in that proposal."],
-    ["Contact", "For any billing question write to info.astranexora@gmail.com."]] },
+    ["Contact", "For any billing question write to astranexora.connect@gmail.com."]] },
   "seller-policy": { title: "Seller Policy", sections: [
     ["Status", "Draft pending legal review. Applying to sell means you agree to follow the final version when published."],
     ["Eligibility", "You must own or have the right to distribute everything you list. Listings must be accurate and must not be misleading, unlawful or infringing."],

@@ -7,7 +7,7 @@ let transport: ReturnType<typeof nodemailer.createTransport> | null = null;
 export default async function smtpSend(to: string, subject: string, text: string, attachments?: { filename: string; content: Buffer }[]) {
   try {
     transport ??= nodemailer.createTransport(process.env.SMTP_URL!);
-    await transport.sendMail({ from: process.env.MAIL_FROM || "Astra Nexora <info.astranexora@gmail.com>", to, subject, text, attachments });
+    await transport.sendMail({ from: process.env.MAIL_FROM || "Astra Nexora <astranexora.connect@gmail.com>", to, subject, text, attachments });
     return { delivered: true as const };
   } catch (e) {
     console.error("smtp failed", (e as Error).message);

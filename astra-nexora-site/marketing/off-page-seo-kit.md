@@ -9,7 +9,7 @@ Use the same name, website and description everywhere. Consistency is what Googl
 - **Website:** https://astranexora.netlify.app/
 - **Founder:** S. Saktheeswaran (Sakthi), portfolio https://saktheeswaran.netlify.app/
 - **Area:** Tamil Nadu, serving businesses across India
-- **Email:** info.astranexora@gmail.com
+- **Email:** astranexora.connect@gmail.com
 - **Phone / WhatsApp:** add the number you use for the business (same everywhere)
 - **Founded:** 2025
 

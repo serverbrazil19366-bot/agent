@@ -26,7 +26,7 @@ OUT = os.path.join(ROOT, "site")
 
 # Replace with the real domain before going live (used for canonical URLs, Open Graph and the sitemap).
 SITE_URL = os.environ.get("SITE_URL", "https://www.astranexora.com/")
-EMAIL = "info.astranexora@gmail.com"
+EMAIL = "astranexora.connect@gmail.com"
 WA = "https://wa.me/918838417707"
 LOCATION = "Ramanathapuram, Tamil Nadu, India"
 SOCIAL = [

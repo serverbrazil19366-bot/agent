@@ -45,7 +45,7 @@ export async function POST(req: Request) {
   const name = d.fullName ?? d.ownerName ?? d.name; const mail = d.email ?? d.ownerEmail;
   const body = Object.entries(d).filter(([, v]) => v).map(([k, v]) => `${label[k] ?? k}: ${v}`).join("\n");
   await db.contactMessage.create({ data: { name, email: mail, phone: d.phone || null, topic: id === "enquiryForm" ? `Page enquiry: ${d.service || d.page || "website"}`.slice(0, 120) : TOPIC[id], source: id, message: body.slice(0, 8000) } });
-  const to = process.env.ADMIN_NOTIFY_EMAIL || "info.astranexora@gmail.com";
+  const to = process.env.ADMIN_NOTIFY_EMAIL || "astranexora.connect@gmail.com";
   await sendEmail(to, `[Astra Nexora] ${id === "enquiryForm" ? `Enquiry: ${d.service || d.page}` : TOPIC[id]} from ${name}`, body);
   return NextResponse.json({ ok: true });
 }

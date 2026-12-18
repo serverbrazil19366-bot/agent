@@ -27,7 +27,7 @@ export async function Header() {
 export function Footer() {
   return (
     <footer className="footer"><div className="wrap cols">
-      <div><strong style={{ color: "#fff" }}>Astra Nexora</strong><p style={{ color: "#b7c4dc" }}>Ramanathapuram, Tamil Nadu, India<br />info.astranexora@gmail.com</p></div>
+      <div><strong style={{ color: "#fff" }}>Astra Nexora</strong><p style={{ color: "#b7c4dc" }}>Ramanathapuram, Tamil Nadu, India<br />astranexora.connect@gmail.com</p></div>
       <div><p><Link href="/freelancers">Freelancers</Link><br /><Link href="/projects/submit">Submit a project</Link><br /><Link href="/projects/track">Track a project</Link></p></div>
       <div><p style={{ color: "#b7c4dc" }}>Marketplace and Digital Store: planned, not open yet.</p></div>
     </div></footer>

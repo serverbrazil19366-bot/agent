@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var EMAIL = "info.astranexora@gmail.com", WA = "918838417707";
+  var EMAIL = "astranexora.connect@gmail.com", WA = "918838417707";
 
   var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
 

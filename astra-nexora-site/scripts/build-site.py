@@ -25,7 +25,7 @@ from content import HOME, PROJECTS, SERVICES  # noqa: E402
 
 SITE = "https://astranexora.netlify.app/"
 WA = "https://wa.me/918838417707"
-EMAIL = "info.astranexora@gmail.com"
+EMAIL = "astranexora.connect@gmail.com"
 SOCIAL = [
     ("Instagram", "https://www.instagram.com/astranexora2025/"),
     ("LinkedIn", "https://www.linkedin.com/company/astra-nexora/"),
@@ -1062,7 +1062,7 @@ ABOUT_FAQS = [
     ("What does Astra Nexora's tagline mean?",
      "The tagline is 'Next Era in Digital Marketing': marketing planned as one connected system of strategy, website, search, content, ads and automation, measured on the enquiries it brings in."),
     ("How do I contact Astra Nexora?",
-     "Chat on WhatsApp using the button on this site, or email info.astranexora@gmail.com."),
+     "Chat on WhatsApp using the button on this site, or email astranexora.connect@gmail.com."),
 ]
 
 

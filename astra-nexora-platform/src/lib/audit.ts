@@ -10,7 +10,7 @@ export async function audit(actorId: string | null, action: string, entity: stri
 export async function notifyAdmins(title: string, body: string, href: string) {
   const admins = await db.userRole.findMany({ where: { role: "ADMIN" }, select: { userId: true } });
   if (admins.length) await db.notification.createMany({ data: admins.map((a) => ({ userId: a.userId, title, body, href })) });
-  try { await sendEmail(process.env.ADMIN_NOTIFY_EMAIL || "info.astranexora@gmail.com", `[Admin] ${title}`, `${body}\n\n${process.env.SITE_URL || ""}${href}`); } catch { /* best effort */ }
+  try { await sendEmail(process.env.ADMIN_NOTIFY_EMAIL || "astranexora.connect@gmail.com", `[Admin] ${title}`, `${body}\n\n${process.env.SITE_URL || ""}${href}`); } catch { /* best effort */ }
 }
 
 /** Bell notification plus an email to the same person (best effort, never blocks the action). */
