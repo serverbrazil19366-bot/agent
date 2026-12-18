@@ -60,6 +60,6 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         {sites.map((x) => <tr key={x.id}><td>{x.plan}</td><td>{x.customDomain || x.subdomain || "n/a"}</td><td><span className="tag">{x.hostingStatus}</span></td><td>{x.renewsAt?.toLocaleDateString("en-IN") ?? "n/a"}</td></tr>)}
       </tbody></table></>)}
     <h2 style={{ marginTop: 32 }}>Notifications</h2>
-    {notes.length === 0 ? <div className="empty">Nothing yet. Updates about your orders and projects will show here.</div> : <ul>{notes.map((n) => <li key={n.id}><strong>{n.title}</strong> {n.body}</li>)}</ul>}
+    {notes.length === 0 ? <div className="empty">Nothing yet. Updates about your orders and projects will show here.</div> : <ul className="notes">{notes.map((n) => <li key={n.id} className={n.readAt ? "" : "unread"}><strong>{n.title}</strong><span>{n.body}</span><small>{n.createdAt.toLocaleDateString("en-IN")}</small></li>)}</ul>}
   </div></section></>);
 }

@@ -389,6 +389,7 @@ def main() -> None:
     prune()
     polish()
     build_search_index()
+    import unify_footer; unify_footer.unify(PLATFORM)
     print(f"built {len(PAGES)} pages + {len(urls)} sub-pages -> {OUT}")
 
 main()
