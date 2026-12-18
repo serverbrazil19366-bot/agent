@@ -15,6 +15,6 @@ export async function POST(req: Request) {
     const existing = await db.payment.findFirst({ where: so ? { serviceOrderId: so.id, status: "CREATED" } : { orderId: o!.id, status: "CREATED" } });
     const ro = existing ? { id: existing.providerOrderId, amount: existing.amountMinor, currency: existing.currency } : await createRazorpayOrder(t.totalMinor, t.number, t.currency);
     if (!existing) await db.payment.create({ data: { ...(so ? { serviceOrderId: so.id } : { orderId: o!.id }), providerOrderId: ro.id, amountMinor: t.totalMinor, currency: t.currency } });
-    return NextResponse.json({ key: razorpayKeyId(), orderId: ro.id, amount: ro.amount, currency: ro.currency, name: "Astra Nexora", description: `Order ${t.number}`, prefill: { name: u.name, email: u.email } });
+    return NextResponse.json({ key: razorpayKeyId(), orderId: ro.id, amount: ro.amount, currency: ro.currency, name: "Astra Nexora", image: `${process.env.SITE_URL || "https://astranexora.in"}/logo.webp`, description: `Order ${t.number}`, prefill: { name: u.name, email: u.email } });
   } catch { return NextResponse.json({ error: "Could not start payment. Please try again." }, { status: 502 }); }
 }

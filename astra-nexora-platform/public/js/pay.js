@@ -8,7 +8,7 @@
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Payment failed to start"); return j; }); })
       .then(function (o) {
         load(function () {
-          var rz = new window.Razorpay({ key: o.key, amount: o.amount, currency: o.currency, name: o.name, description: o.description, order_id: o.orderId, prefill: o.prefill, theme: { color: "#075BFF" },
+          var rz = new window.Razorpay({ key: o.key, amount: o.amount, currency: o.currency, name: o.name, image: o.image, description: o.description, order_id: o.orderId, prefill: o.prefill, theme: { color: "#075BFF" },
             handler: function (res) {
               fetch("/api/pay/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(res) })
                 .then(function (r) { if (!r.ok) throw new Error(); location.href = (b.dataset.service ? "/service-orders" : "/orders") + "?ok=" + encodeURIComponent("Payment received. Your download is ready."); })
