@@ -114,3 +114,16 @@ export async function reportJob(fd: FormData) {
   await notifyAdmins("Job posting reported", `${job.title} at ${job.company}: ${reason}`, "/admin/jobs");
   redirect(`/jobs/${slug}?ok=` + enc("Thank you. Our team will look at this posting."));
 }
+
+export async function toggleSaveJob(fd: FormData) {
+  const slug = String(fd.get("slug") || "");
+  const back = String(fd.get("back") || "") === "saved" ? "/jobs/saved" : `/jobs/${slug}`;
+  const u = await requireUser(`/jobs/${slug}`);
+  const job = await db.job.findUnique({ where: { slug } });
+  if (!job) redirect("/jobs");
+  const key = { userId_jobId: { userId: u.id, jobId: job.id } };
+  if (await db.savedJob.findUnique({ where: key })) await db.savedJob.delete({ where: key });
+  else if (rateLimit(`jobsave:${u.id}`, 100, 24 * 60 * 60_000)) await db.savedJob.create({ data: { userId: u.id, jobId: job.id } });
+  revalidatePath("/jobs/saved");
+  redirect(back);
+}

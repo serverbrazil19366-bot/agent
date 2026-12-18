@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
-import { applyToJob, reportJob } from "../../actions/jobs";
+import { applyToJob, reportJob, toggleSaveJob } from "../../actions/jobs";
 import { Flash } from "@/components/Shell";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +20,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
   const j = await load(slug); if (!j) notFound();
   const u = await getUser();
   const applied = u ? !!(await db.jobApplication.findUnique({ where: { jobId_seekerId: { jobId: j.id, seekerId: u.id } } })) : false;
+  const saved = u ? !!(await db.savedJob.findUnique({ where: { userId_jobId: { userId: u.id, jobId: j.id } } })) : false;
   const base = process.env.SITE_URL || "";
   const ld = { "@context": "https://schema.org", "@type": "JobPosting", title: j.title, description: j.description, datePosted: j.postedAt?.toISOString(), validThrough: j.expiresAt?.toISOString(),
     employmentType: j.kind === "INTERNSHIP" ? "INTERN" : "FULL_TIME", hiringOrganization: { "@type": "Organization", name: j.company, ...(j.companyUrl ? { sameAs: j.companyUrl } : {}) },
@@ -30,6 +31,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
     <span className="tag">{j.kind === "INTERNSHIP" ? "Internship" : "Job"}{j.remote ? " · Remote" : ""}</span>
     <h1 style={{ marginTop: 10 }}>{j.title}</h1>
     <p className="lead">{j.company} · {j.location}{j.salary ? ` · ${j.salary}` : ""}</p>
+    {u && <form action={toggleSaveJob}><input type="hidden" name="slug" value={j.slug} /><button className="btn ghost" type="submit">{saved ? "Saved ✓ (click to remove)" : "Save this job"}</button></form>}
     <h2>About the role</h2><p style={{ whiteSpace: "pre-wrap" }}>{j.description}</p>
     {j.requirements && <><h2>Requirements</h2><p style={{ whiteSpace: "pre-wrap" }}>{j.requirements}</p></>}
     <h2>Apply</h2><Flash error={sp.error} ok={sp.ok} />

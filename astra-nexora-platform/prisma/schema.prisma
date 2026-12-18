@@ -130,6 +130,7 @@ model User {
   jobProfile        JobSeekerProfile?
   jobApplications   JobApplication[]
   jobReports        JobReport[]
+  savedJobs         SavedJob[]
 }
 
 model UserRole {
@@ -729,6 +730,7 @@ model Job {
   createdAt    DateTime  @default(now())
   applications JobApplication[]
   reports      JobReport[]
+  saved        SavedJob[]
 
   @@index([status, createdAt])
   @@index([employerId])
@@ -773,4 +775,16 @@ model JobReport {
   createdAt  DateTime @default(now())
 
   @@unique([jobId, reporterId])
+}
+
+model SavedJob {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, jobId])
+  @@index([userId, createdAt])
 }
