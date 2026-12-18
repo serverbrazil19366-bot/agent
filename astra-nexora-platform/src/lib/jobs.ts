@@ -55,3 +55,13 @@ export async function uniqueJobSlug(title: string, company: string) {
   }
   return `${base}-${Date.now().toString(36)}`;
 }
+
+/** Which side of the job board a signed-in person is on, from what they have done: posted openings = employer, profile or applications = job seeker. */
+export async function jobMode(userId?: string | null): Promise<"guest" | "new" | "employer" | "seeker"> {
+  if (!userId) return "guest";
+  const [posted, profile, applied] = await Promise.all([
+    db.job.count({ where: { employerId: userId } }), db.jobSeekerProfile.count({ where: { userId } }), db.jobApplication.count({ where: { seekerId: userId } }),
+  ]);
+  if (profile || applied) return "seeker";
+  return posted ? "employer" : "new";
+}

@@ -9,8 +9,15 @@ import { requireUser, requireRole } from "@/lib/auth";
 import { csv, freelancerSchema, slugify } from "@/lib/validators";
 import { RESERVED } from "@/lib/portfolio";
 import { audit } from "@/lib/audit";
+import { saveFile, IMAGE_TYPES } from "@/lib/storage";
 
 const enc = encodeURIComponent;
+async function saveImg(f: FormDataEntryValue | null, maxMb: number, label: string): Promise<string | null> {
+  if (!(f instanceof File) || f.size === 0) return null;
+  const ext = IMAGE_TYPES[f.type];
+  if (!ext || f.size > maxMb * 1024 * 1024) redirect("/become-a-freelancer?error=" + enc(`${label}: PNG, JPG or WebP, up to ${maxMb} MB.`));
+  return saveFile(Buffer.from(await f.arrayBuffer()), ext);
+}
 
 export async function applyFreelancer(fd: FormData) {
   const user = await requireUser("/become-a-freelancer");
@@ -21,16 +28,22 @@ export async function applyFreelancer(fd: FormData) {
   const before = await db.user.findUnique({ where: { id: user.id }, select: { phone: true } });
   await db.user.update({ where: { id: user.id }, data: { phone: newPhone, ...(before?.phone !== newPhone ? { phoneVerifiedAt: null } : {}) } });
   const existing = await db.freelancerProfile.findUnique({ where: { userId: user.id } });
+  const photo = await saveImg(fd.get("photo"), 3, "Profile photo");
+  const cover = await saveImg(fd.get("cover"), 4, "Banner image");
+  if (d.displayName !== user.name) await db.user.update({ where: { id: user.id }, data: { name: d.displayName } });
+  const prevLinks = ((await db.freelancerProfile.findUnique({ where: { userId: user.id }, select: { links: true } }))?.links ?? {}) as Record<string, string | null>;
+  const wa = String(fd.get("whatsapp") || "").replace(/[^\d+]/g, "");
   const data = {
+    ...(photo ? { photoKey: photo } : {}), ...(cover ? { coverKey: cover } : {}),
     headline: d.headline, category: d.category, about: d.about, skills: csv(d.skills), services: csv(d.services),
     experienceYears: d.experienceYears, pricingType: d.pricingType, rateMinor: d.rate ? d.rate * 100 : null,
-    location: d.location || null, links: { portfolio: d.portfolioUrl || null, linkedin: d.linkedin || null },
+    location: d.location || null, links: { ...prevLinks, portfolio: d.portfolioUrl || null, linkedin: d.linkedin || null, instagram: d.instagram || null, github: d.github || null, behance: d.behance || null, youtube: d.youtube || null, whatsapp: wa || null },
   };
   if (existing) {
     await db.freelancerProfile.update({ where: { id: existing.id }, data: { ...data, status: existing.status === "APPROVED" ? "APPROVED" : "PENDING" } });
   } else {
-    let slug = slugify(user.name); if (RESERVED.includes(slug) || slug.length < 3) slug += "-pro"; let n = 1;
-    while (await db.freelancerProfile.findUnique({ where: { slug } })) slug = `${slugify(user.name)}-${++n}`;
+    let slug = slugify(d.displayName); if (RESERVED.includes(slug) || slug.length < 3) slug += "-pro"; let n = 1;
+    while (await db.freelancerProfile.findUnique({ where: { slug } })) slug = `${slugify(d.displayName)}-${++n}`;
     await db.freelancerProfile.create({ data: { ...data, userId: user.id, slug } });
     await db.userRole.upsert({ where: { userId_role: { userId: user.id, role: "FREELANCER" } }, update: {}, create: { userId: user.id, role: "FREELANCER" } });
   }

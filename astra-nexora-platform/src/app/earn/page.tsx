@@ -11,10 +11,18 @@ export default async function Earn() {
     ["Get a client through us", "Clients also send project requests to us. We match them with freelancers who have a complete portfolio and good reviews. Client contact details are shared with you once the client has paid.", "Complete portfolios come first", "/freelancers", "See the directory"],
     ["Advertise your business", "Put your brand in front of people who visit the Marketplace, Digital Store and Insights.", "Simple placements", "/advertise", "See options"],
   ];
-  return (<section className="section"><div className="wrap" style={{ maxWidth: 980 }}>
-    <h1>Ways to earn here</h1>
-    <p className="lead">Pick one or use all of them. Everything starts with a free account.</p>
-    <div className="grid g2" style={{ marginTop: 22 }}>{ways.map(([t, d, fee, href, cta]) => <div className="card" key={t}><h3>{t}</h3><p>{d}</p><p><span className="tag">{fee}</span></p><p><Link className="btn" href={href}>{cta}</Link></p></div>)}</div>
-    <p className="muted" style={{ marginTop: 22 }}>We never promise income. What you earn depends on your work, your price and your reviews. Payouts are recorded by our team after each paid order.</p>
-  </div></section>);
+  const steps = [["Create a free account", "Sign up with your email. No fee to join."], ["Set up what you offer", "A freelancer portfolio, a template, a tool or a service package."], ["Our team reviews it", "We check every profile and listing before it goes live."], ["Get paid safely", "The client pays first and the money is held. You are paid after the work or download is confirmed."]];
+  return (<>
+    <section className="ehero"><div className="wrap" style={{ maxWidth: 980 }}>
+      <span className="tag">Earn with Astra Nexora</span>
+      <h1>Ways to earn here</h1>
+      <p className="lead">Offer your skills, sell what you build, or get clients through us. Pick one or use all of them. Everything starts with a free account.</p>
+      <p className="row"><Link className="btn" href="/become-a-freelancer">Join as a freelancer</Link><Link className="btn ghost" href="/sell">Start selling</Link></p>
+    </div></section>
+    <section className="section"><div className="wrap" style={{ maxWidth: 980 }}>
+      <div className="grid g2">{ways.map(([t, d, fee, href, cta], i) => <div className="card eway" key={t}><span className="enum">{i + 1}</span><h3>{t}</h3><p>{d}</p><p><span className="tag">{fee}</span></p><p><Link className="btn" href={href}>{cta}</Link></p></div>)}</div>
+      <h2 style={{ marginTop: 44 }}>How it works</h2>
+      <div className="grid g2" style={{ marginTop: 14 }}>{steps.map(([t, d], i) => <div className="estep" key={t}><span>{i + 1}</span><div><strong>{t}</strong><p>{d}</p></div></div>)}</div>
+      <p className="muted" style={{ marginTop: 28 }}>We never promise income. What you earn depends on your work, your price and your reviews. Payouts are recorded by our team after each paid order.</p>
+    </div></section></>);
 }

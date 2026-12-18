@@ -42,6 +42,11 @@ export const freelancerSchema = z.object({
   location: z.string().trim().max(80).optional().or(z.literal("")),
   portfolioUrl: z.string().trim().url().max(300).optional().or(z.literal("")),
   linkedin: z.string().trim().url().max(300).optional().or(z.literal("")),
+  instagram: z.string().trim().url().max(300).optional().or(z.literal("")),
+  github: z.string().trim().url().max(300).optional().or(z.literal("")),
+  behance: z.string().trim().url().max(300).optional().or(z.literal("")),
+  youtube: z.string().trim().url().max(300).optional().or(z.literal("")),
+  displayName: z.string().trim().min(2, "Enter your name").max(80),
   phone: z.string().trim().regex(/^\+?[0-9][0-9 \-]{8,16}$/, "Enter your mobile or WhatsApp number, for example 98765 43210"),
   consent: z.literal("on", { message: "Please accept the freelancer terms to continue" }),
 });

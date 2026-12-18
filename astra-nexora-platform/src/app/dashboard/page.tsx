@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { STATUS_LABEL } from "@/lib/project-flow";
 import { Flash } from "@/components/Shell";
 import { submitReview } from "../actions/reviews";
+import { jobMode } from "@/lib/jobs";
 
 export const metadata = { title: "Dashboard", robots: { index: false } };
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ welcome?: string; ok?: string; error?: string }> }) {
@@ -18,6 +19,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     db.project.findMany({ where: { OR: [{ customerId: u.id }, { contactEmail: u.email.toLowerCase() }] }, orderBy: { createdAt: "desc" } }),
     db.notification.findMany({ where: { userId: u.id }, orderBy: { createdAt: "desc" }, take: 10 }),
   ]);
+  const mode = await jobMode(u.id);
+  const [appCount, postCount, isFl] = await Promise.all([db.jobApplication.count({ where: { seekerId: u.id } }), db.job.count({ where: { employerId: u.id } }), db.freelancerProfile.count({ where: { userId: u.id } })]);
   const orderCount = await db.order.count({ where: { userId: u.id, status: "PAID" } });
   const unread = notes.filter((n) => !n.readAt).length;
   const open = projects.filter((p) => p.status !== "COMPLETED").length;
@@ -34,6 +37,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <Link href="/orders"><b>My purchases</b><span>Orders and downloads</span></Link>
       <Link href="/sell"><b>Sell on Astra Nexora</b><span>List your tool or resource</span></Link>
       <Link href="/become-a-freelancer"><b>Freelancer profile</b><span>Join the developer network</span></Link>
+      {isFl > 0 && <Link href="/freelancer"><b>Freelancer dashboard</b><span>Orders, portfolio and reviews</span></Link>}
+      {(mode === "seeker" || mode === "new") && <Link href="/jobs"><b>Find jobs and internships</b><span>{appCount ? `${appCount} application${appCount === 1 ? "" : "s"} so far` : "Apply for free"}</span></Link>}
+      {mode === "seeker" && <Link href="/jobs/applications"><b>My applications</b><span>Track every opening you applied to</span></Link>}
+      {mode === "employer" && <Link href="/jobs/mine"><b>My job postings</b><span>{postCount} posting{postCount === 1 ? "" : "s"} and their applicants</span></Link>}
+      {mode !== "seeker" && <Link href="/jobs/post"><b>Post a job or internship</b><span>Hire through Astra Nexora</span></Link>}
     </div>
     <h2>My projects</h2>
     {projects.length === 0 ? <div className="empty"><b>No projects yet</b>Tell us what you need built and track it here. <Link href="/projects/submit">Submit a project</Link></div> : (

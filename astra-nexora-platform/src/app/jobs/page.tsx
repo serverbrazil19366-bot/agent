@@ -2,6 +2,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
 import { toggleSaveJob } from "../actions/jobs";
+import { jobMode } from "@/lib/jobs";
 
 export const metadata = { title: "Jobs and internships", description: "Jobs and internships from employers verified on Astra Nexora. Applying is free." };
 export const dynamic = "force-dynamic";
@@ -32,6 +33,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<SP>
     db.job.findMany({ where, orderBy: sp.sort === "old" ? { postedAt: "asc" } : { postedAt: "desc" }, take: 40 }),
     db.job.count({ where }), getUser(),
   ]);
+  const mode = await jobMode(u?.id);
   const sel = jobs.find((j) => j.slug === sp.sel) || jobs[0];
   const saved = u && sel ? !!(await db.savedJob.findUnique({ where: { userId_jobId: { userId: u.id, jobId: sel.id } } })) : false;
   const applied = u && sel ? !!(await db.jobApplication.findUnique({ where: { jobId_seekerId: { jobId: sel.id, seekerId: u.id } } })) : false;
@@ -62,7 +64,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<SP>
       <div className="jbar">
         <strong>{total} {total === 1 ? "opening" : "openings"}</strong>
         <span className="muted">Applying is always free. Employers are checked before a posting goes live.</span>
-        <span className="jlinks"><Link href="/jobs/saved">Saved jobs</Link><Link href="/jobs/applications">My applications</Link><Link href="/jobs/profile">My job profile</Link><Link className="btn small" href="/jobs/post">Post a job</Link></span>
+        <span className="jlinks">{(mode === "seeker" || mode === "new") && <><Link href="/jobs/saved">Saved jobs</Link><Link href="/jobs/applications">My applications</Link><Link href="/jobs/profile">My job profile</Link></>}{mode === "employer" && <Link href="/jobs/mine">My postings</Link>}{mode !== "seeker" && <Link className="btn small" href="/jobs/post">Post a job</Link>}{mode === "guest" && <Link href="/login?next=/jobs">Sign in</Link>}</span>
       </div>
       {jobs.length === 0 ? <div className="card" style={{ marginTop: 16 }}><h3>No openings match right now</h3><p>Try fewer words or a wider place, or <Link href="/jobs">clear the search</Link>. Employers: <Link href="/jobs/post">post an opening</Link> for free.</p></div> :
       <div className="jsplit">
@@ -84,8 +86,9 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<SP>
           <div className="jloc">{sel.location}{sel.remote ? " · Remote" : ""}</div>
           <div className="jmeta">{sel.salary && <span className="jsal">{sel.salary}</span>}<span className="jtype">{sel.kind === "INTERNSHIP" ? "Internship" : "Job"}</span></div>
           <div className="jactions">
-            {applied ? <Link className="btn ghost" href="/jobs/applications">Applied ✓ Track it</Link> : <Link className="btn" href={`/jobs/${sel.slug}#apply`}>Apply now</Link>}
-            {u ? <form action={toggleSaveJob}><input type="hidden" name="slug" value={sel.slug} /><button className="btn ghost" type="submit">{saved ? "Saved ✓" : "Save"}</button></form> : <Link className="btn ghost" href={`/login?next=${encodeURIComponent(keep({ sel: sel.slug }))}`}>Sign in to save</Link>}
+            {mode === "employer" ? <Link className="btn ghost" href="/jobs/mine">Manage my postings</Link> : <>
+              {applied ? <Link className="btn ghost" href="/jobs/applications">Applied ✓ Track it</Link> : <Link className="btn" href={`/jobs/${sel.slug}#apply`}>Apply now</Link>}
+              {u ? <form action={toggleSaveJob}><input type="hidden" name="slug" value={sel.slug} /><button className="btn ghost" type="submit">{saved ? "Saved ✓" : "Save"}</button></form> : <Link className="btn ghost" href={`/login?next=${encodeURIComponent(keep({ sel: sel.slug }))}`}>Sign in to save</Link>}</>}
             <Link className="jfull" href={`/jobs/${sel.slug}`}>Open full page ↗</Link>
           </div>
           <h4>Job details</h4>

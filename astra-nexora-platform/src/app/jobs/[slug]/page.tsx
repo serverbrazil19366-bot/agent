@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
 import { applyToJob, reportJob, toggleSaveJob } from "../../actions/jobs";
 import { Flash } from "@/components/Shell";
+import { jobMode } from "@/lib/jobs";
 
 export const dynamic = "force-dynamic";
 async function load(slug: string) {
@@ -19,6 +20,8 @@ export default async function JobPage({ params, searchParams }: { params: Promis
   const { slug } = await params; const sp = await searchParams;
   const j = await load(slug); if (!j) notFound();
   const u = await getUser();
+  const mode = await jobMode(u?.id);
+  const own = !!u && j.employerId === u.id;
   const applied = u ? !!(await db.jobApplication.findUnique({ where: { jobId_seekerId: { jobId: j.id, seekerId: u.id } } })) : false;
   const saved = u ? !!(await db.savedJob.findUnique({ where: { userId_jobId: { userId: u.id, jobId: j.id } } })) : false;
   const base = process.env.SITE_URL || "";
@@ -31,11 +34,13 @@ export default async function JobPage({ params, searchParams }: { params: Promis
     <span className="tag">{j.kind === "INTERNSHIP" ? "Internship" : "Job"}{j.remote ? " · Remote" : ""}</span>
     <h1 style={{ marginTop: 10 }}>{j.title}</h1>
     <p className="lead">{j.company} · {j.location}{j.salary ? ` · ${j.salary}` : ""}</p>
-    {u && <form action={toggleSaveJob}><input type="hidden" name="slug" value={j.slug} /><button className="btn ghost" type="submit">{saved ? "Saved ✓ (click to remove)" : "Save this job"}</button></form>}
+    {u && mode !== "employer" && <form action={toggleSaveJob}><input type="hidden" name="slug" value={j.slug} /><button className="btn ghost" type="submit">{saved ? "Saved ✓ (click to remove)" : "Save this job"}</button></form>}
     <h2>About the role</h2><p style={{ whiteSpace: "pre-wrap" }}>{j.description}</p>
     {j.requirements && <><h2>Requirements</h2><p style={{ whiteSpace: "pre-wrap" }}>{j.requirements}</p></>}
     <h2 id="apply">Apply</h2><Flash error={sp.error} ok={sp.ok} />
-    {applied ? <p>You have applied to this opening. Track it in <Link href="/jobs/applications">My applications</Link>.</p>
+    {own ? <p>This is your posting. Manage it in <Link href="/jobs/mine">My postings</Link>.</p>
+      : mode === "employer" ? <p>You are signed in as an employer, so applying is turned off. Manage your openings in <Link href="/jobs/mine">My postings</Link>, or <Link href="/jobs/profile">create a job profile</Link> if you also want to apply for jobs.</p>
+      : applied ? <p>You have applied to this opening. Track it in <Link href="/jobs/applications">My applications</Link>.</p>
       : !u ? <p><Link className="btn" href={`/login?next=${encodeURIComponent(`/jobs/${j.slug}`)}`}>Sign in to apply</Link> It is free. You need a short job profile.</p>
       : <form className="stack" action={applyToJob}><input type="hidden" name="slug" value={j.slug} />
         <label>Message to the employer (optional)<textarea name="message" maxLength={1500} /></label>
