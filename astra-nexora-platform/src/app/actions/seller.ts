@@ -127,3 +127,32 @@ export async function adminCreateTestProduct() {
   await audit(a.id, "product.test-create", "Product", slug);
   redirect("/admin/products?ok=" + enc("Rs 1 test product created. Buy it from /p/" + slug + " with your admin account, then Archive it here."));
 }
+
+const STORE_PRICE_RS = 49; // keep in step with PRICE in astra-nexora-new/data_store.py
+
+// Admin-only, safe to click twice: lists the 13 Astra Nexora templates in the Digital Store at the set price.
+// The files come from private-store/ (not publicly downloadable) and are copied into the protected file storage.
+export async function adminImportStoreTemplates() {
+  const a = await requireRole("ADMIN", "/admin/products");
+  const fs = await import("fs"); const path = await import("path"); const { randomBytes } = await import("crypto");
+  const dir = path.join(process.cwd(), "private-store");
+  let cat: { slug: string; name: string; plain: string; catname: string; fmt: string }[] = [];
+  try { cat = JSON.parse(fs.readFileSync(path.join(dir, "catalog.json"), "utf8")); } catch { redirect("/admin/products?error=" + enc("Template catalogue not found on the server.")); }
+  const email = "store@astranexora.invalid";
+  let user = await db.user.findUnique({ where: { email } });
+  if (!user) user = await db.user.create({ data: { email, name: "Astra Nexora", passwordHash: "!disabled-" + randomBytes(24).toString("hex") } });
+  let seller = await db.sellerProfile.findUnique({ where: { userId: user.id } });
+  if (!seller) seller = await db.sellerProfile.create({ data: { userId: user.id, storeName: "Astra Nexora", storeSlug: "astra-nexora-store", status: "APPROVED" } });
+  let added = 0;
+  for (const r of cat) {
+    const slug = "template-" + r.slug;
+    if (await db.product.findUnique({ where: { slug } })) continue;
+    let buf: Buffer; try { buf = fs.readFileSync(path.join(dir, `${r.slug}.${r.fmt}`)); } catch { continue; }
+    const key = saveFile(buf, r.fmt);
+    await db.product.create({ data: { sellerId: seller.id, title: r.name, slug, summary: r.plain, description: r.plain + "\n\nInstant download after payment. A one-time purchase for your own business use.", section: "store", categoryName: r.catname, priceMinor: STORE_PRICE_RS * 100, status: "PUBLISHED",
+      files: { create: { storageKey: key, fileName: `${r.slug}.${r.fmt}`, sizeBytes: buf.length } } } });
+    added++;
+  }
+  await audit(a.id, "store.import", "Product", String(added));
+  redirect("/admin/products?ok=" + enc(`${added} templates listed at Rs ${STORE_PRICE_RS}.`));
+}

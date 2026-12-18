@@ -217,7 +217,8 @@ def tool_pages(out: Path):
     return urls
 
 def store_pages(out: Path):
-    urls = []; dl = out / "downloads"; build_files(dl)
+    urls = []; dl = HERE.parent / "astra-nexora-platform" / "private-store"; build_files(dl)
+    import json as _j; dl.joinpath("catalog.json").write_text(_j.dumps([dict(slug=x["slug"], name=x["name"], plain=x["plain"], catname=x["catname"], fmt=x["fmt"]) for x in ST.RES], indent=1), encoding="utf-8")
     for r in ST.RES:
         route = f'/digital-store/{r["slug"]}'; urls.append(route)
         f = f'{r["slug"]}.{r["fmt"]}'; size = (dl / f).stat().st_size; sz = f"{size/1024:.0f} KB" if size < 1_000_000 else f"{size/1e6:.1f} MB"
@@ -225,16 +226,16 @@ def store_pages(out: Path):
         relh = "".join(f'<a class="sib" href="/digital-store/{x["slug"]}"><img src="{store_img(x)}" alt="" loading="lazy" width="54" height="54"><span>{esc(x["name"])}</span></a>' for x in rel)
         inside = "".join(f'<div class="get-row"><span>✓</span>{esc(i)}</div>' for i in r["inside"])
         how = "".join(f'<div class="path-card"><div class="path-number">0{i}</div><h3>Step {i}</h3><p>{esc(s)}</p></div>' for i, s in enumerate(r["how"], 1))
-        fq = [("Is it really free?", "Yes. You can download and use it without paying or signing up. Please keep the Astra Nexora credit if you share it."),
+        fq = [("How do I get it?", f"Pay Rs {ST.PRICE} once on the next page. The download unlocks as soon as the payment is confirmed, and stays in My purchases. You need an account to buy."),
               ("Which software do I need?", {"xlsx": "Microsoft Excel, or upload it to Google Sheets (File → Import).", "pdf": "Any PDF reader, which is built into most browsers and phones.", "docx": "Microsoft Word, or open it in Google Docs."}[r["fmt"]]),
               ("Can I change it for my business?", "Yes. Edit it freely for your own use. If you would like a version designed with your branding, send us an enquiry.")]
         body = f'''<style>.get-row{{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eef2f8;font-size:15px;color:var(--text);line-height:1.6}}.get-row span{{color:var(--blue);font-weight:800}}.dl-card{{padding:28px;border:1px solid #dbe6fb;border-radius:20px;background:#fff;box-shadow:0 20px 60px rgba(10,42,96,.1)}}.dl-card dl{{margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px}}.dl-card dt{{color:var(--body);font-weight:700}}.dl-card dd{{margin:0;color:var(--navy);font-weight:700}}.dl-card .btn{{width:100%;justify-content:center}}.two-col{{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:start}}@media(max-width:900px){{.two-col{{grid-template-columns:1fr}}}}</style>
 <section class="hero hero-plain"><div class="container"><div class="hero-grid"><div class="hero-copy">{crumbs(("Digital Store","/digital-store"),(r["name"],""))}
-<span class="eyebrow">{esc(r["catname"]).upper()} · FREE DOWNLOAD</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{esc(r["name"])}</h1><p>{esc(r["plain"])}</p>
-<div class="hero-actions"><a class="btn" href="/site/downloads/{f}" download>Download free ({r["fmt"].upper()}) ↓</a><a class="btn btn-light" href="#inside">See what is inside</a></div></div>
+<span class="eyebrow">{esc(r["catname"]).upper()} · DIGITAL DOWNLOAD</span><h1 style="font-size:clamp(34px,4.6vw,56px)">{esc(r["name"])}</h1><p>{esc(r["plain"])}</p>
+<div class="hero-actions"><a class="btn" href="/p/template-{r["slug"]}">Buy now · Rs {ST.PRICE} →</a><a class="btn btn-light" href="#inside">See what is inside</a></div></div>
 <div class="hero-visual"><img class="item-hero-art" src="{store_img(r)}" alt="{esc(r["name"])}" width="1200" height="750"></div></div></div></section>
 <section class="section" id="inside"><div class="container two-col"><div><span class="eyebrow">What is inside</span><h2 style="margin:12px 0 18px">What you get</h2>{inside}<p style="margin-top:20px;font-size:15px"><b>Who it is for:</b> {esc(r["who"])}</p></div>
-<aside class="dl-card"><dl><dt>Format</dt><dd>{esc(r["kind"])}</dd><dt>File size</dt><dd>{sz}</dd><dt>Price</dt><dd>Free</dd><dt>Sign-up</dt><dd>Not needed</dd></dl><a class="btn" href="/site/downloads/{f}" download>Download now ↓</a><p class="tl-hint" style="text-align:center">Made by Astra Nexora. Check any legal or tax details with your own advisor.</p></aside></div></section>
+<aside class="dl-card"><dl><dt>Format</dt><dd>{esc(r["kind"])}</dd><dt>File size</dt><dd>{sz}</dd><dt>Price</dt><dd>Rs {ST.PRICE}</dd><dt>Delivery</dt><dd>Instant download after payment</dd></dl><a class="btn" href="/p/template-{r["slug"]}">Buy now · Rs {ST.PRICE} →</a><p class="tl-hint" style="text-align:center">Made by Astra Nexora. Check any legal or tax details with your own advisor.</p></aside></div></section>
 <section class="section path"><div class="container"><div class="section-head"><span class="eyebrow">How to use it</span><h2>Get started in four steps</h2></div><div class="path-grid steps">{how}</div></div></section>
 {faq(fq)}
 <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">More resources</span><h2>You may also like</h2></div><div class="sib-grid" style="grid-template-columns:repeat(3,1fr)">{relh}</div><p style="margin-top:22px"><a class="btn btn-light" href="/digital-store#browse">Browse all resources</a></p></div></section>
@@ -261,10 +262,10 @@ def store_cards(limit=None, filterable=True):
         attrs = f' data-category="{cat}" data-name="{esc(r["name"].lower())}"' if filterable else ""
         out.append(f'''   <article class="{cls}"{attrs}>
     <a class="card-cover" href="/digital-store/{r["slug"]}" aria-label="{esc(r["name"])}"></a>
-    <div class="product-image"><span class="product-badge">Free</span><img src="{store_img(r)}" alt="{esc(r["name"])}" loading="lazy" width="600" height="375"></div>
+    <div class="product-image"><span class="product-badge">Rs {ST.PRICE}</span><img src="{store_img(r)}" alt="{esc(r["name"])}" loading="lazy" width="600" height="375"></div>
     <div class="product-content"><span class="product-category">{esc(r["catname"])}</span><h3>{esc(r["name"])}</h3><p>{esc(r["plain"])}</p>
-     <div class="product-meta"><span class="product-price">Free download</span><span class="product-type">{esc(r["kind"])}</span></div>
-     <div class="product-actions"><a class="preview-btn" href="/digital-store/{r["slug"]}">View &amp; download ↗</a></div></div>
+     <div class="product-meta"><span class="product-price">Rs {ST.PRICE}</span><span class="product-type">{esc(r["kind"])}</span></div>
+     <div class="product-actions"><a class="preview-btn" href="/digital-store/{r["slug"]}">View &amp; buy ↗</a></div></div>
    </article>''')
     return "\n".join(out)
 

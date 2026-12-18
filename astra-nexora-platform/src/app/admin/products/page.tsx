@@ -1,6 +1,6 @@
 import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { adminReviewProduct, adminCreateTestProduct } from "../../actions/seller";
+import { adminReviewProduct, adminCreateTestProduct, adminImportStoreTemplates } from "../../actions/seller";
 import { Flash } from "@/components/Shell";
 
 export const metadata = { title: "Products (admin)", robots: { index: false } };
@@ -8,7 +8,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
   await requireRole("ADMIN", "/admin/products");
   const sp = await searchParams;
   const list = await db.product.findMany({ include: { seller: true, files: true }, orderBy: { createdAt: "desc" }, take: 200 });
-  return (<section className="section"><div className="wrap"><h1>Product review</h1><p><a className="btn" href="/admin/add">+ Quick add</a></p><form action={adminCreateTestProduct} style={{ marginBottom: 14 }}><button className="btn ghost" type="submit">Create Rs 1 payment-test product</button> <small className="muted">Archive it after testing.</small></form><Flash ok={sp.ok} error={sp.error} />
+  return (<section className="section"><div className="wrap"><h1>Product review</h1><p><a className="btn" href="/admin/add">+ Quick add</a></p><form action={adminCreateTestProduct} style={{ marginBottom: 14 }}><button className="btn ghost" type="submit">Create Rs 1 payment-test product</button> <small className="muted">Archive it after testing.</small></form><form action={adminImportStoreTemplates} style={{ marginBottom: 14 }}><button className="btn" type="submit">List the 13 Digital Store templates (Rs 49)</button> <small className="muted">Safe to click twice.</small></form><Flash ok={sp.ok} error={sp.error} />
     {list.length === 0 && <p>No products yet.</p>}
     {list.map((p) => (<div className="card" key={p.id} style={{ marginBottom: 14 }}>
       <h3>{p.title} <span className="tag">{p.status}</span></h3>

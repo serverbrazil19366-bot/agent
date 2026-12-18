@@ -1,0 +1,93 @@
+[
+ {
+  "slug": "content-calendar-30-day",
+  "name": "30-Day Social Media Content Calendar",
+  "plain": "A ready-to-fill calendar for a month of posts, with a second sheet of 30 post ideas to get you started.",
+  "catname": "Social Media",
+  "fmt": "xlsx"
+ },
+ {
+  "slug": "lead-tracker-sheet",
+  "name": "Lead & Enquiry Tracker",
+  "plain": "Keep every enquiry in one place, with stages, follow-up dates and an automatic summary.",
+  "catname": "Business Templates",
+  "fmt": "xlsx"
+ },
+ {
+  "slug": "expense-tracker",
+  "name": "Monthly Expense Tracker",
+  "plain": "Record business spending by category and see totals per category automatically.",
+  "catname": "Business Templates",
+  "fmt": "xlsx"
+ },
+ {
+  "slug": "invoice-template-sheet",
+  "name": "Simple Invoice Template",
+  "plain": "A clean invoice sheet with automatic line totals, tax and grand total.",
+  "catname": "Business Templates",
+  "fmt": "xlsx"
+ },
+ {
+  "slug": "campaign-report-sheet",
+  "name": "Marketing Campaign Report Sheet",
+  "plain": "Enter spend and results for each campaign and get CTR, CPC, cost per lead, cost per customer and ROAS calculated for you.",
+  "catname": "Marketing",
+  "fmt": "xlsx"
+ },
+ {
+  "slug": "okr-goal-planner",
+  "name": "Quarterly Goal Planner (OKR)",
+  "plain": "Set clear objectives and measurable key results for the quarter and track progress with automatic percentages.",
+  "catname": "Business Templates",
+  "fmt": "xlsx"
+ },
+ {
+  "slug": "seo-checklist-small-business",
+  "name": "SEO Checklist for Small Business Websites",
+  "plain": "A printable checklist covering the basics of getting a small business website found on Google.",
+  "catname": "SEO",
+  "fmt": "pdf"
+ },
+ {
+  "slug": "website-launch-checklist",
+  "name": "Website Launch Checklist",
+  "plain": "Everything to check before and after you launch a new website, so nothing important is missed.",
+  "catname": "Business Templates",
+  "fmt": "pdf"
+ },
+ {
+  "slug": "social-media-posting-guide",
+  "name": "Social Media Posting Guide",
+  "plain": "A plain-language guide to planning, writing and reviewing posts for a small business.",
+  "catname": "Social Media",
+  "fmt": "pdf"
+ },
+ {
+  "slug": "brand-guidelines-starter",
+  "name": "Brand Guidelines Starter Worksheet",
+  "plain": "A fill-in worksheet to write down your brand voice, colours, fonts and logo rules in one place.",
+  "catname": "Design & Branding",
+  "fmt": "pdf"
+ },
+ {
+  "slug": "client-onboarding-questionnaire",
+  "name": "Client Onboarding Questionnaire",
+  "plain": "A set of questions to ask new clients so projects start with clear goals, scope and expectations.",
+  "catname": "Business Templates",
+  "fmt": "pdf"
+ },
+ {
+  "slug": "business-proposal-template",
+  "name": "Business Proposal Template",
+  "plain": "An editable proposal with all the sections clients expect: summary, scope, timeline, investment and terms.",
+  "catname": "Business Templates",
+  "fmt": "docx"
+ },
+ {
+  "slug": "email-templates-pack",
+  "name": "10 Business Email Templates",
+  "plain": "Ten ready-to-edit emails: enquiry replies, follow-ups, quotes, thank-yous and reminders.",
+  "catname": "Marketing",
+  "fmt": "docx"
+ }
+]

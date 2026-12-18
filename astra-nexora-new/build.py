@@ -31,6 +31,7 @@ for p in (SRC / "Home" / "assets").iterdir():
     FILES[f"Home/assets/{p.name}"] = f"/site/assets/{p.name.replace(' ', '-')}"
 
 sys.path.insert(0, str(HERE))
+import data_store as ST
 import subpages, images as IM, data_services as DS, data_misc as DM
 ATTR = re.compile(r'(\b(?:href|src)=)(["\'])([^"\']*)\2')
 
@@ -348,7 +349,7 @@ def main() -> None:
         f'''<section class="hero hero-plain"><div class="container"><div class="hero-copy">{subpages.crumbs(("How we work",""))}<span class="eyebrow">TRUST</span><h1 style="font-size:clamp(38px,5vw,60px)">How Astra Nexora works, in plain words</h1><p>Before you rely on a site, you should know who runs it, how it earns money and what happens to your data. Here are the answers.</p><div class="hero-actions"><a class="btn" href="/contact">Ask us anything ↗</a><a class="btn btn-light" href="/about">Meet the team</a></div></div></div></section><style>{PE.CSS}</style>
 {PE.sec("Who runs this","A small team, not a faceless company","Astra Nexora is run by Saktheeswaran S. from Ramanathapuram, Tamil Nadu, India. You can write to us from the contact page and a person replies.","")}
 {PE.sec("Money","How we earn","", '<div class="xg3">'+PE.numcard(1,"Marketplace commission","When a seller sells a paid product through the Marketplace, we keep a small share. Free items cost nothing.")+PE.numcard(2,"Labelled advertising","Partners can pay for featured or sponsored placements. They are always marked as such.")+PE.numcard(3,"Services","Businesses can hire us to build websites, tools and automation. Prices are agreed in writing first.")+'</div>', alt=True)}
-{PE.sec("What is on the site today",f"{_nt} free tools, downloads and guides, all usable now","Counts are taken from what is actually published, not rounded up.", '<div class="xg3">'+PE.numcard(_nt,"Free browser tools","They run in your browser. What you type is not uploaded.")+PE.numcard(13,"Free downloads","Templates and checklists you can use without signing up.")+PE.numcard(27,"Guides","Practical articles with checklists and common mistakes.")+'</div>')}
+{PE.sec("What is on the site today",f"{_nt} free tools, 13 paid downloads and guides, all usable now","Counts are taken from what is actually published, not rounded up.", '<div class="xg3">'+PE.numcard(_nt,"Free browser tools","They run in your browser. What you type is not uploaded.")+PE.numcard(13,"Digital downloads",f"Templates and checklists, Rs {ST.PRICE} each.")+PE.numcard(27,"Guides","Practical articles with checklists and common mistakes.")+'</div>')}
 {PE.sec("Your data","What we collect and why","", '<div class="rules"><div><b>Forms.</b> We store only what you type so we can reply.</div><div><b>Tools.</b> Free tools calculate inside your browser. We do not receive your inputs.</div><div><b>Accounts.</b> Passwords are stored hashed. We never sell or share your data.</div><div><b>Deletion.</b> Ask us and we delete your account and messages.</div></div>', alt=True)}
 {PE.sec("Marketplace review","How listings are checked","", '<div class="rules"><div><b>Sellers are reviewed</b> before they can list.</div><div><b>Every product is read</b> by an admin before it goes live.</div><div><b>Paid orders</b> are confirmed by us before a download unlocks.</div><div><b>Problems</b> can be reported from the contact page and are handled by a person.</div></div>')}
 {PE.sec("Honesty","What we do not claim","Some parts are still being built. Astra Booking and LeadReach are early projects, and online card payments are not switched on yet. We mark anything that is not live. If we get something wrong, tell us and we will correct it.","", alt=True)}''', "", "/how-we-work")
@@ -356,9 +357,6 @@ def main() -> None:
     import pages_more as PM
     for _r, _h in PM.pages().items(): subpages.write(OUT, _r, _h); urls.append(_r)
     dl = OUT / "downloads"
-    with zipfile.ZipFile(dl / "astra-nexora-starter-kit.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(dl.iterdir()):
-            if f.suffix in (".xlsx", ".pdf", ".docx"): z.write(f, f.name)
     (OUT / "_subpage_urls.json").write_text(json.dumps(urls), encoding="utf-8")
     localise_images()
     alloc = IM.Alloc()
