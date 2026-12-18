@@ -34,7 +34,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
     {u && <form action={toggleSaveJob}><input type="hidden" name="slug" value={j.slug} /><button className="btn ghost" type="submit">{saved ? "Saved ✓ (click to remove)" : "Save this job"}</button></form>}
     <h2>About the role</h2><p style={{ whiteSpace: "pre-wrap" }}>{j.description}</p>
     {j.requirements && <><h2>Requirements</h2><p style={{ whiteSpace: "pre-wrap" }}>{j.requirements}</p></>}
-    <h2>Apply</h2><Flash error={sp.error} ok={sp.ok} />
+    <h2 id="apply">Apply</h2><Flash error={sp.error} ok={sp.ok} />
     {applied ? <p>You have applied to this opening. Track it in <Link href="/jobs/applications">My applications</Link>.</p>
       : !u ? <p><Link className="btn" href={`/login?next=${encodeURIComponent(`/jobs/${j.slug}`)}`}>Sign in to apply</Link> It is free. You need a short job profile.</p>
       : <form className="stack" action={applyToJob}><input type="hidden" name="slug" value={j.slug} />

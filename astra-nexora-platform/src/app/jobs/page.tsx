@@ -1,34 +1,100 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { getUser } from "@/lib/auth";
+import { toggleSaveJob } from "../actions/jobs";
 
 export const metadata = { title: "Jobs and internships", description: "Jobs and internships from employers verified on Astra Nexora. Applying is free." };
 export const dynamic = "force-dynamic";
 
-export default async function Jobs({ searchParams }: { searchParams: Promise<{ q?: string; kind?: string; remote?: string; when?: string; sort?: string }> }) {
+type SP = { q?: string; l?: string; kind?: string; remote?: string; when?: string; sort?: string; sel?: string };
+
+function ago(d?: Date | null) {
+  if (!d) return "";
+  const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+  return days <= 0 ? "Posted today" : days === 1 ? "Posted 1 day ago" : `Posted ${days} days ago`;
+}
+const snippet = (s: string, n = 150) => { const t = s.replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n).trimEnd() + "…" : t; };
+
+export default async function Jobs({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const q = (sp.q || "").trim().slice(0, 60);
-  const jobs = await db.job.findMany({
-    where: { status: "LIVE", expiresAt: { gt: new Date() }, ...(sp.kind === "JOB" || sp.kind === "INTERNSHIP" ? { kind: sp.kind } : {}), ...(sp.remote === "1" ? { remote: true } : {}),
-      ...(sp.when === "7" || sp.when === "30" ? { postedAt: { gte: new Date(Date.now() - Number(sp.when) * 86400000) } } : {}),
-      ...(q ? { OR: [{ title: { contains: q, mode: "insensitive" } }, { company: { contains: q, mode: "insensitive" } }, { location: { contains: q, mode: "insensitive" } }] } : {}) },
-    orderBy: sp.sort === "old" ? { postedAt: "asc" } : { postedAt: "desc" }, take: 60 });
-  return (<section className="section"><div className="wrap">
-    <h1>Jobs and internships</h1>
-    <p className="lead">Applying is always free. Employers are checked before a posting goes live. Never pay anyone to get a job, and report any posting that asks you to.</p>
-    <div className="row"><Link className="btn" href="/jobs/post">Post a job or internship</Link><Link className="btn ghost" href="/jobs/profile">My job profile</Link><Link className="btn ghost" href="/jobs/applications">My applications</Link><Link className="btn ghost" href="/jobs/saved">Saved jobs</Link></div>
-    <form className="row" style={{ margin: "18px 0" }}>
-      <input name="q" defaultValue={q} placeholder="Search title, company or place" aria-label="Search" style={{ flex: "1 1 240px", padding: 10 }} />
-      <select name="kind" defaultValue={sp.kind || ""}><option value="">Jobs and internships</option><option value="JOB">Jobs</option><option value="INTERNSHIP">Internships</option></select>
-      <select name="when" defaultValue={sp.when || ""} aria-label="Posted"><option value="">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
-      <select name="sort" defaultValue={sp.sort || ""} aria-label="Sort"><option value="">Newest first</option><option value="old">Oldest first</option></select>
-      <label className="check"><input type="checkbox" name="remote" value="1" defaultChecked={sp.remote === "1"} /><span>Remote</span></label>
-      <button className="btn" type="submit">Search</button>
-    </form>
-    {jobs.length === 0 && <p>No openings match right now. Check back soon, or <Link href="/jobs/post">post one</Link>.</p>}
-    <div className="grid g3">{jobs.map((j) => (<div className="card" key={j.id}>
-      <span className="tag">{j.kind === "INTERNSHIP" ? "Internship" : "Job"}{j.remote ? " · Remote" : ""}</span>
-      <h3 style={{ marginTop: 10 }}><Link href={`/jobs/${j.slug}`}>{j.title}</Link></h3>
-      <p>{j.company} · {j.location}</p>{j.salary && <p>{j.salary}</p>}
-    </div>))}</div>
-  </div></section>);
+  const q = (sp.q || "").trim().slice(0, 60), l = (sp.l || "").trim().slice(0, 60);
+  const kind = sp.kind === "JOB" || sp.kind === "INTERNSHIP" ? sp.kind : "";
+  const where = {
+    status: "LIVE" as const, expiresAt: { gt: new Date() },
+    ...(kind ? { kind: kind as "JOB" | "INTERNSHIP" } : {}), ...(sp.remote === "1" ? { remote: true } : {}),
+    ...(sp.when === "7" || sp.when === "30" ? { postedAt: { gte: new Date(Date.now() - Number(sp.when) * 86400000) } } : {}),
+    AND: [
+      ...(q ? [{ OR: [{ title: { contains: q, mode: "insensitive" as const } }, { company: { contains: q, mode: "insensitive" as const } }, { description: { contains: q, mode: "insensitive" as const } }, { requirements: { contains: q, mode: "insensitive" as const } }] }] : []),
+      ...(l ? [{ location: { contains: l, mode: "insensitive" as const } }] : []),
+    ],
+  };
+  const [jobs, total, u] = await Promise.all([
+    db.job.findMany({ where, orderBy: sp.sort === "old" ? { postedAt: "asc" } : { postedAt: "desc" }, take: 40 }),
+    db.job.count({ where }), getUser(),
+  ]);
+  const sel = jobs.find((j) => j.slug === sp.sel) || jobs[0];
+  const saved = u && sel ? !!(await db.savedJob.findUnique({ where: { userId_jobId: { userId: u.id, jobId: sel.id } } })) : false;
+  const applied = u && sel ? !!(await db.jobApplication.findUnique({ where: { jobId_seekerId: { jobId: sel.id, seekerId: u.id } } })) : false;
+  const keep = (over: Partial<SP>) => {
+    const o: Record<string, string> = {}; const base: SP = { q, l, kind, remote: sp.remote, when: sp.when, sort: sp.sort, ...over };
+    for (const [k, v] of Object.entries(base)) if (v) o[k] = String(v);
+    const s = new URLSearchParams(o).toString(); return "/jobs" + (s ? `?${s}` : "");
+  };
+  const chip = (label: string, href: string, on: boolean) => <Link key={label} href={href} className={"jchip" + (on ? " on" : "")}>{label}</Link>;
+
+  return (<>
+    <section className="jhero"><div className="wrap">
+      <h1>Find your next job or internship</h1>
+      <form className="jsearch" action="/jobs">
+        <label className="jfield"><span>What</span><input name="q" defaultValue={q} placeholder="Job title, skill or company" aria-label="What" /></label>
+        <label className="jfield"><span>Where</span><input name="l" defaultValue={l} placeholder="City or Tamil Nadu" aria-label="Where" /></label>
+        {kind && <input type="hidden" name="kind" value={kind} />}{sp.remote === "1" && <input type="hidden" name="remote" value="1" />}
+        <button className="btn" type="submit">Find jobs</button>
+      </form>
+      <div className="jchips">
+        {chip("All", keep({ kind: "" }), !kind)}{chip("Jobs", keep({ kind: "JOB" }), kind === "JOB")}{chip("Internships", keep({ kind: "INTERNSHIP" }), kind === "INTERNSHIP")}
+        {chip("Remote", keep({ remote: sp.remote === "1" ? "" : "1" }), sp.remote === "1")}
+        {chip("Last 7 days", keep({ when: sp.when === "7" ? "" : "7" }), sp.when === "7")}{chip("Last 30 days", keep({ when: sp.when === "30" ? "" : "30" }), sp.when === "30")}
+        {chip(sp.sort === "old" ? "Oldest first" : "Newest first", keep({ sort: sp.sort === "old" ? "" : "old" }), false)}
+      </div>
+    </div></section>
+    <section className="section" style={{ paddingTop: 22 }}><div className="wrap">
+      <div className="jbar">
+        <strong>{total} {total === 1 ? "opening" : "openings"}</strong>
+        <span className="muted">Applying is always free. Employers are checked before a posting goes live.</span>
+        <span className="jlinks"><Link href="/jobs/saved">Saved jobs</Link><Link href="/jobs/applications">My applications</Link><Link href="/jobs/profile">My job profile</Link><Link className="btn small" href="/jobs/post">Post a job</Link></span>
+      </div>
+      {jobs.length === 0 ? <div className="card" style={{ marginTop: 16 }}><h3>No openings match right now</h3><p>Try fewer words or a wider place, or <Link href="/jobs">clear the search</Link>. Employers: <Link href="/jobs/post">post an opening</Link> for free.</p></div> :
+      <div className="jsplit">
+        <div className="jlist">{jobs.map((j) => (
+          <div key={j.id} className={"jcard" + (sel && j.id === sel.id ? " sel" : "")}>
+            <Link className="jc-sel" href={keep({ sel: j.slug })} scroll={false} aria-label={`${j.title} at ${j.company}`} />
+            <Link className="jc-full" href={`/jobs/${j.slug}`} aria-label={`${j.title} at ${j.company}`} />
+            <h3>{j.title}</h3>
+            <div className="jco">{j.company}</div>
+            <div className="jloc">{j.location}{j.remote ? " · Remote" : ""}</div>
+            <div className="jmeta">{j.salary && <span className="jsal">{j.salary}</span>}<span className="jtype">{j.kind === "INTERNSHIP" ? "Internship" : "Full time / job"}</span></div>
+            <p className="jsnip">{snippet(j.description)}</p>
+            <div className="jago">{ago(j.postedAt)}</div>
+          </div>))}
+        </div>
+        {sel && <aside className="jpane">
+          <h2>{sel.title}</h2>
+          <div className="jco">{sel.companyUrl ? <a href={sel.companyUrl} rel="nofollow noopener" target="_blank">{sel.company}</a> : sel.company}</div>
+          <div className="jloc">{sel.location}{sel.remote ? " · Remote" : ""}</div>
+          <div className="jmeta">{sel.salary && <span className="jsal">{sel.salary}</span>}<span className="jtype">{sel.kind === "INTERNSHIP" ? "Internship" : "Job"}</span></div>
+          <div className="jactions">
+            {applied ? <Link className="btn ghost" href="/jobs/applications">Applied ✓ Track it</Link> : <Link className="btn" href={`/jobs/${sel.slug}#apply`}>Apply now</Link>}
+            {u ? <form action={toggleSaveJob}><input type="hidden" name="slug" value={sel.slug} /><button className="btn ghost" type="submit">{saved ? "Saved ✓" : "Save"}</button></form> : <Link className="btn ghost" href={`/login?next=${encodeURIComponent(keep({ sel: sel.slug }))}`}>Sign in to save</Link>}
+            <Link className="jfull" href={`/jobs/${sel.slug}`}>Open full page ↗</Link>
+          </div>
+          <h4>Job details</h4>
+          <dl className="jdl"><dt>Type</dt><dd>{sel.kind === "INTERNSHIP" ? "Internship" : "Job"}</dd><dt>Location</dt><dd>{sel.location}{sel.remote ? " (remote possible)" : ""}</dd>{sel.salary && <><dt>Pay</dt><dd>{sel.salary}</dd></>}<dt>Posted</dt><dd>{ago(sel.postedAt).replace("Posted ", "")}</dd></dl>
+          <h4>About the role</h4><p className="jdesc">{sel.description}</p>
+          {sel.requirements && <><h4>Requirements</h4><p className="jdesc">{sel.requirements}</p></>}
+          <p className="muted jsafe">Astra Nexora never charges applicants. Never pay anyone to get a job, and report any posting that asks you to.</p>
+        </aside>}
+      </div>}
+    </div></section>
+  </>);
 }
