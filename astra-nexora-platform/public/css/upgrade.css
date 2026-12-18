@@ -132,3 +132,14 @@ button.read-link:focus-visible{outline:3px solid #08B9EF;outline-offset:3px}
 .an-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
 .an-cta .btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#075BFF;color:#fff;font-weight:700;border:1px solid #075BFF;text-decoration:none}
 .an-cta .btn.btn-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+
+/* header matches the static pages (anx-header) */
+@media(min-width:981px){
+.nx-header{height:78px}
+.nx-bar{max-width:1440px;width:min(1440px,calc(100% - 70px));padding:0;gap:25px}
+.nx-brand img{height:64px;width:155px;object-fit:contain;object-position:left center}
+.nx-nav{gap:clamp(12px,1.7vw,23px)}
+.nx-nav a{font-size:12px;font-weight:700;color:#344158}
+.nx-nav a:not(.nx-cta)::after{bottom:-7px;padding:0}
+.nx-nav .nx-cta{padding:12px 19px;box-shadow:0 6px 16px rgba(7,91,255,.16);color:#fff}
+}
