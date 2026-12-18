@@ -74,9 +74,9 @@ const SAMPLE = {
   },
   captions: {
     instagram: "Sample Instagram caption.\n\n#digitalmarketing #localseo",
-    facebook: "Sample Facebook caption. https://astranexora.netlify.app/",
-    twitter: "Sample X post. https://astranexora.netlify.app/",
-    linkedin: "Sample LinkedIn post. https://astranexora.netlify.app/",
+    facebook: "Sample Facebook caption. https://astranexora.in",
+    twitter: "Sample X post. https://astranexora.in",
+    linkedin: "Sample LinkedIn post. https://astranexora.in",
   },
   altText: "Astra Nexora poster with four Google Business Profile tips.",
 };
