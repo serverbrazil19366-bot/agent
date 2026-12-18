@@ -15,7 +15,7 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
       {p.aiVerdict && <p className={p.aiVerdict === "clean" ? "note" : "note error"}><b>AI check: {p.aiVerdict}.</b> {p.aiNote} <small>(a suggestion only, you decide)</small></p>}
       <p className="muted">{p.seller.storeName} ({p.seller.status}) · {p.section} · {p.categoryName} · {p.priceMinor === 0 ? "Free" : `Rs ${p.priceMinor / 100}`}{p.link ? ` · ${p.link}` : ""}{p.files[0] ? ` · file ${p.files[0].fileName}` : ""}</p>
       <p>{p.summary}</p>
-      <div className="row"><a className="btn ghost" href={`/admin/products/${p.id}`}>Edit</a>
+      <div className="row prow"><a className="btn ghost" href={`/admin/products/${p.id}`}>Edit</a>
         <form action={adminReviewProduct}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="publish" /><button className="btn" type="submit">Publish</button></form>
         <form action={adminReviewProduct} className="row"><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="reject" /><input name="note" placeholder="Reason if rejecting" style={{ maxWidth: 240 }} /><button className="btn ghost" type="submit">Reject</button></form>
         <form action={adminReviewProduct}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="decision" value="archive" /><button className="btn ghost" type="submit">Archive</button></form>

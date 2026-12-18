@@ -20,6 +20,7 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
     <h1>{p.title}</h1><p className="lead">{p.summary}</p>
     <p><span className="tag">{p.categoryName}</span> by {p.seller.storeName} {p.seller.status === "APPROVED" && <span className="tag live">Reviewed seller</span>}</p>
     {p.images[0] && <img src={`/api/media/${p.images[0].storageKey}`} alt={p.title} style={{ maxWidth: 640, width: "100%", borderRadius: 14 }} />}
+    <p className="price" style={{ fontSize: 28 }}><b>{p.priceMinor === 0 ? "Free" : `Rs ${p.priceMinor / 100}`}</b></p>
     <p style={{ whiteSpace: "pre-wrap" }}>{p.description}</p>
     <div className="row">
       {p.link && <a className="btn" href={p.link} target="_blank" rel="noopener nofollow">Visit product</a>}

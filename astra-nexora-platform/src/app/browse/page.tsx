@@ -25,7 +25,8 @@ export default async function Browse({ searchParams }: { searchParams: Promise<{
         <article className="card" key={p.id}>
           {p.images[0] && <img src={`/api/media/${p.images[0].storageKey}`} alt={p.title} style={{ width: "100%", aspectRatio: "3/2", objectFit: "cover", borderRadius: 12, marginBottom: 12 }} />}
           <span className="tag">{p.categoryName}</span><h3><Link href={`/p/${p.slug}`}>{p.title}</Link></h3><p>{p.summary}</p>
-          <p className="muted">{p.seller.storeName} · {p.priceMinor === 0 ? "Free" : "Checkout coming soon"}</p>
+          <p className="muted">by {p.seller.storeName}</p>
+          <p className="price"><b>{p.priceMinor === 0 ? "Free" : `Rs ${p.priceMinor / 100}`}</b> <Link className="btn ghost" href={`/p/${p.slug}`}>{p.priceMinor === 0 ? "View" : "Buy"}</Link></p>
         </article>))}</div>}
   </div></section>);
 }
