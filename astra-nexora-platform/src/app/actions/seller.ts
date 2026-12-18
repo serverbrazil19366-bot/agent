@@ -110,3 +110,20 @@ export async function adminReviewProduct(fd: FormData) {
   await audit(a.id, `product.${d}`, "Product", id);
   redirect("/admin/products?ok=" + enc("Updated"));
 }
+
+// Admin-only: creates a clearly named Rs 1 product owned by a dormant test seller,
+// so the admin can buy it and check the payment flow. Archive it after testing.
+export async function adminCreateTestProduct() {
+  const a = await requireRole("ADMIN", "/admin/products");
+  const { randomBytes } = await import("crypto");
+  const email = "payment-test-seller@astranexora.invalid";
+  let user = await db.user.findUnique({ where: { email } });
+  if (!user) user = await db.user.create({ data: { email, name: "Payment Test Seller", passwordHash: "!disabled-" + randomBytes(24).toString("hex") } });
+  let seller = await db.sellerProfile.findUnique({ where: { userId: user.id } });
+  if (!seller) seller = await db.sellerProfile.create({ data: { userId: user.id, storeName: "Payment Test", storeSlug: "payment-test-" + randomBytes(3).toString("hex"), status: "APPROVED" } });
+  let slug = "payment-test-rs-1"; let n = 1;
+  while (await db.product.findUnique({ where: { slug } })) slug = `payment-test-rs-1-${++n}`;
+  await db.product.create({ data: { sellerId: seller.id, title: "Payment test (Rs 1)", slug, summary: "Internal test listing to check the checkout. Not a real product.", description: "Internal test listing to check the checkout. Not a real product. It will be removed after testing.", section: "marketplace", categoryName: "Other", link: "https://astranexora.in", priceMinor: 100, status: "PUBLISHED" } });
+  await audit(a.id, "product.test-create", "Product", slug);
+  redirect("/admin/products?ok=" + enc("Rs 1 test product created. Buy it from /p/" + slug + " with your admin account, then Archive it here."));
+}
