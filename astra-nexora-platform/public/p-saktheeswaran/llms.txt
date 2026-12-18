@@ -1,0 +1,42 @@
+# S. Saktheeswaran (Sakthi)
+
+> S. Saktheeswaran (Sakthi) is a digital marketing and SEO expert from Ramanathapuram, Tamil Nadu, India, and the founder & CEO of Astra Nexora (https://saktheeswaran.astranexora.in/), a digital marketing agency founded in 2025. He works on SEO and local SEO, websites, Google and Meta ads, n8n and WhatsApp automation and social media creatives.
+
+- Portfolio: https://saktheeswaran.astranexora.in/
+- LinkedIn: https://www.linkedin.com/in/saktheeswaran-digital-marketing-expert/
+- Email: saktheesw2005@gmail.com
+- Location: Ramanathapuram, Tamil Nadu, India (works with clients in Ramanathapuram, Chennai, across Tamil Nadu and India)
+
+## Pages
+- [Digital Marketing Expert in Ramanathapuram](https://saktheeswaran.astranexora.in/digital-marketing-expert-ramanathapuram.html): Digital marketing expert in Ramanathapuram: Google Maps, local SEO, websites, ads and WhatsApp automation by S. Saktheeswaran, founder of Astra Nexora.
+- [Digital Marketing Expert in Chennai](https://saktheeswaran.astranexora.in/digital-marketing-expert-chennai.html): Digital marketing expert for Chennai businesses: SEO, Google Maps, websites, ads and WhatsApp automation by S. Saktheeswaran of Astra Nexora.
+- [Custom SaaS & Business Tool Development](https://saktheeswaran.astranexora.in/custom-saas-tool-development.html): Custom software and SaaS tools by S. Saktheeswaran, builder of LeadReach: lead finders, WhatsApp campaign platforms, booking portals and dashboards.
+- [SEO Expert in Tamil Nadu](https://saktheeswaran.astranexora.in/seo-expert-tamil-nadu.html): Looking for an SEO expert in Tamil Nadu? S. Saktheeswaran, founder of Astra Nexora, does technical, on-page and local SEO and Google Business Profile optimisation.
+- [Digital Marketing Expert in Tamil Nadu](https://saktheeswaran.astranexora.in/digital-marketing-expert-tamil-nadu.html): S. Saktheeswaran (Sakthi) is a digital marketing expert in Tamil Nadu and founder of Astra Nexora: SEO, websites, Google and Meta ads, social media and automation.
+- [n8n & WhatsApp Automation Expert in India](https://saktheeswaran.astranexora.in/marketing-automation-expert.html): n8n and WhatsApp automation for clinics and small businesses: booking flows, dashboards, email and app notifications. Built by S. Saktheeswaran, Tamil Nadu.
+- [Freelance Digital Marketer in Tamil Nadu](https://saktheeswaran.astranexora.in/freelance-digital-marketer-tamil-nadu.html): Hire a freelance digital marketer in Tamil Nadu: S. Saktheeswaran (Sakthi) handles SEO, websites, Google and Meta ads, social media and WhatsApp automation, hands-on.
+
+## Insights
+- [Automated Lead Outreach System with Google Apps Script: Case Study](https://saktheeswaran.astranexora.in/insights/automated-lead-outreach-system.html): How I built a zero-cost lead outreach system for Astra Nexora: OpenStreetMap lead search, PageSpeed audits, personal Gmail emails, one follow-up, reply tracking and dashboards.
+- [WhatsApp Business API Campaigns Without a Monthly Fee: Case Study](https://saktheeswaran.astranexora.in/insights/whatsapp-business-api-campaign-platform.html): How I built an in-house WhatsApp Cloud API campaign platform for ProPedoZR: personalised templates, safe batching, webhooks and a dashboard, at about ₹1 per message.
+- [Dental Clinic Website & SEO: Akeela Dental Care Case Study](https://saktheeswaran.astranexora.in/insights/seo-for-dental-clinics-tamil-nadu.html): How I built the Akeela Dental Care website and did its SEO: a page for every treatment, on-page and technical SEO, reviews and tracking. A practical guide for dental clinics in Tamil Nadu.
+- [WhatsApp Appointment Booking for a Dental Clinic: Akeela Case Study](https://saktheeswaran.astranexora.in/insights/whatsapp-appointment-booking-dental-clinic.html): How I set up WhatsApp appointment booking for Akeela Dental Care: a short form that opens WhatsApp with the request filled in, plus call and WhatsApp buttons on every page.
+- [Dental Lab Website & SEO: Ankhor Dental Lab Case Study](https://saktheeswaran.astranexora.in/insights/dental-lab-website-seo.html): How I built the Ankhor Dental Lab website and did its SEO: services, technology and a product catalogue with a page for every product, built so clinics can find the lab and send a case.
+- [Dental Lab Case Portal & Dashboard: Ankhor Case Study](https://saktheeswaran.astranexora.in/insights/dental-lab-case-portal-automation.html): How I built Ankhor Dental Lab's online case portal: clinics send case details and scans, the team gets email and WhatsApp alerts, and every case is tracked in a dashboard and a mobile app.
+- [Intraoral Scan Booking Platform & Dashboard: Ankhor Case Study](https://saktheeswaran.astranexora.in/insights/dental-scan-booking-platform.html): How I built Ankhor Dental Lab's scan booking platform: clinics pick a free slot online, taken slots show as booked instantly, and the team manages every booking from a dashboard.
+- [Diwali Referral Program Page, Dashboard & App: Ankhor Case Study](https://saktheeswaran.astranexora.in/insights/dental-lab-referral-program.html): How I built a Diwali Refer & Earn program for Ankhor Dental Lab: a campaign page, a referral dashboard and app, with personal referral links shared on WhatsApp.
+
+## Products (SaaS tools built by S. Saktheeswaran)
+- [LeadReach](https://saktheeswaran.astranexora.in/products/leadreach.html): A multi-tenant SaaS I built solo that finds local businesses on Google Maps, reaches them on WhatsApp and email from each client's own number, and drops every reply into one inbox. Live: https://leadreach-46-202-164-123.sslip.io/
+
+## Case studies
+- [ProPedoZR – WhatsApp Doctor-Outreach Platform](https://saktheeswaran.astranexora.in/work/propedozr-whatsapp-doctor-outreach.html): A self-hosted WhatsApp Business API campaign platform that sends personalised, Meta-approved messages to 280+ pediatric dentists, with no monthly subscription.
+- [Astra Nexora – Automated Lead Outreach System](https://saktheeswaran.astranexora.in/work/astra-nexora-lead-outreach-system.html): A system that finds potential clients, checks each website's speed, sends a personal email, follows up once and catches every reply, every weekday, at zero running cost.
+- [Astra Nexora – Agency Website](https://saktheeswaran.astranexora.in/work/astra-nexora-website.html): A fast, SEO-ready agency website with service pages, a blog and a WhatsApp enquiry form.
+- [Ankhor Dental Lab – Case Portal, Scan Booking & Automation](https://saktheeswaran.astranexora.in/work/ankhor-case-booking-automation.html): An online case portal and scan booking platform with dashboards, email and WhatsApp alerts and a mobile app.
+- [Ankhor Dental Lab – Diwali Referral Program](https://saktheeswaran.astranexora.in/work/ankhor-referral-program.html): A Diwali Refer & Earn program for dentists: a campaign page with a live countdown, personal referral links and a dashboard and app to track referrals.
+- [Ankhor Dental Lab – Website & SEO](https://saktheeswaran.astranexora.in/work/ankhor-dental-lab.html): A new dental lab website with a full product catalogue, technology pages, SEO on every page and Send a Case everywhere.
+- [Akeela Dental Care – Website & SEO](https://saktheeswaran.astranexora.in/work/akeela-dental-care.html): A new dental clinic website with a page for every treatment, full SEO and WhatsApp appointment booking.
+- [Akeela Dental Care – WhatsApp Booking Automation](https://saktheeswaran.astranexora.in/work/akeela-whatsapp-automation.html): Appointment requests that arrive in WhatsApp with the patient's details, ready for the clinic to confirm.
+- [GUGGULR – Instagram Brand Growth](https://saktheeswaran.astranexora.in/work/guggulr-instagram.html): A consistent Instagram creative system that gave a premium gift box brand a stronger identity.
+- [Google Business Profile Optimisation](https://saktheeswaran.astranexora.in/work/google-business-profile.html): Optimising Business Profiles so local customers find accurate details and trust the business.
