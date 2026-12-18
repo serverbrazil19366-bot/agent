@@ -16,8 +16,12 @@ async function previewToken() {
   return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** Pre-launch ends automatically at LAUNCH_AT (default: 19 Dec 2026, 10:00 IST). */
+const LAUNCH_AT = Date.parse(process.env.LAUNCH_AT || "2026-12-19T10:00:00+05:30");
+
 async function prelaunch(req: NextRequest): Promise<NextResponse | null> {
   if (process.env.PRELAUNCH !== "1") return null;
+  if (Number.isFinite(LAUNCH_AT) && Date.now() >= LAUNCH_AT) return null;
   const parts = req.nextUrl.pathname.split("/");
   const first = parts[1] || "";
   if (OPEN.has(first)) return null;
