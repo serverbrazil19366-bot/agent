@@ -1,3 +1,4 @@
+import WherePicker from "@/components/WherePicker";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getUser } from "@/lib/auth";
@@ -26,7 +27,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<SP>
     ...(sp.when === "7" || sp.when === "30" ? { postedAt: { gte: new Date(Date.now() - Number(sp.when) * 86400000) } } : {}),
     AND: [
       ...(q ? [{ OR: [{ title: { contains: q, mode: "insensitive" as const } }, { company: { contains: q, mode: "insensitive" as const } }, { description: { contains: q, mode: "insensitive" as const } }, { requirements: { contains: q, mode: "insensitive" as const } }] }] : []),
-      ...(l ? [{ location: { contains: l, mode: "insensitive" as const } }] : []),
+      ...(l ? [{ location: { contains: l.split(",")[0].trim(), mode: "insensitive" as const } }] : []),
     ],
   };
   const [jobs, total, u] = await Promise.all([
@@ -49,7 +50,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<SP>
       <h1>Find your next job or internship</h1>
       <form className="jsearch" action="/jobs">
         <label className="jfield"><span>What</span><input name="q" defaultValue={q} placeholder="Job title, skill or company" aria-label="What" /></label>
-        <label className="jfield"><span>Where</span><input name="l" defaultValue={l} placeholder="City or Tamil Nadu" aria-label="Where" /></label>
+        <label className="jfield"><span>Where</span><WherePicker name="l" initial={l} /></label>
         {kind && <input type="hidden" name="kind" value={kind} />}{sp.remote === "1" && <input type="hidden" name="remote" value="1" />}
         <button className="btn" type="submit">Find jobs</button>
       </form>

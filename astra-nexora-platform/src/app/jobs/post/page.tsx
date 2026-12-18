@@ -1,3 +1,4 @@
+import WherePicker from "@/components/WherePicker";
 import { requireUser } from "@/lib/auth";
 import { freePostingsLeft, FREE_POSTINGS, PRICE_JOB, PRICE_INTERNSHIP } from "@/lib/jobs";
 import { postJob } from "../../actions/jobs";
@@ -19,7 +20,7 @@ export default async function PostJob({ searchParams }: { searchParams: Promise<
       <label>Company website (optional)<input name="companyUrl" maxLength={300} placeholder="https://" /></label>
       <label>Title<input name="title" required minLength={4} maxLength={140} /></label>
       <label>Type<select name="kind" defaultValue="JOB"><option value="JOB">Job</option><option value="INTERNSHIP">Internship</option></select></label>
-      <label>Location<input name="location" required maxLength={120} placeholder="e.g. Chennai, Tamil Nadu" /></label>
+      <label>Location<WherePicker name="location" anyLabel="Choose state" required /></label>
       <label className="check"><input type="checkbox" name="remote" value="1" /><span>Remote work is possible</span></label>
       <label>Pay (optional, only if real)<input name="salary" maxLength={80} placeholder="e.g. Rs 15,000 to 20,000 a month" /></label>
       <label>What is the work?<textarea name="description" required minLength={60} maxLength={5000} /></label>
